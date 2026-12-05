@@ -95,14 +95,14 @@ def test_windows_executable_version_is_read_from_msix_not_clobbered_unpacked_dir
     # Simulate the subsequent --variant store build overwriting win-unpacked/.
     unpacked = root / 'win-unpacked'
     unpacked.mkdir()
-    (unpacked / 'Bear Agent Canary.exe').write_bytes(b'store-overwrite-exe-bytes')
+    (unpacked / 'Hermes Agent Canary.exe').write_bytes(b'store-overwrite-exe-bytes')
 
     probed_paths = []
 
     def probe(executable: Path) -> str:
         probed_paths.append(executable)
         assert not executable.is_relative_to(root), f'must not read mutable {executable}'
-        assert executable.name == 'Bear Agent Canary.exe'
+        assert executable.name == 'Hermes Agent Canary.exe'
         data = executable.read_bytes()
         return '26.1120.17.3138' if data == b'bundled-canary-exe-bytes' else '2026.7769.1898.0'
 

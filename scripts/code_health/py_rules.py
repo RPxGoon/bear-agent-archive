@@ -281,11 +281,11 @@ def _env_write_names(node: ast.AST) -> list[str]:
 
 
 def _hermes_home_path(text: str, prefix: str = "") -> bool:
-    """``text`` (after ``prefix``) starts with the exact ``.hermes`` path component, so
-    ``.hermes/x`` matches and ``.hermes-profile-exports`` does not."""
+    """``text`` (after ``prefix``) starts with the exact ``.bear`` (or pre-rename ``.hermes``) path
+    component, so ``.bear/x`` matches and ``.hermes-profile-exports`` does not."""
     if not text.startswith(prefix):
         return False
-    return re.split(r"[/\\]", text[len(prefix):].lstrip("/\\"), maxsplit=1)[0] == ".hermes"
+    return re.split(r"[/\\]", text[len(prefix):].lstrip("/\\"), maxsplit=1)[0] in (".bear", ".hermes")
 
 
 def hardcoded_home(tree: ast.Module, ctx: Ctx) -> Iterable[int]:
