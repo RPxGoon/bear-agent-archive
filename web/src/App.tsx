@@ -680,9 +680,7 @@ export default function App() {
               status={sidebarStatus}
               tooltipWarmRef={tooltipWarmRef}
             />
-
             <SidebarDiscordLink collapsed={isDesktopCollapsed} />
-
             <div
               className={cn(
                 "flex shrink-0 items-center gap-2",

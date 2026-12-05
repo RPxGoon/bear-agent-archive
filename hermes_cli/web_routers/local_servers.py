@@ -75,7 +75,7 @@ def _is_local_host(host: str) -> bool:
         infos = socket.getaddrinfo(host, None)
     except OSError:
         return False
-    addresses = {info[4][0] for info in infos}
+    addresses = {str(info[4][0]) for info in infos}
     return bool(addresses) and all(
         (ip := ipaddress.ip_address(addr.split("%", 1)[0])).is_loopback or ip.is_private or ip.is_link_local
         for addr in addresses
