@@ -271,8 +271,10 @@ def test_boot_migrates_legacy_conveniences_to_selected_runtime(tmp_path, monkeyp
 
     result = _launchers.expose_cli()
     assert result["ok"], result
-    assert set(result["written"]) == {"hermes", "hermes-acp"}
-    for name in ("hermes", "hermes-acp"):
+    assert set(result["written"]) == {"hermes", "hermes-acp", "bear"}
+    # `bear` runs the hermes launcher itself, so the process keeps the name identity checks read.
+    assert shlex.split((out / "bear").read_text(encoding="utf-8"), comments=True)[1] == str(repo / ".hermes/bin/hermes")
+    for name in ("hermes", "hermes-acp", "bear"):
         run = subprocess.run([str(out / name), "quoted argument"], cwd=tmp_path,
                              capture_output=True, text=True, timeout=30, encoding="utf-8", check=False)
         assert run.returncode == 7, run.stderr

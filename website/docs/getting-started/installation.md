@@ -81,14 +81,14 @@ For a command-line only install without Hermes Desktop, run:
 
 #### Linux / macOS / WSL2
 ```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/RPxGoon/bear-agent/main/scripts/install.sh | bash
 ```
 
 #### Windows (native)
 
 Run in powershell:
 ```powershell
-iex (irm https://hermes-agent.nousresearch.com/install.ps1) 
+iex (irm https://raw.githubusercontent.com/RPxGoon/bear-agent/main/scripts/install.ps1) 
 ```
 
 If you want to install & run Hermes Desktop after a command-line only install, simply run
@@ -165,8 +165,11 @@ Reload your shell and start chatting:
 
 ```bash
 source ~/.bashrc   # or: source ~/.zshrc
-hermes             # Start chatting!
+bear               # Start chatting! (`hermes` works too)
+bear dashboard     # Or open the control panel in your browser
 ```
+
+The installer publishes `bear` next to `hermes`; every `hermes …` command also works as `bear …`.
 
 To reconfigure individual settings later, use the dedicated commands:
 
@@ -248,7 +251,7 @@ configuration, and launcher must belong to that user.
 2. As the service user, run the regular installer:
 
    ```bash
-   curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/RPxGoon/bear-agent/main/scripts/install.sh | bash
    ```
 
 3. Add the actual launcher directory to the service user's shell environment:

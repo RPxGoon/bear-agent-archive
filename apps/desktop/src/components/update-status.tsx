@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
 import type { DesktopUpdateStatus, DesktopVersionInfo } from '@/global'
 import { type Translations, useI18n } from '@/i18n'
+import { BEAR_RELEASES_URL, BEAR_REPO_URL } from '@/lib/bear-links'
 import { AlertTriangle, CheckCircle2, ExternalLink, Loader2, RefreshCw } from '@/lib/icons'
 import { rollbackRelease } from '@/lib/update-copy'
 import { cn } from '@/lib/utils'
@@ -25,8 +26,8 @@ import {
   type UpdateTarget
 } from '@/store/updates'
 
-const RELEASE_NOTES_URL = 'https://github.com/NousResearch/hermes-agent/releases'
-const INSTALLER_URL = 'https://hermes-agent.nousresearch.com/'
+const RELEASE_NOTES_URL = BEAR_RELEASES_URL
+const INSTALLER_URL = BEAR_REPO_URL
 
 export type UpdateStatusTone = 'idle' | 'available' | 'error' | 'unsupported'
 
@@ -156,7 +157,15 @@ function ordinaryUpdateStatus({
   }
 
   if (applying) {
-    return { applying, line: u.installing, prestaging: false, readyToRestart: false, supported, tone: 'available', updateAvailable }
+    return {
+      applying,
+      line: u.installing,
+      prestaging: false,
+      readyToRestart: false,
+      supported,
+      tone: 'available',
+      updateAvailable
+    }
   }
 
   if (updateAvailable) {

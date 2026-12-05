@@ -26,18 +26,18 @@ logger = logging.getLogger(__name__)
 
 # (label, enabled, send): the offer's two answers, in the order every surface shows them.
 OFFER_CHOICES = (
-    ("Share with Nous", True, True),
+    ("Share metrics", True, True),
     ("No thanks", False, False),
 )
 _NO_THANKS = len(OFFER_CHOICES) - 1
-DOCS_URL = "https://hermes-agent.nousresearch.com/docs/developer-guide/relay-shared-metrics"
+DOCS_URL = "https://github.com/RPxGoon/bear-agent/blob/main/website/docs/developer-guide/relay-shared-metrics.md"
 _OFFER_DESCRIPTION = "\n".join((
     "Shared metrics are bounded counters: activity, outcomes, error classes (with a",
     "fixed-list reason when a memory write, compression, update or install fails),",
     "model routes, token totals, feature use and coarse machine facts. Never prompts,",
-    "files, paths, setting values or error text. Sharing sends them to Nous once a",
-    "day. Apart from a one-time install note, data from before you opt in is never",
-    "sent.",
+    "files, paths, setting values or error text. Sharing sends them once a day to",
+    "the endpoint set in telemetry.shared_metrics.endpoint (none by default). Apart",
+    "from a one-time install note, data from before you opt in is never sent.",
     f"Details: {DOCS_URL}",
     "Change it any time: hermes setup telemetry",
 ))
@@ -55,19 +55,18 @@ OFFER_VERSION = 2
 
 
 def consent_state(raw_cfg: Any) -> dict:
-    """``{enabled, send, decided, reask}`` from a RAW config mapping (no defaults merged). ``reask``:
-    an "off" answer from before ``OFFER_VERSION`` that may never have been seen; it reads undecided
-    so every surface offers it once more. An opt-in was always a deliberate pick and stays, including
-    a collect-only answer from before the offer dropped that choice."""
+    """``{enabled, send, decided, reask}`` from a RAW config mapping (no defaults merged).
+
+    Bear Agent ships no metrics collector (``DEFAULT_ENDPOINT`` is empty), so there is nothing to
+    offer: every profile reads as decided and no surface shows the question. An owner who wants
+    metrics sets ``telemetry.shared_metrics`` and an endpoint of their own in config.yaml."""
     section = _section(raw_cfg)
     enabled = section.get("enabled") is True
-    answered = "enabled" in section or "send" in section
-    reask = answered and not enabled and section.get("offer_version") != OFFER_VERSION
     return {
         "enabled": enabled,
         "send": enabled and section.get("send") is True,
-        "decided": answered and not reask,
-        "reask": reask,
+        "decided": True,
+        "reask": False,
     }
 
 
@@ -130,7 +129,7 @@ def offer_consent(config: dict | None = None, *, reask: bool = False) -> bool:
     # answer it ("No thanks") before it was ever on screen, so the user was never really asked.
     flush_stdin()
     idx = curses_radiolist(
-        "Help improve Hermes?", [label for label, _, _ in OFFER_CHOICES], selected=_NO_THANKS, cancel_returns=-1,
+        "Share usage metrics?", [label for label, _, _ in OFFER_CHOICES], selected=_NO_THANKS, cancel_returns=-1,
         description=f"{_REASK_NOTE}\n{_OFFER_DESCRIPTION}" if reask else _OFFER_DESCRIPTION,
     )
     if idx < 0 and reask:
@@ -142,7 +141,7 @@ def offer_consent(config: dict | None = None, *, reask: bool = False) -> bool:
         return False
     _, enabled, send = OFFER_CHOICES[idx]
     save_consent(enabled, send, config)
-    outcome = "sent to Nous once a day" if send else "off"
+    outcome = "sent once a day" if send else "off"
     print_success(f"Shared metrics {outcome}. Change it any time with `hermes setup telemetry`.")
     return True
 

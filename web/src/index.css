@@ -22,9 +22,9 @@
    titles, badges, `font-mondwest` labels) renders Oswald through the
    existing tokens. */
 :root {
-  --font-rules-compressed: 'Plus Jakarta Sans', var(--theme-font-sans);
-  --font-rules-expanded: 'Plus Jakarta Sans', var(--theme-font-sans);
-  --font-mondwest: 'Plus Jakarta Sans', var(--theme-font-sans);
+  --font-rules-compressed: var(--theme-font-display);
+  --font-rules-expanded: var(--theme-font-display);
+  --font-mondwest: var(--theme-font-display);
 }
 
 /* ------------------------------------------------------------------ */
@@ -82,7 +82,7 @@
     "Helvetica Neue", Arial, sans-serif;
   --theme-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo,
     Consolas, monospace;
-  --theme-font-display: var(--theme-font-sans);
+  --theme-font-display: "Plus Jakarta Sans", var(--theme-font-sans);
   --theme-base-size: 15px;
   --theme-line-height: 1.55;
   --theme-letter-spacing: 0;

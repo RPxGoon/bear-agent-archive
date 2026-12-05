@@ -8,13 +8,10 @@ description: "Browser-based administration panel for managing configuration, API
 
 The web dashboard is a browser-based UI for managing your Hermes Agent installation. Instead of editing YAML files or running CLI commands, you can configure settings, manage API keys, and monitor sessions from a clean web interface.
 
-:::warning Deprecated
-`hermes dashboard` is deprecated: the gateway's Webapp (`hermes webapp`) and Hermes Desktop replace it. See what a
-move would do with `hermes gateway migrate --backends --apply --dry-run` (see
-[Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway)). `hermes serve` is
-deprecated as a way to host chats: the gateway is the supported backend for Hermes Desktop, the Webapp and the
-mobile apps. Both commands say so once, after their ready line, when started in a terminal, and in `--help`, and the
-dashboard shows a banner; nothing else about them changes.
+:::note
+`hermes serve` is deprecated as a way to host chats: the gateway is the supported backend for Bear Desktop, the
+Webapp and the mobile apps. It says so once, after its ready line, when started in a terminal, and in `--help`.
+`hermes dashboard` is Bear Agent's control panel and stays.
 :::
 
 :::tip
@@ -1745,7 +1742,7 @@ When you run `hermes update`, the web frontend is automatically rebuilt with the
 
 ## Themes & plugins
 
-The dashboard ships with eight built-in themes and can be extended with user-defined themes, plugin tabs, and backend API routes — all drop-in, no repo clone needed.
+The dashboard ships with fourteen built-in themes and can be extended with user-defined themes, plugin tabs, and backend API routes — all drop-in, no repo clone needed.
 
 **Switch themes live** from the header bar — click the palette icon next to the language switcher. Selection persists to `config.yaml` under `dashboard.theme` and is restored on page load.
 
@@ -1755,14 +1752,22 @@ Built-in themes:
 
 | Theme | Character |
 |-------|-----------|
-| **Hermes Teal** (`default`) | Dark teal + cream, system fonts, comfortable spacing |
-| **Hermes Teal (Large)** (`default-large`) | Same as default with 18px text and roomier spacing |
-| **Nous Blue** (`nous-blue`) | Nous-branded blue accents with airy spacing |
+| **Bear Honey** (`default`) | Warm honey on deep umber, Inter + Plus Jakarta Sans |
+| **Bear Honey (Large)** (`default-large`) | Same as default with 18px text and roomier spacing |
+| **Daylight** (`daylight`) | Light mode: warm paper, umber ink, honey accents |
+| **Noir** (`noir`) | Pure black and white, Playfair Display headlines, a single spotlight |
+| **Midnight Purple** (`midnight-purple`) | Deep violet with lavender light and amethyst glow, Sora |
+| **Hacker Terminal** (`hacker`) | Phosphor green on black, JetBrains Mono + VT323, CRT scanlines |
+| **Synthwave** (`synthwave`) | Hot pink and cyan on indigo, Orbitron headlines, horizon grid |
+| **Aurora** (`aurora`) | Teal and violet northern lights, Manrope |
+| **Forest** (`forest`) | Pine and moss with a warm lantern accent, Fraunces + Nunito Sans |
 | **Midnight** (`midnight`) | Deep blue-violet, Inter + JetBrains Mono |
 | **Ember** (`ember`) | Warm crimson + bronze, Spectral serif + IBM Plex Mono |
 | **Mono** (`mono`) | Grayscale, IBM Plex, compact |
 | **Cyberpunk** (`cyberpunk`) | Neon green on black, Share Tech Mono |
 | **Rosé** (`rose`) | Pink + ivory, Fraunces serif, spacious |
+
+A saved `nous-blue` theme now opens as **Daylight**.
 
 To build your own theme, add a plugin tab, inject into shell slots, or expose plugin-specific REST endpoints, see **[Extending the Dashboard](./extending-the-dashboard)** — the complete guide covers:
 

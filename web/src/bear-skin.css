@@ -12,6 +12,8 @@
 :root {
   --bear-honey: #f5a524;
   --bear-honey-deep: #e0761a;
+  /* Ink on accent fills. Themes repaint the accent trio from their customCSS. */
+  --bear-on-accent: #1a120b;
   --bear-honey-soft: color-mix(in srgb, var(--bear-honey) 14%, transparent);
   --bear-surface: color-mix(in srgb, var(--midground-base) 4%, var(--background-base));
   --bear-surface-raised: color-mix(in srgb, var(--midground-base) 7%, var(--background-base));
@@ -40,7 +42,7 @@ html h2,
 html h3,
 html .font-expanded,
 html .font-compressed {
-  font-family: 'Plus Jakarta Sans', var(--theme-font-sans);
+  font-family: var(--theme-font-display);
   letter-spacing: -0.015em;
 }
 
@@ -73,7 +75,7 @@ html button.group.relative.grid:active {
 }
 html button.group.relative.grid.bg-midground {
   background: linear-gradient(180deg, var(--bear-honey) 0%, var(--bear-honey-deep) 100%);
-  color: #1a120b;
+  color: var(--bear-on-accent);
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 6px 16px color-mix(in srgb, var(--bear-honey) 22%, transparent);
 }
 html button.group.relative.grid.bg-midground:hover {
@@ -121,7 +123,7 @@ html [role='radiogroup'] {
 }
 html [role='radio'].bg-midground {
   background: linear-gradient(180deg, var(--bear-honey), var(--bear-honey-deep));
-  color: #1a120b;
+  color: var(--bear-on-accent);
   font-weight: 600;
 }
 
@@ -214,4 +216,202 @@ html * {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* ── "Free and Private" local-model tag and setup card ───────────────── */
+.bear-free-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #3ecf8e;
+  background: color-mix(in srgb, #3ecf8e 14%, transparent);
+  border: 1px solid color-mix(in srgb, #3ecf8e 38%, transparent);
+}
+
+.bear-local-card {
+  background-image: radial-gradient(
+    120% 140% at 0% 0%,
+    color-mix(in srgb, #3ecf8e 9%, transparent),
+    transparent 55%
+  );
+}
+
+.bear-steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.bear-steps li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.bear-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--bear-on-accent);
+  background: linear-gradient(135deg, var(--bear-honey), var(--bear-honey-deep));
+}
+
+/* ── Getting started guide (GuidePage.tsx) ───────────────────────────── */
+.bear-guide-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  border-radius: calc(var(--theme-radius) + 4px);
+  border: 1px solid var(--bear-hairline);
+  background:
+    radial-gradient(600px 260px at 100% 0%, color-mix(in srgb, var(--bear-honey) 16%, transparent), transparent 70%),
+    var(--bear-surface);
+  box-shadow: var(--bear-shadow);
+}
+
+.bear-guide-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border-radius: var(--theme-radius);
+  border: 1px solid var(--bear-hairline);
+  background: var(--bear-surface);
+  box-shadow: var(--bear-shadow);
+}
+
+.bear-guide-card.bear-guide-card-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.bear-guide-card a:not(.bear-guide-cta),
+.bear-guide-section p a {
+  color: var(--bear-honey);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bear-guide-card code,
+.bear-guide-section p code,
+.bear-kbd {
+  font-family: var(--theme-font-mono);
+  font-size: 0.85em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--midground-base) 8%, transparent);
+}
+
+.bear-guide-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  width: fit-content;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--bear-honey);
+}
+.bear-guide-cta:hover {
+  gap: 0.55rem;
+}
+
+.bear-theme-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem;
+  border-radius: var(--theme-radius);
+  border: 1px solid var(--bear-hairline);
+  background: var(--bear-surface);
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+}
+.bear-theme-tile:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--bear-honey) 45%, transparent);
+}
+.bear-theme-tile[data-active] {
+  border-color: var(--bear-honey);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bear-honey) 18%, transparent);
+}
+
+.bear-theme-preview {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+  width: 4.5rem;
+  height: 3rem;
+  padding: 0.45rem;
+  border-radius: calc(var(--theme-radius) - 4px);
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.25);
+}
+.bear-theme-preview-bar {
+  width: 55%;
+  height: 0.4rem;
+  border-radius: 999px;
+}
+.bear-theme-preview-line {
+  height: 0.22rem;
+  border-radius: 999px;
+  opacity: 0.55;
+}
+.bear-theme-preview-line.short {
+  width: 70%;
+  opacity: 0.3;
+}
+
+.bear-discord-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--theme-radius);
+  color: #ffffff;
+  background: linear-gradient(135deg, #5865f2 0%, #4752c4 100%);
+  box-shadow: 0 10px 30px rgb(88 101 242 / 0.3);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.bear-discord-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px rgb(88 101 242 / 0.4);
+}
+
+.bear-discord-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: calc(var(--theme-radius) - 2px);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #c9cdfb;
+  background: color-mix(in srgb, #5865f2 16%, transparent);
+  border: 1px solid color-mix(in srgb, #5865f2 35%, transparent);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.bear-discord-link:hover {
+  color: #ffffff;
+  background: #5865f2;
 }

@@ -47,8 +47,8 @@ import { FreeTierSetupNotice } from './free-tier-setup-notice'
 import { DecodedLabel } from './glyph'
 import { SetupGuide, SetupGuideOffer } from './guide'
 import {
-  FeaturedProviderRow,
   FireworksProviderRow,
+  LmStudioProviderRow,
   LocalModelsProviderRow,
   OpenRouterProviderRow,
   ProviderRow,
@@ -122,10 +122,10 @@ const API_KEY_OPTIONS: ApiKeyOption[] = [
   },
   {
     id: 'local',
-    name: 'Local / custom endpoint',
+    name: 'LM Studio / local server',
     envKey: 'OPENAI_BASE_URL',
-    docsUrl: 'https://github.com/NousResearch/hermes-agent#bring-your-own-endpoint',
-    placeholder: 'http://127.0.0.1:8000/v1'
+    docsUrl: 'https://lmstudio.ai/docs/developer/core/server',
+    placeholder: 'http://127.0.0.1:1234/v1'
   }
 ]
 
@@ -663,7 +663,9 @@ export function Picker({ ctx }: { ctx: OnboardingContext }) {
   return (
     <div className="grid gap-2">
       <div className="grid max-h-[60dvh] gap-2 overflow-y-auto p-1">
-        {featured ? <FeaturedProviderRow onSelect={select} provider={featured} /> : null}
+        {/* Bear: a model on your own computer (LM Studio or any local server) leads: free and private. */}
+        <LmStudioProviderRow onClick={() => openKeyForm('OPENAI_BASE_URL')} />
+        {featured ? <ProviderRow onSelect={select} provider={featured} /> : null}
         {/* The no-account path: everything runs on this machine. Shipped
             behind the --local launch flag. (Fireworks moved into the
             expanded list on main.) */}
@@ -731,7 +733,7 @@ function KeyFormStep({
 
   return (
     <div className="grid gap-3">
-      {nous ? <FeaturedProviderRow onSelect={onSelect} provider={nous} /> : null}
+      {nous ? <ProviderRow onSelect={onSelect} provider={nous} /> : null}
       <ApiKeyForm
         canGoBack={hasOauth && !localEndpoint}
         initialEnvKey={localEndpoint ? 'OPENAI_BASE_URL' : initialEnvKey}

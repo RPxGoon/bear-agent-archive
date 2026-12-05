@@ -1,5 +1,7 @@
 import { externalUrlTarget } from '@hermes/shared'
 
+import { bearDocsUrl } from '@/lib/bear-links'
+
 // Structured turn-error descriptor forwarded by the gateway (see
 // agent/error_surface.py). Names WHICH layer of the stack failed and the
 // classifier's failure code so the error card can say what happened in plain
@@ -428,8 +430,8 @@ export interface ErrorCardActions {
 }
 
 export const ERROR_SETUP_GUIDE_URLS = {
-  tls: 'https://hermes-agent.nousresearch.com/docs/user-guide/security#tls-certificate-trust',
-  local: 'https://hermes-agent.nousresearch.com/docs/user-guide/local-models#using-your-own-llama-server'
+  tls: bearDocsUrl('user-guide/security.md#tls-certificate-trust'),
+  local: bearDocsUrl('user-guide/local-models.md#using-your-own-llama-server')
 } as const
 
 /** Provider pages where the user fixes an account-level routing/privacy block. */

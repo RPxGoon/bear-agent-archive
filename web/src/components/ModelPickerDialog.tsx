@@ -15,6 +15,9 @@ import { cn, themedBody } from "@/lib/utils";
 import { queryMatchesProviderOnly } from "@/lib/model-picker-filter";
 import { fuzzyRank, modelSearchText } from "@hermes/shared";
 import { errorMessage } from "@/lib/api-error";
+import { FreePrivateTag } from "@/components/LocalModelCard";
+
+const LOCAL_PROVIDER_SLUGS = new Set(["lmstudio", "ollama"]);
 import {
   formatPickerCurrentLabel,
   isAutoPickerCurrent,
@@ -579,6 +582,7 @@ function ProviderColumn({
               <div className="text-xs text-text-secondary font-mono truncate">
                 {p.slug} · {p.total_models ?? p.models?.length ?? 0} models
               </div>
+              {LOCAL_PROVIDER_SLUGS.has(p.slug) && <FreePrivateTag className="mt-1" />}
             </div>
           </ListItem>
         );

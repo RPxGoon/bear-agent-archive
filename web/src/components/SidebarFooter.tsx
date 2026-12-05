@@ -30,7 +30,7 @@ export function SidebarFooter({ status }: SidebarFooterProps) {
         name="footer-right"
         fallback={
           <a
-            href="https://nousresearch.com"
+            href="https://github.com/RPxGoon/bear-agent"
             target="_blank"
             rel="noopener noreferrer"
             className={cn(

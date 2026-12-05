@@ -887,7 +887,7 @@ export default function PluginsPage() {
 
           <p className="text-xs tracking-[0.06em] text-text-tertiary">
             {t.pluginsPage.catalogHint ??
-              "Curated, Nous-reviewed plugins pinned to exact commits."}
+              "Curated, reviewed plugins pinned to exact commits."}
           </p>
 
           <Input
@@ -908,7 +908,7 @@ export default function PluginsPage() {
               {t.pluginsPage.catalogEmpty ?? "No catalog entries match."}{" "}
               <a
                 className="underline"
-                href="https://hermes-agent.nousresearch.com/docs/user-guide/features/plugin-catalog"
+                href="https://github.com/RPxGoon/bear-agent/blob/main/website/docs/user-guide/features/plugin-catalog.md"
                 target="_blank"
                 rel="noreferrer"
               >

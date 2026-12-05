@@ -1,6 +1,6 @@
 import { RowButton } from '@/components/ui/row-button'
 import { useI18n } from '@/i18n'
-import { Check, ChevronRight, Terminal } from '@/lib/icons'
+import { Check, ChevronRight, ShieldLock, Terminal } from '@/lib/icons'
 import { PROVIDER_DISPLAY_NAMES } from '@/lib/model-status-label'
 import type { OAuthProvider } from '@/types/hermes'
 
@@ -120,6 +120,37 @@ export function LocalModelsProviderRow({ onClick }: { onClick: () => void }) {
 
   return (
     <KeyProviderRow onClick={onClick} pitch={t.onboarding.localModelsPitch} title={t.onboarding.localModelsTitle} />
+  )
+}
+
+/** Green "Free and Private" tag: the model runs on the person's own machine. */
+export function FreePrivateTag() {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+      <ShieldLock className="size-3" />
+      Free and Private
+    </span>
+  )
+}
+
+/** LM Studio (or any local OpenAI-compatible server): no account, no key, nothing leaves the machine. */
+export function LmStudioProviderRow({ onClick }: { onClick: () => void }) {
+  return (
+    <RowButton className={PROVIDER_ROW_CLASS} onClick={onClick}>
+      <div className="min-w-0">
+        <div className="flex items-center gap-2">
+          <span className="text-[length:var(--conversation-text-font-size)] font-semibold">
+            LM Studio &amp; local models
+          </span>
+          <FreePrivateTag />
+        </div>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">
+          Run a model on your own computer with LM Studio, Ollama or any local server. Start the server in LM
+          Studio&apos;s Developer tab, then paste its address (usually http://127.0.0.1:1234/v1).
+        </p>
+      </div>
+      <ChevronRight className="size-4 text-muted-foreground transition group-hover:text-foreground" />
+    </RowButton>
   )
 }
 

@@ -123,6 +123,9 @@ def publishes_service_launcher(repo_root: Path) -> bool:
             and resolve_store_python(repo_root, publication=True) is not None)
 
 
+#: Bear Agent's own name for the ``hermes`` command, published next to it on PATH.
+BEAR_COMMAND = "bear"
+
 #: Launcher command names — keep in lockstep with scripts/install.ps1
 #: Publish-UserCommand and hermes_cli/_install_repair.py.
 WINDOWS_BIN_LAUNCHERS = ("hermes", "hermes-acp")
@@ -587,6 +590,14 @@ def _owns_launcher(target: Path, root: Path) -> bool:
     return False
 
 
+#: User-bin commands that forward to another install launcher. ``bear`` execs ``hermes`` (not its own entry
+#: point) so every running process still carries the ``hermes`` name the gateway/updater identity checks read.
+_CONVENIENCE_COMMANDS = {
+    "hermes-agent": lambda root: [str(root / ".hermes/bin/hermes"), "--run-module", "run_agent"],
+    BEAR_COMMAND: lambda root: [str(root / ".hermes/bin/hermes")],
+}
+
+
 def _publish_conveniences(root: Path, out_dir: Path, names, *, create: bool = True) -> dict[Path, bool]:
     """User-bin commands forward to durable local launchers, not a Python pin."""
     if create:
@@ -599,8 +610,7 @@ def _publish_conveniences(root: Path, out_dir: Path, names, *, create: bool = Tr
         if (not create or target.exists() or target.is_symlink()) and not _owns_launcher(target, root):
             continue
         before = target.lstat().st_mtime_ns if target.exists() or target.is_symlink() else None
-        command = ([str(root / ".hermes/bin/hermes"), "--run-module", "run_agent"]
-                   if name == "hermes-agent" else [str(root / ".hermes/bin" / name)])
+        command = _CONVENIENCE_COMMANDS.get(name, lambda r: [str(r / ".hermes/bin" / name)])(root)
         if _write_shell(target, command) is None:
             raise OSError(f"could not publish launcher {target}")
         published[target] = before != target.lstat().st_mtime_ns
@@ -942,7 +952,8 @@ def expose_cli(project_root: Path | None = None, *, create: bool = True) -> dict
                 dirs.append(directory)
         written = []
         for directory in dirs:
-            published = _publish_conveniences(root, directory, (*WINDOWS_BIN_LAUNCHERS, "hermes-agent"), create=create)
+            published = _publish_conveniences(
+                root, directory, (*WINDOWS_BIN_LAUNCHERS, "hermes-agent", BEAR_COMMAND), create=create)
             written.extend(path.name for path, changed in published.items() if changed)
         return {"ok": True, "written": written}
     except OSError as exc:
@@ -1087,6 +1098,17 @@ def _broadcast_environment_change() -> None:
         pass
 
 
+def _write_windows_bear(directory: Path) -> Path | None:
+    """``bear.cmd`` next to the published ``hermes`` launcher: it runs that launcher, so the agent
+    process is still ``hermes`` to every identity check."""
+    body = '@"%~dp0hermes" %*\r\n'
+    target = directory / f"{BEAR_COMMAND}.cmd"
+    with suppress(OSError):
+        if target.read_text(encoding="utf-8") == body:
+            return target
+    return _write_atomic(target, lambda staging: staging.write_text(body, encoding="utf-8", newline=""))
+
+
 def _expose_windows_user_bin(root: Path, *, create: bool) -> dict:
     """Windows twin of expose_cli's POSIX half.
 
@@ -1116,6 +1138,8 @@ def _expose_windows_user_bin(root: Path, *, create: bool) -> dict:
         if len(written) != len(WINDOWS_BIN_LAUNCHERS):
             return {"ok": False, "error": "source launcher publication failed"}
         names = [Path(path).name for path in written]
+        if (bear := _write_windows_bear(directory)) is not None:
+            names.append(bear.name)
         if not owns_user_path(directory.parent):
             # New consoles resolve another home; its launchers stay in its own bin.
             return {"ok": True, "skipped": "User PATH belongs to the home new consoles use", "written": names}

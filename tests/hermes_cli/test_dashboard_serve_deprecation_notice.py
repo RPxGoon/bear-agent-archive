@@ -1,5 +1,5 @@
-"""``hermes dashboard`` / ``hermes serve`` say they are deprecated: one line on a terminal's stderr once the server is
-ready, and an epilog in ``--help``. Print-only: the first line a program reads (the ready or port-in-use sentinel)
+"""``hermes serve`` says it is deprecated: one line on a terminal's stderr once the server is
+ready, and an epilog in ``--help``. ``hermes dashboard`` is Bear Agent's control panel and says nothing. Print-only: the first line a program reads (the ready or port-in-use sentinel)
 stays first, piped or on one terminal with stderr; a refusal prints what it always did; a backend an app starts for
 itself (``--isolated``, ``HERMES_DESKTOP``) gets no line."""
 import io
@@ -14,10 +14,9 @@ import pytest
 
 from hermes_cli import main_dashboard
 from hermes_cli.subcommands import dashboard as dashboard_cmd
-from hermes_cli.subcommands.dashboard import DASHBOARD_DEPRECATION, SERVE_DEPRECATION, build_serve_parser
+from hermes_cli.subcommands.dashboard import SERVE_DEPRECATION, build_serve_parser
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-_DRY_RUN = "`hermes gateway migrate --backends --apply --dry-run`"
 
 
 class _Tty(io.StringIO):
@@ -25,12 +24,12 @@ class _Tty(io.StringIO):
         return True
 
 
-@pytest.mark.parametrize("headless, text", [(True, SERVE_DEPRECATION), (False, DASHBOARD_DEPRECATION)])
-def test_one_line_on_a_terminals_stderr(monkeypatch, capsys, headless, text):
+@pytest.mark.parametrize("headless, expected", [(True, f"⚠ {SERVE_DEPRECATION}\n"), (False, "")])
+def test_serve_gets_one_line_on_a_terminals_stderr_and_the_dashboard_none(monkeypatch, capsys, headless, expected):
     monkeypatch.delenv("HERMES_DESKTOP", raising=False)
     monkeypatch.setattr(sys, "stderr", _Tty())
     dashboard_cmd.print_deprecation_notice(headless=headless, isolated=False)
-    assert capsys.readouterr().out == "" and sys.stderr.getvalue() == f"⚠ {text}\n"
+    assert capsys.readouterr().out == "" and sys.stderr.getvalue() == expected
 
 
 @pytest.mark.parametrize("tty, isolated, desktop", [(False, False, None), (True, True, None), (True, False, "1"),
@@ -66,23 +65,10 @@ def test_nothing_is_printed_before_the_server_starts(monkeypatch, capsys):
     assert capsys.readouterr().out == "" and sys.stderr.getvalue() == ""
 
 
-def test_the_wording_says_what_replaces_each_and_promises_no_move():
-    assert "deprecated" in DASHBOARD_DEPRECATION
-    assert "the gateway's Webapp (`hermes webapp`) and Hermes Desktop replace it" in DASHBOARD_DEPRECATION
-    assert _DRY_RUN in DASHBOARD_DEPRECATION
-    for text in (DASHBOARD_DEPRECATION, SERVE_DEPRECATION):
-        assert "hermes update" not in text and "moves" not in text
+def test_the_wording_says_what_replaces_serve_and_promises_no_move():
+    assert "hermes update" not in SERVE_DEPRECATION and "moves" not in SERVE_DEPRECATION
     assert "deprecated as a way to host chats" in SERVE_DEPRECATION
     assert "Desktop, the Webapp and the mobile apps" in SERVE_DEPRECATION
-
-
-def test_no_docs_copy_of_the_dashboard_wording_promises_a_move():
-    # The web banner's copy is checked by web/src/components/DashboardDeprecatedBanner.test.tsx.
-    copies = ["website/docs/reference/cli-commands.md", "website/docs/user-guide/features/web-dashboard.md"]
-    for rel in copies:
-        text = (REPO_ROOT / rel).read_text(encoding="utf-8")
-        assert "`hermes update` moves" not in text, rel
-        assert _DRY_RUN in text, rel
 
 
 def _help(*args: str) -> subprocess.CompletedProcess:
@@ -91,16 +77,20 @@ def _help(*args: str) -> subprocess.CompletedProcess:
                           capture_output=True, text=True, timeout=120, check=False)
 
 
-@pytest.mark.parametrize("command, text", [("serve", SERVE_DEPRECATION), ("dashboard", DASHBOARD_DEPRECATION)])
-def test_help_carries_the_notice_and_the_desktop_capability_probe_still_matches(tmp_path, command, text):
-    res = _help(command)
+def test_serve_help_carries_the_notice_and_the_desktop_capability_probe_still_matches(tmp_path):
+    res = _help("serve")
     assert res.returncode == 0
-    flat = " ".join(res.stdout.split())
-    assert " ".join(text.split()) in flat
-    if command == "serve":  # what Desktop's SSH probe greps for in `serve --help`
-        assert "--ssh-session-token-file" in res.stdout and "--ssh-owner-nonce" in res.stdout
-        lean = " ".join(build_serve_parser(cmd_dashboard=lambda a: None).format_help().split())
-        assert " ".join(text.split()) in lean
+    text = " ".join(SERVE_DEPRECATION.split())
+    assert text in " ".join(res.stdout.split())
+    # What Desktop's SSH probe greps for in `serve --help`.
+    assert "--ssh-session-token-file" in res.stdout and "--ssh-owner-nonce" in res.stdout
+    assert text in " ".join(build_serve_parser(cmd_dashboard=lambda a: None).format_help().split())
+
+
+def test_dashboard_help_is_not_deprecated():
+    res = _help("dashboard")
+    assert res.returncode == 0
+    assert "deprecated" not in res.stdout
 
 
 def _env(tmp_path: Path, **extra) -> dict:

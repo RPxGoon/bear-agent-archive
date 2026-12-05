@@ -948,6 +948,10 @@ class TestBuildNousBundle:
 
 
 class TestRunDebugShareNous:
+    @pytest.fixture(autouse=True)
+    def _configured_store(self, monkeypatch):
+        monkeypatch.setattr("hermes_cli.diagnostics_upload.NAS_BASE", "https://diagnostics.test")
+
     def _args(self, **over):
         class _A:
             lines = 50

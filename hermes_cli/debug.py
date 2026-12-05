@@ -614,7 +614,10 @@ def run_debug_slash(cmd_original: str = "") -> None:
 
 def _run_debug_share_nous(args, *, log_lines: int, redact: bool) -> None:
     """``hermes debug share --nous``: gzip the same bundle into the Nous envelope → Nous-S3."""
-    from hermes_cli.diagnostics_upload import share_to_nous
+    from hermes_cli.diagnostics_upload import NAS_BASE, NO_UPLOAD_TARGET, share_to_nous
+    if not NAS_BASE:
+        print(NO_UPLOAD_TARGET)
+        return
     print(_NOUS_PRIVACY_NOTICE)
     if not _confirm_upload(args):
         return
@@ -644,12 +647,10 @@ def _run_debug_share_nous(args, *, log_lines: int, redact: bool) -> None:
           else f"  (no view URL returned; upload id: {res.get('id', '?')})")
     print(f"\n⏱  Auto-deletes at {expires_at} (14-day retention)." if expires_at
           else "\n⏱  Auto-deletes after 14 days.")
-    print("\nShare this private link with the Nous team — only Nous staff "
-          "(via Google login) can open it.\n"
+    print("\nShare this private link with whoever runs that diagnostics store.\n"
           "\nPick up the discussion in:\n"
-          "  GitHub Issues        https://github.com/NousResearch/hermes-agent/issues\n"
-          "  Nous Portal Support  https://portal.nousresearch.com/help\n"
-          "  Discord              https://discord.gg/NousResearch")
+          "  GitHub Issues        https://github.com/RPxGoon/bear-agent/issues\n"
+          "  Discord              https://discord.gg/WQxUfj9X5x")
 
 
 def run_debug_delete(args):

@@ -14,24 +14,20 @@ import os
 import sys
 from typing import Callable
 
-#: Deprecation notices, printed once the server is ready (on a terminal's stderr, never for a backend an app
-#: starts for itself) and in --help. The one place to change their wording; the docs and the dashboard's banner
-#: say the same.
-DASHBOARD_DEPRECATION = (
-    "`hermes dashboard` is deprecated: the gateway's Webapp (`hermes webapp`) and Hermes Desktop replace it. "
-    "See what a move would do with `hermes gateway migrate --backends --apply --dry-run`.")
+#: ``serve``'s deprecation notice, printed once the server is ready (on a terminal's stderr, never for a backend an
+#: app starts for itself) and in --help. Bear Agent keeps ``dashboard`` as its control panel, so it has none.
 SERVE_DEPRECATION = (
-    "`hermes serve` is deprecated as a way to host chats: the gateway is the supported backend for Hermes "
+    "`hermes serve` is deprecated as a way to host chats: the gateway is the supported backend for Bear "
     "Desktop, the Webapp and the mobile apps.")
 
 
 def print_deprecation_notice(*, headless: bool, isolated: bool) -> None:
-    """One line on a terminal's stderr, called once the ready sentinel is out (so a program reading the merged
-    output still sees the sentinel first, and a refusal prints nothing new). A backend an app starts for itself
-    (``--isolated``, ``HERMES_DESKTOP`` set) gets no line. Never raises."""
+    """One line on a terminal's stderr for ``serve``, called once the ready sentinel is out (so a program reading
+    the merged output still sees the sentinel first, and a refusal prints nothing new). A backend an app starts for
+    itself (``--isolated``, ``HERMES_DESKTOP`` set) gets no line, nor does the dashboard. Never raises."""
     with contextlib.suppress(Exception):
-        if not isolated and not os.environ.get("HERMES_DESKTOP") and sys.stderr.isatty():
-            print(f"⚠ {SERVE_DEPRECATION if headless else DASHBOARD_DEPRECATION}", file=sys.stderr, flush=True)
+        if headless and not isolated and not os.environ.get("HERMES_DESKTOP") and sys.stderr.isatty():
+            print(f"⚠ {SERVE_DEPRECATION}", file=sys.stderr, flush=True)
 
 
 def _add_server_runtime_args(parser) -> None:
@@ -106,9 +102,8 @@ def build_dashboard_parser(
     subparsers, *, cmd_dashboard: Callable, cmd_dashboard_register: Callable) -> None:
     """Attach ``dashboard`` (browser UI) and ``serve`` (headless backend the desktop spawns)."""
     dashboard_parser = subparsers.add_parser(
-        "dashboard", help="Start the web UI dashboard (deprecated)",
-        description="Launch the Hermes Agent web dashboard for managing config, API keys, and sessions",
-        epilog=DASHBOARD_DEPRECATION,
+        "dashboard", help="Open the Bear Agent control panel in your browser",
+        description="Launch the Bear Agent control panel: chat, models, keys, channels, skills, themes and sessions",
     )
     _add_server_runtime_args(dashboard_parser)
     dashboard_parser.add_argument(

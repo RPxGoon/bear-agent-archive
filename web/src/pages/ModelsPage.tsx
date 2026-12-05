@@ -41,6 +41,7 @@ import { useModalBehavior } from "@/hooks/useModalBehavior";
 import { usePageHeader } from "@/contexts/usePageHeader";
 import { useI18n } from "@/i18n";
 import { PluginSlot } from "@/plugins";
+import { LocalModelCard } from "@/components/LocalModelCard";
 import { ModelPickerDialog } from "@/components/ModelPickerDialog";
 import { ModelReloadConfirm } from "@/components/ModelReloadConfirm";
 import { errorMessage } from "@/lib/api-error";
@@ -1267,6 +1268,8 @@ export default function ModelsPage() {
       <PluginSlot name="models:top" />
 
       <div className="grid min-w-0 gap-6 lg:grid-cols-2">
+        <LocalModelCard onSaved={onAssigned} />
+
         <ModelSettingsPanel
           aux={aux}
           refreshKey={saveKey}

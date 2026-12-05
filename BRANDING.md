@@ -47,3 +47,16 @@ Where they live:
 User-visible strings say "Bear" / "Bear Agent". Strings the backend matches or emits (error
 sentences, the "Hey Hermes" wake phrase, header names such as `X-Hermes-Session-Token`) are left as
 they are until the Python side is renamed with them.
+
+## The `bear` command
+
+`bear` is a convenience launcher published next to `hermes` (`~/.local/bin/bear` on Linux/macOS,
+`bear.cmd` on Windows) that runs the same `hermes` launcher. It is a wrapper, not a second entry
+point, because the updater and gateway identify their own processes by the `hermes` executable
+name. Every `hermes …` command works as `bear …`.
+
+## Links
+
+Community and help links point at the Bear Agent Discord (`https://discord.gg/WQxUfj9X5x`) and the
+`RPxGoon/bear-agent` GitHub repository; docs links point at `website/docs` on GitHub. Third-party
+provider names (including Nous Portal as one inference provider among many) stay as they are.

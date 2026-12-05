@@ -1,4 +1,4 @@
-"""Tests for ``hermes_cli.diagnostics_upload`` — the Nous-S3 upload client.
+"""Tests for ``hermes_cli.diagnostics_upload`` — the diagnostics-store upload client (off by default).
 
 All network I/O is mocked at ``urllib.request.urlopen``; no real requests
 are made.
@@ -10,6 +10,21 @@ import urllib.error
 from unittest.mock import MagicMock, patch
 
 import pytest
+
+
+@pytest.fixture(autouse=True)
+def _configured_store(monkeypatch):
+    """The client against an owner-configured store; Bear Agent ships none."""
+    monkeypatch.setattr("hermes_cli.diagnostics_upload.NAS_BASE", "https://diagnostics.test")
+
+
+def test_nothing_is_uploaded_without_a_configured_store(monkeypatch):
+    from hermes_cli import diagnostics_upload
+
+    monkeypatch.setattr(diagnostics_upload, "NAS_BASE", "")
+    with patch("urllib.request.urlopen") as urlopen, pytest.raises(RuntimeError, match="does not upload"):
+        diagnostics_upload.share_to_nous(b"bundle")
+    urlopen.assert_not_called()
 
 
 def _resp(*, status=200, body=b""):

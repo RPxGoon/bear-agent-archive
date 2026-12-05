@@ -127,8 +127,8 @@ export const githubTheme: DesktopTheme = {
  */
 export const nousTheme: DesktopTheme = {
   name: 'nous',
-  label: 'Nous',
-  description: 'GitHub chrome, Nous blue accent',
+  label: 'Classic Blue',
+  description: 'GitHub chrome with a bright blue accent',
   ...THEME_PRESET_PALETTES.nous,
   typography: {
     fontSans: SYSTEM_SANS,
@@ -327,7 +327,7 @@ export const solarizedTheme: DesktopTheme = {
  */
 export const nousAltTheme: DesktopTheme = {
   name: 'nous-alt',
-  label: 'Nous Alt',
+  label: 'Cobalt',
   description: 'Glass neutrals, cream on mission-blue',
   ...THEME_PRESET_PALETTES['nous-alt'],
   typography: {
@@ -512,6 +512,90 @@ export const slateTheme: DesktopTheme = {
   }
 }
 
+/** Deep violet night with lavender light. Matches the dashboard theme of the same name. */
+export const midnightPurpleTheme: DesktopTheme = {
+  name: 'midnight-purple',
+  label: 'Midnight Purple',
+  description: 'Deep violet night with lavender light and amethyst glow',
+  ...THEME_PRESET_PALETTES['midnight-purple'],
+  typography: {
+    fontSans: `"Sora", ${SYSTEM_SANS}`,
+    fontMono: `"JetBrains Mono", ${SYSTEM_MONO}`,
+    fontUrl:
+      'https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap'
+  }
+}
+
+/** Phosphor terminal: green on black, monospace everywhere, faint scanlines. */
+export const hackerTheme: DesktopTheme = {
+  name: 'hacker',
+  label: 'Hacker Terminal',
+  description: 'Phosphor green on black — monospace, scanlines, CRT glow',
+  ...THEME_PRESET_PALETTES.hacker,
+  typography: {
+    fontSans: `"JetBrains Mono", ${THAI_SANS_FALLBACK}, ${SYSTEM_MONO}`,
+    fontMono: `"JetBrains Mono", ${SYSTEM_MONO}`,
+    fontUrl: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap'
+  },
+  customCSS: `
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2147483646;
+      background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.16) 3px);
+      mix-blend-mode: multiply;
+    }
+    ::selection {
+      background: #39ff7a;
+      color: #001a08;
+    }
+  `
+}
+
+/** Neon sunset: hot pink and electric cyan on indigo. */
+export const synthwaveTheme: DesktopTheme = {
+  name: 'synthwave',
+  label: 'Synthwave',
+  description: 'Neon sunset — hot pink and electric cyan on indigo',
+  ...THEME_PRESET_PALETTES.synthwave,
+  typography: {
+    fontSans: `"Space Grotesk", ${SYSTEM_SANS}`,
+    fontMono: `"JetBrains Mono", ${SYSTEM_MONO}`,
+    fontUrl:
+      'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap'
+  }
+}
+
+/** Northern lights: teal and violet over a deep arctic night. */
+export const auroraTheme: DesktopTheme = {
+  name: 'aurora',
+  label: 'Aurora',
+  description: 'Northern lights — teal and violet over an arctic night',
+  ...THEME_PRESET_PALETTES.aurora,
+  typography: {
+    fontSans: `"Manrope", ${SYSTEM_SANS}`,
+    fontMono: `"JetBrains Mono", ${SYSTEM_MONO}`,
+    fontUrl:
+      'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap'
+  }
+}
+
+/** Pine shade and moss with a warm lantern accent. */
+export const forestTheme: DesktopTheme = {
+  name: 'forest',
+  label: 'Forest',
+  description: 'Pine shade and soft moss with a warm lantern glow',
+  ...THEME_PRESET_PALETTES.forest,
+  typography: {
+    fontSans: `"Nunito Sans", ${SYSTEM_SANS}`,
+    fontMono: `"JetBrains Mono", ${SYSTEM_MONO}`,
+    fontUrl:
+      'https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap'
+  }
+}
+
 export const BUILTIN_THEMES: Record<string, DesktopTheme> = {
   portal: portalTheme,
   nous: nousTheme,
@@ -525,6 +609,11 @@ export const BUILTIN_THEMES: Record<string, DesktopTheme> = {
   ember: emberTheme,
   mono: monoTheme,
   noir: noirTheme,
+  'midnight-purple': midnightPurpleTheme,
+  hacker: hackerTheme,
+  synthwave: synthwaveTheme,
+  aurora: auroraTheme,
+  forest: forestTheme,
   slate: slateTheme,
   cyberpunk: cyberpunkTheme
 }

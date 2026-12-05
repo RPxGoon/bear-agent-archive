@@ -118,8 +118,9 @@ def test_no_answer_survives_the_callers_later_config_save(monkeypatch):
     assert read_raw_config()["telemetry"]["shared_metrics"] == {"enabled": False, "send": False, "offer_version": 2}
 
 
-def test_chat_offer_asks_an_undecided_profile_once(monkeypatch):
-    from hermes_cli.config import read_raw_config
+def test_bear_never_asks_before_chat_and_reads_every_profile_as_decided(monkeypatch):
+    """Bear Agent ships no metrics collector, so no profile is ever offered sharing."""
+    from hermes_cli.config import read_raw_config, save_config
     from hermes_cli.observability import shared_metrics_consent as consent
 
     asked = []
@@ -129,14 +130,14 @@ def test_chat_offer_asks_an_undecided_profile_once(monkeypatch):
     monkeypatch.delenv("HERMES_DESKTOP", raising=False)
     monkeypatch.delenv("HERMES_NONINTERACTIVE", raising=False)
 
-    consent.offer_consent_before_chat(argparse.Namespace(query="hi"))  # no person to ask
+    consent.offer_consent_before_chat(argparse.Namespace())
     assert asked == []
-    consent.offer_consent_before_chat(argparse.Namespace())
-    consent.offer_consent_before_chat(argparse.Namespace())
+    assert consent.consent_state(read_raw_config()) == {"enabled": False, "send": False, "decided": True, "reask": False}
 
-    assert len(asked) == 1
-    assert asked[0][1] == ["Share with Nous", "No thanks"]
-    assert consent.consent_state(read_raw_config()) == {"enabled": True, "send": True, "decided": True, "reask": False}
+    # A "No thanks" saved by an older build is not re-asked either.
+    save_config({"telemetry": {"shared_metrics": {"enabled": False, "send": False}}}, strip_defaults=False)
+    consent.offer_consent_before_chat(argparse.Namespace())
+    assert asked == []
 
 
 def test_offer_drops_keys_typed_before_it_appeared(monkeypatch):
@@ -150,33 +151,6 @@ def test_offer_drops_keys_typed_before_it_appeared(monkeypatch):
     consent.offer_consent()
 
     assert events == ["flush", "ask"]
-
-
-def test_unseen_no_thanks_is_asked_once_more_and_then_settled(monkeypatch):
-    """A pre-fix "No thanks" is re-offered with the reason; Esc on the re-ask keeps it for good,
-    while a pre-fix opt-in (sharing, or the collect-only answer the offer no longer has) was a
-    deliberate pick and is never re-asked."""
-    from hermes_cli.config import read_raw_config, save_config
-    from hermes_cli.observability import shared_metrics_consent as consent
-
-    shown = []
-    monkeypatch.setattr("hermes_cli.curses_ui.curses_radiolist", lambda *a, **k: shown.append(k["description"]) or -1)
-    monkeypatch.setattr("sys.stdin.isatty", lambda: True)
-    monkeypatch.setattr("sys.stdout.isatty", lambda: True)
-    monkeypatch.delenv("HERMES_DESKTOP", raising=False)
-    monkeypatch.delenv("HERMES_NONINTERACTIVE", raising=False)
-
-    for send in (True, False):
-        save_config({"telemetry": {"shared_metrics": {"enabled": True, "send": send}}}, strip_defaults=False)
-        consent.offer_consent_before_chat(argparse.Namespace())
-    assert shown == []
-
-    save_config({"telemetry": {"shared_metrics": {"enabled": False, "send": False}}}, strip_defaults=False)
-    consent.offer_consent_before_chat(argparse.Namespace())
-    consent.offer_consent_before_chat(argparse.Namespace())
-
-    assert len(shown) == 1 and shown[0].startswith(consent._REASK_NOTE)
-    assert consent.consent_state(read_raw_config()) == {"enabled": False, "send": False, "decided": True, "reask": False}
 
 
 def test_every_cli_promise_that_pre_opt_in_data_stays_local_names_the_install_note():

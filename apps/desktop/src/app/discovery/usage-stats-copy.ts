@@ -38,7 +38,7 @@ const en: UsageStatsCopy = {
     title: 'Share usage stats?',
     body: 'Help improve your experience by sharing Bear usage.',
     details: 'Details',
-    share: 'Share with Nous',
+    share: 'Share stats',
     decline: 'No thanks',
     later: 'Move to notifications'
   },

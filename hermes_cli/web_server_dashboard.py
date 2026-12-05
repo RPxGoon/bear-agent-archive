@@ -329,14 +329,20 @@ def mount_spa(application: FastAPI):
 
 # Built-in themes — label + description only; colors live in web/src/themes/presets.ts.
 _BUILTIN_DASHBOARD_THEMES = [
-    {"name": "default",       "label": "Bear Honey",          "description": "Warm honey on deep umber — the canonical Bear look"},
-    {"name": "default-large", "label": "Bear Honey (Large)",  "description": "Bear Honey with bigger fonts and roomier spacing"},
-    {"name": "nous-blue",     "label": "Nous Blue",           "description": "Light mode — vivid Nous-blue accents on cream canvas"},
-    {"name": "midnight",      "label": "Midnight",            "description": "Deep blue-violet with cool accents"},
-    {"name": "ember",     "label": "Ember",          "description": "Warm crimson and bronze — forge vibes"},
-    {"name": "mono",      "label": "Mono",           "description": "Clean grayscale — minimal and focused"},
-    {"name": "cyberpunk", "label": "Cyberpunk",      "description": "Neon green on black — matrix terminal"},
-    {"name": "rose",      "label": "Rosé",           "description": "Soft pink and warm ivory — easy on the eyes"},
+    {"name": "default",         "label": "Bear Honey",         "description": "Warm honey on deep umber — the canonical Bear look"},
+    {"name": "default-large",   "label": "Bear Honey (Large)", "description": "Bear Honey with bigger fonts and roomier spacing"},
+    {"name": "daylight",        "label": "Daylight",           "description": "Light mode — warm paper, umber ink and honey accents"},
+    {"name": "noir",            "label": "Noir",               "description": "Black-and-white film — pure neutrals, serif headlines, one spotlight"},
+    {"name": "midnight-purple", "label": "Midnight Purple",    "description": "Deep violet night with lavender light and amethyst glow"},
+    {"name": "hacker",          "label": "Hacker Terminal",    "description": "Phosphor green on black — monospace, scanlines, CRT glow"},
+    {"name": "synthwave",       "label": "Synthwave",          "description": "Neon sunset — hot pink, electric cyan and a retro horizon grid"},
+    {"name": "aurora",          "label": "Aurora",             "description": "Northern lights — teal and violet ribbons over an arctic night"},
+    {"name": "forest",          "label": "Forest",             "description": "Pine shade and soft moss with a warm lantern glow"},
+    {"name": "midnight",        "label": "Midnight",           "description": "Deep blue-violet with cool accents"},
+    {"name": "ember",           "label": "Ember",              "description": "Warm crimson and bronze — forge vibes"},
+    {"name": "mono",            "label": "Mono",               "description": "Clean grayscale — minimal and focused"},
+    {"name": "cyberpunk",       "label": "Cyberpunk",          "description": "Neon green on black — matrix terminal"},
+    {"name": "rose",            "label": "Rosé",               "description": "Soft pink and warm ivory — easy on the eyes"},
 ]
 
 

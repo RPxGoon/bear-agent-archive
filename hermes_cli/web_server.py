@@ -210,7 +210,9 @@ def _get_pty_active_session_files(app: FastAPI) -> dict[str, Path]:
     return _app_state_default(app, "pty_active_session_files", dict)
 
 
-app = FastAPI(title="Hermes Agent", version=get_version_info().base_version, lifespan=app_lifespan)
+# No Swagger UI at /docs: that path is the panel's Docs page.
+app = FastAPI(title="Bear Agent", version=get_version_info().base_version, lifespan=app_lifespan,
+              docs_url=None, redoc_url=None)
 
 from hermes_cli.dashboard_auth.body_limit import AuthBodyLimitMiddleware
 
@@ -792,6 +794,7 @@ from hermes_cli.web_routers import (
     files as _files_routes,
     git as _git_routes,
     local_models as _local_models_routes,
+    local_servers as _local_servers_routes,
     status as _status_routes,
     actions as _actions_routes,
     audio as _audio_routes,
@@ -836,6 +839,7 @@ app.include_router(_upload_routes.router, dependencies=[_Depends(_route_on("brow
 app.include_router(_desktop_plugin_routes.router, dependencies=[_Depends(_route_on("desktop_plugins"))])
 app.include_router(_git_routes.router)
 app.include_router(_local_models_routes.router)
+app.include_router(_local_servers_routes.router)
 app.include_router(_status_routes.router)
 app.include_router(_actions_routes.router)
 app.include_router(_audio_routes.router)
@@ -1357,7 +1361,7 @@ def _on_server_started(
     else:
         from hermes_cli.url_utils import format_url_host
 
-        print(f"  Hermes Web UI → http://{format_url_host(host)}:{actual_port}")
+        print(f"  Bear Agent panel → http://{format_url_host(host)}:{actual_port}")
     from hermes_cli.subcommands.dashboard import print_deprecation_notice  # after the sentinel: it stays line 1
     print_deprecation_notice(headless=headless, isolated=isolated)
     _maybe_open_browser(host, actual_port, open_browser, initial_profile)

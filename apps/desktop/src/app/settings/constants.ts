@@ -180,7 +180,7 @@ export const PROVIDER_GROUPS: ProviderPrefix[] = [
   {
     prefix: 'LM_',
     name: 'LM Studio',
-    description: 'Local LM Studio server (OpenAI-compatible)',
+    description: 'Free and Private — run a model on your own computer (OpenAI-compatible)',
     docsUrl: 'https://lmstudio.ai/docs/local-server',
     priority: 17
   },

@@ -193,7 +193,6 @@ let
           "AGENTS.md"
           "CONTRIBUTING.md"
           "SECURITY.md"
-          "README.zh-CN.md"
           ".gitignore"
           "setup-hermes.sh"
         ];

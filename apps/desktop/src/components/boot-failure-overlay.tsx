@@ -9,6 +9,7 @@ import { Loader } from '@/components/ui/loader'
 import { LogView } from '@/components/ui/log-view'
 import type { DesktopConnectionConfig, DesktopOauthLoginResult } from '@/global'
 import { useI18n } from '@/i18n'
+import { BEAR_DISCORD_URL } from '@/lib/bear-links'
 import { WEBAPP_LAUNCH_REQUIRED } from '@/lib/browser-launch-session'
 import { reestablishCloudAgentSession } from '@/lib/cloud-agent-session'
 import { DESKTOP_DOCS_URL } from '@/lib/docs'
@@ -121,7 +122,7 @@ function resolveRecoveryActions(input: RecoveryActionsInput): { actions: Recover
     const discordAction: RecoveryAction = {
       key: 'discord',
       label: copy.cloudDownDiscord,
-      onClick: () => openExternalLink('https://discord.gg/NousResearch'),
+      onClick: () => openExternalLink(BEAR_DISCORD_URL),
       variant: 'ghost'
     }
 

@@ -12,6 +12,8 @@ import {
 import { VersionDetails } from '@/components/version-details'
 import type { DesktopVersionInfo } from '@/global'
 import { useI18n } from '@/i18n'
+import { BEAR_DISCORD_URL, BEAR_REPO_URL } from '@/lib/bear-links'
+import { openExternalLink } from '@/lib/external-link'
 import { Loader2, RefreshCw } from '@/lib/icons'
 import { shortVersion } from '@/lib/version-label'
 import { $cloudOwnsUpdates } from '@/store/cloud-updates'
@@ -139,6 +141,7 @@ function RedesignAbout({ clientOwned, includeUninstall, showBackend, version }: 
     <SettingsContent>
       <SettingsPageDescription>{pages.intro.about}</SettingsPageDescription>
       <SettingsOverview>
+        <BearStartGroup />
         <VersionBundleNotice version={version} />
         <SettingsGroup id={settingElementId(SETTING_IDS.about.updates)} title={pages.version}>
           <SettingsCard>
@@ -156,6 +159,61 @@ function RedesignAbout({ clientOwned, includeUninstall, showBackend, version }: 
         {includeUninstall && <UninstallSection />}
       </SettingsOverview>
     </SettingsContent>
+  )
+}
+
+const openSettings = (query: string): void => {
+  window.location.hash = `#/settings?${query}`
+}
+
+/** Getting started & community: the free local-model path, themes, and the Discord. */
+function BearStartGroup(): ReactElement {
+  return (
+    <SettingsGroup
+      description="New here? Three things worth knowing, and where to ask when you get stuck."
+      title="Getting started & community"
+    >
+      <SettingsCard>
+        <ListRow
+          action={
+            <Button onClick={() => openSettings('tab=providers&pview=custom-endpoints')} size="sm" variant="outline">
+              Set up
+            </Button>
+          }
+          description={
+            <>
+              <span className="font-semibold text-emerald-600 dark:text-emerald-400">Free and Private.</span> Install LM
+              Studio, download a model, start its server (Developer tab, port 1234), then add http://127.0.0.1:1234/v1
+              as a custom endpoint. Ollama, llama.cpp and Jan work the same way.
+            </>
+          }
+          title="Run a model on your own computer"
+        />
+        <ListRow
+          action={
+            <Button onClick={() => openSettings('tab=appearance')} size="sm" variant="outline">
+              Themes
+            </Button>
+          }
+          description="Noir, Midnight Purple, Hacker Terminal, Synthwave, Aurora, Forest and more, plus accent colours and fonts. Type /personality in chat to change how your bear talks."
+          title="Make it yours"
+        />
+        <ListRow
+          action={
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={() => openExternalLink(BEAR_DISCORD_URL)} size="sm">
+                Join the Discord
+              </Button>
+              <Button onClick={() => openExternalLink(BEAR_REPO_URL)} size="sm" variant="outline">
+                GitHub
+              </Button>
+            </div>
+          }
+          description="Get help setting up, share skills and themes, and hear about new features first."
+          title="Bear Agent community"
+        />
+      </SettingsCard>
+    </SettingsGroup>
   )
 }
 

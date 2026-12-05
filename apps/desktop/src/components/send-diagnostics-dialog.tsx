@@ -21,6 +21,7 @@ import {
   DialogTitle
 } from '@/components/ui/dialog'
 import { useI18n } from '@/i18n'
+import { BEAR_DISCORD_URL, BEAR_ISSUES_URL } from '@/lib/bear-links'
 import { ExternalLink as ExternalLinkAnchor, openExternalLink } from '@/lib/external-link'
 import { ExternalLink, Loader2Icon, Lock } from '@/lib/icons'
 import {
@@ -31,9 +32,8 @@ import {
 } from '@/store/send-diagnostics'
 
 const SUPPORT_LINKS = [
-  { key: 'github', url: 'https://github.com/NousResearch/hermes-agent/issues' },
-  { key: 'portal', url: 'https://portal.nousresearch.com/help' },
-  { key: 'discord', url: 'https://discord.gg/NousResearch' }
+  { key: 'discord', url: BEAR_DISCORD_URL },
+  { key: 'github', url: BEAR_ISSUES_URL }
 ] as const
 
 export function SendDiagnosticsHost() {

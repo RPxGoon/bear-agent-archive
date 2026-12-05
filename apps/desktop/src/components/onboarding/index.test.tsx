@@ -48,14 +48,16 @@ afterEach(() => {
 })
 
 describe('onboarding Picker', () => {
-  it('features Nous Portal and hides other providers behind a disclosure', () => {
+  it('leads with the free local option and hides other providers behind a disclosure', () => {
     setProviders([makeOAuthProvider('anthropic', 'Anthropic Claude'), makeOAuthProvider('nous', 'Nous Portal')])
     render(<Picker ctx={ctx} />)
 
+    // Bear leads with LM Studio (free and private); Nous Portal is an ordinary row, not "Recommended".
+    expect(screen.getByText('LM Studio & local models')).toBeTruthy()
+    expect(screen.getByText('Free and Private')).toBeTruthy()
     expect(screen.getByText('Nous Portal')).toBeTruthy()
-    expect(screen.getByText('Recommended')).toBeTruthy()
-    // Fireworks stays behind the disclosure with the other alternatives; only
-    // Nous Portal is visible before the user expands the list.
+    expect(screen.queryByText('Recommended')).toBeNull()
+    // Fireworks stays behind the disclosure with the other alternatives.
     expect(screen.queryByText('Fireworks AI')).toBeNull()
     expect(screen.queryByText('Anthropic Account')).toBeNull()
 
@@ -99,7 +101,6 @@ describe('onboarding Picker', () => {
     render(<Picker ctx={ctx} />)
 
     expect(screen.getByText('Nous Portal')).toBeTruthy()
-    expect(screen.getByText('Recommended')).toBeTruthy()
     expect(screen.getByText('Fireworks AI')).toBeTruthy()
     cleanup()
 
@@ -142,7 +143,7 @@ describe('ApiKeyForm manual local-model fallback', () => {
 
     render(<ApiKeyForm canGoBack={false} initialEnvKey="OPENAI_BASE_URL" onBack={() => undefined} onSave={onSave} />)
 
-    fireEvent.change(screen.getByPlaceholderText('http://127.0.0.1:8000/v1'), {
+    fireEvent.change(screen.getByPlaceholderText('http://127.0.0.1:1234/v1'), {
       target: { value: 'https://api.cohere.ai/compatibility/v1' }
     })
 
@@ -165,7 +166,7 @@ describe('ApiKeyForm manual local-model fallback', () => {
       expect(onSave).toHaveBeenLastCalledWith(
         'OPENAI_BASE_URL',
         'https://api.cohere.ai/compatibility/v1',
-        'Local / custom endpoint',
+        'LM Studio / local server',
         '',
         'command-a-plus-05-2026'
       )

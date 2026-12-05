@@ -133,8 +133,10 @@ async def test_gateway_debug_uploads_only_the_summary(pii_home):
     assert "RateLimitError" in uploaded[0]
 
 
-def test_nous_share_still_carries_redacted_log_tails(pii_home):
+def test_nous_share_still_carries_redacted_log_tails(pii_home, monkeypatch):
     from hermes_cli.debug import run_debug_share
+
+    monkeypatch.setattr("hermes_cli.diagnostics_upload.NAS_BASE", "https://diagnostics.test")
 
     with patch("hermes_cli.diagnostics_upload.share_to_nous",
                return_value={"id": "x", "viewUrl": "https://v"}) as share, \

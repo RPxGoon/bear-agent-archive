@@ -74,6 +74,8 @@ def runtime():
 
 
 def _config(**shared):
+    # Bear Agent ships no collector, so a sending profile always names one.
+    shared.setdefault("endpoint", "https://collector.test/v1")
     return {"telemetry": {"shared_metrics": shared}}
 
 
