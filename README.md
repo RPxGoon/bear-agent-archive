@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="web/public/bear-mark.svg" alt="Bear Agent" width="120">
+  <img src="assets/banner.png" alt="Bear Agent: your own AI agent. Runs anywhere. Free and private." width="100%">
 </p>
-
-<h1 align="center">Bear Agent</h1>
 
 <p align="center">
   <b>Your own AI agent. It chats, codes, browses, remembers, runs on a schedule and answers you on every messaging app.</b>
