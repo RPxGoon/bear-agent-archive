@@ -510,12 +510,12 @@ def install_bear_child_env() -> None:
             kwargs["env"] = bear_child_env(kwargs.get("env"))
         original(self, args, *rest, **kwargs)
 
-    __init__._bear_child_env = True  # type: ignore[attr-defined]
-    subprocess.Popen.__init__ = __init__  # type: ignore[method-assign]
+    __init__._bear_child_env = True  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+    subprocess.Popen.__init__ = __init__  # type: ignore[method-assign]  # ty: ignore[invalid-assignment]
 
 
 def migrate_legacy_home() -> None:
-    """Move a pre-rename ``~/.bear`` to ``~/.bear`` before anything resolves the home."""
+    """Move a pre-rename ``~/.hermes`` to ``~/.bear`` before anything resolves the home."""
     try:
         from hermes_constants import migrate_legacy_home as _migrate
     except ImportError:

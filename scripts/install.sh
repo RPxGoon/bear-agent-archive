@@ -96,7 +96,7 @@ case "$CHANNEL" in
 esac
 
 if [ -z "$HERMES_HOME" ]; then
-    # The data folder is ~/.bear. A pre-rename ~/.bear moves there once and stays reachable through a
+    # The data folder is ~/.bear. A pre-rename ~/.hermes moves there once and stays reachable through a
     # link at its old name (as hermes_constants.migrate_legacy_home does on every launch).
     HERMES_HOME="$HOME/.bear"
     if [ ! -e "$HERMES_HOME" ] && [ -d "$HOME/.hermes" ] && [ ! -L "$HOME/.hermes" ]; then

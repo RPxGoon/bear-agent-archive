@@ -112,7 +112,7 @@ def _link_directory(link: Path, target: Path) -> None:
 
 
 def migrate_legacy_home() -> None:
-    """Move a pre-rename ``~/.bear`` to ``~/.bear`` once, and keep a link at the old name so
+    """Move a pre-rename ``~/.hermes`` to ``~/.bear`` once, and keep a link at the old name so
     services, launchers, scripts and remote tools that still name it reach the same data.
 
     Only for the platform default: an explicit HERMES_HOME (or BEAR_HOME) is the user's choice, and a
