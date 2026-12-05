@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import pytest
 
-_DOCS_ANCHOR = "whatsapp/#customer-facing-bot"
+_DOCS_ANCHOR = "whatsapp.md#customer-facing-bot"
 
 
 @pytest.fixture
