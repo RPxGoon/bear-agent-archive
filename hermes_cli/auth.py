@@ -31,10 +31,7 @@ from typing import Any, Callable, Dict, FrozenSet, Iterable, List, Literal, Opti
 from urllib.parse import urlparse
 
 from agent.auxiliary_unavailable import no_provider_message_for_profile
-from hermes_constants import (
-    OPENROUTER_BASE_URL, display_hermes_home, hermes_home_key, mkdir_under_hermes_home, platform_default_home_under,
-    secure_parent_dir,
-)
+from hermes_constants import OPENROUTER_BASE_URL, display_hermes_home, hermes_home_key, mkdir_under_hermes_home, platform_default_home_under, secure_parent_dir
 from agent.credential_persistence import sanitize_borrowed_credential_payload
 from hermes_cli.auth_store_paths import _resolved_key, open_lock_file, store_lock_path
 from hermes_cli.auth_store_read import read_store_text

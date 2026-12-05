@@ -1959,7 +1959,7 @@ def is_linux() -> bool:
     return sys.platform.startswith("linux")
 
 
-from hermes_constants import is_container, is_termux, is_wsl
+from hermes_constants import is_container, is_termux, is_wsl, platform_default_home_under
 
 
 def _wsl_systemd_operational() -> bool:
@@ -2936,8 +2936,6 @@ def _hermes_home_for_target_user(target_home_dir: str) -> str:
     current_hermes_raw = os.environ.get("HERMES_HOME", "").strip()
     current_hermes = Path(current_hermes_raw).expanduser() if current_hermes_raw else get_hermes_home()
     # Keep paths lexical: resolving a non-existent path can bake a different HERMES_HOME into the unit.
-    from hermes_constants import platform_default_home_under
-
     current_default = platform_default_home_under(Path.home())
     target_default = platform_default_home_under(target_home_dir)
     try:
@@ -3103,8 +3101,6 @@ def generate_systemd_unit(system: bool = False, run_as_user: str | None = None) 
         username, group_name, home_dir, uid = _system_service_identity(run_as_user)
         hermes_home = _hermes_home_for_target_user(home_dir)
         # Profile arg relative to the TARGET user's data folder when hermes_home lives under it.
-        from hermes_constants import platform_default_home_under
-
         target_root = platform_default_home_under(home_dir)
         try:
             Path(hermes_home).resolve().relative_to(target_root.resolve())
