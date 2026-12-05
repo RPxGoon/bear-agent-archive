@@ -15,13 +15,13 @@ import pytest
 @pytest.fixture(autouse=True)
 def _configured_store(monkeypatch):
     """The client against an owner-configured store; Bear Agent ships none."""
-    monkeypatch.setattr("hermes_cli.diagnostics_upload.NAS_BASE", "https://diagnostics.test")
+    monkeypatch.setenv("HERMES_DIAGNOSTICS_BASE_URL", "https://diagnostics.test")
 
 
 def test_nothing_is_uploaded_without_a_configured_store(monkeypatch):
     from hermes_cli import diagnostics_upload
 
-    monkeypatch.setattr(diagnostics_upload, "NAS_BASE", "")
+    monkeypatch.delenv("HERMES_DIAGNOSTICS_BASE_URL", raising=False)
     with patch("urllib.request.urlopen") as urlopen, pytest.raises(RuntimeError, match="does not upload"):
         diagnostics_upload.share_to_nous(b"bundle")
     urlopen.assert_not_called()
@@ -86,30 +86,13 @@ class TestRequestUploadUrl:
 
 
     def test_base_url_env_override(self, monkeypatch):
-        # NAS_BASE is read at import time; re-import the module under the
-        # patched env to confirm the override is honoured.
-        import importlib
+        from hermes_cli.diagnostics_upload import request_upload_url
 
         monkeypatch.setenv("HERMES_DIAGNOSTICS_BASE_URL", "https://staging.example.com")
-        import hermes_cli.diagnostics_upload as mod
-
-        mod = importlib.reload(mod)
-        try:
-            assert mod.NAS_BASE == "https://staging.example.com"
-            resp = _resp(
-                status=200,
-                body=json.dumps({"uploadUrl": "u", "id": "i", "viewUrl": "v"}).encode(),
-            )
-            with patch(
-                "hermes_cli.diagnostics_upload.urllib.request.urlopen",
-                return_value=resp,
-            ) as urlopen:
-                mod.request_upload_url()
-            req = urlopen.call_args[0][0]
-            assert req.full_url == "https://staging.example.com/api/diagnostics/upload-url"
-        finally:
-            monkeypatch.delenv("HERMES_DIAGNOSTICS_BASE_URL", raising=False)
-            importlib.reload(mod)
+        resp = _resp(status=200, body=json.dumps({"uploadUrl": "u", "id": "i", "viewUrl": "v"}).encode())
+        with patch("hermes_cli.diagnostics_upload.urllib.request.urlopen", return_value=resp) as urlopen:
+            request_upload_url()
+        assert urlopen.call_args[0][0].full_url == "https://staging.example.com/api/diagnostics/upload-url"
 
 
 # ---------------------------------------------------------------------------

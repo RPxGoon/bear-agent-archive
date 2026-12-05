@@ -950,7 +950,7 @@ class TestBuildNousBundle:
 class TestRunDebugShareNous:
     @pytest.fixture(autouse=True)
     def _configured_store(self, monkeypatch):
-        monkeypatch.setattr("hermes_cli.diagnostics_upload.NAS_BASE", "https://diagnostics.test")
+        monkeypatch.setenv("HERMES_DIAGNOSTICS_BASE_URL", "https://diagnostics.test")
 
     def _args(self, **over):
         class _A:

@@ -1,5 +1,5 @@
 """Client for uploading ``hermes debug share`` bundles to a NAS-compatible diagnostics store (off by default).
-1. POST {NAS_BASE}/api/diagnostics/upload-url → {uploadUrl, viewUrl, id, ...}; the body carries ``sizeBytes``,
+1. POST {nas_base()}/api/diagnostics/upload-url → {uploadUrl, viewUrl, id, ...}; the body carries ``sizeBytes``,
    which NAS signs into the presigned URL's ``ContentLength``, so the PUT must send exactly that many bytes.
 2. PUT <uploadUrl> (gzipped bundle, Content-Type application/gzip). NAS is stateless — no confirm step."""
 
@@ -9,15 +9,18 @@ import urllib.request
 
 from hermes_cli.debug_redaction import redact_debug_support_text
 
-# Bear Agent ships no diagnostics store: uploads are off unless the env names one (a staging or
-# self-hosted NAS-compatible service). Nothing goes to Nous by default.
-NAS_BASE = os.environ.get("HERMES_DIAGNOSTICS_BASE_URL", "")
 NO_UPLOAD_TARGET = (
     "Bear Agent does not upload diagnostics anywhere. Run `hermes debug share --local` to see the "
     "report, then ask for help in the Bear Agent Discord: https://discord.gg/WQxUfj9X5x")
 _REQUEST_TIMEOUT = 30
 _UPLOAD_TIMEOUT = 120  # the PUT carries the gzipped log bundle, so a more generous window
 _USER_AGENT = "hermes-agent/debug-share"
+
+
+def nas_base() -> str:
+    """The diagnostics store, read per call. Bear Agent ships none: uploads are off unless the env
+    names one (a staging or self-hosted NAS-compatible service), so nothing goes to Nous."""
+    return os.environ.get("HERMES_DIAGNOSTICS_BASE_URL", "")
 
 
 def _urlopen_checked(url: str, data: bytes, method: str, headers: dict, *, timeout: int, what: str):
@@ -38,7 +41,7 @@ def request_upload_url(content_type: str = "application/gzip", size_bytes: int |
     if size_bytes is not None:
         payload["sizeBytes"] = int(size_bytes)
     body = _urlopen_checked(
-        f"{NAS_BASE}/api/diagnostics/upload-url", json.dumps(payload).encode("utf-8"), "POST",
+        f"{nas_base()}/api/diagnostics/upload-url", json.dumps(payload).encode("utf-8"), "POST",
         {"Content-Type": "application/json", "Accept": "application/json"},
         timeout=_REQUEST_TIMEOUT, what="diagnostics upload-url request").decode("utf-8")
     try:
@@ -61,7 +64,7 @@ def put_bundle(upload_url: str, data: bytes, content_type: str = "application/gz
 
 def share_to_nous(report_bundle: bytes) -> dict:
     """Mint a presigned PUT URL (with the exact ``sizeBytes`` NAS signs), then PUT *report_bundle*."""
-    if not NAS_BASE:
+    if not nas_base():
         raise RuntimeError(NO_UPLOAD_TARGET)
     info = request_upload_url(content_type="application/gzip", size_bytes=len(report_bundle))
     put_bundle(info["uploadUrl"], report_bundle, content_type="application/gzip")

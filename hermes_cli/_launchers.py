@@ -1104,7 +1104,7 @@ def _write_windows_bear(directory: Path) -> Path | None:
     body = '@"%~dp0hermes" %*\r\n'
     target = directory / f"{BEAR_COMMAND}.cmd"
     with suppress(OSError):
-        if target.read_text(encoding="utf-8") == body:
+        if target.read_bytes().removeprefix(b"\xef\xbb\xbf") == body.encode():
             return target
     return _write_atomic(target, lambda staging: staging.write_text(body, encoding="utf-8", newline=""))
 

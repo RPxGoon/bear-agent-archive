@@ -69,8 +69,7 @@ import { useBelowBreakpoint } from "@nous-research/ui/hooks/use-below-breakpoint
 import { useSidebarStatus } from "@/hooks/useSidebarStatus";
 import { AuthWidget } from "@/components/AuthWidget";
 import { BearWordmark } from "@/components/BearLogo";
-import { DISCORD_INVITE_URL } from "@/lib/community";
-import { DiscordGlyph } from "@/components/DiscordGlyph";
+import { SidebarDiscordLink } from "@/components/SidebarDiscordLink";
 import { PageHeaderProvider } from "@/contexts/PageHeaderProvider";
 import { useProfileScope } from "@/contexts/useProfileScope";
 import { ProfileSwitcher } from "@/components/ProfileSwitcher";
@@ -682,19 +681,7 @@ export default function App() {
               tooltipWarmRef={tooltipWarmRef}
             />
 
-            <a
-              href={DISCORD_INVITE_URL}
-              target="_blank"
-              rel="noreferrer"
-              title="Join the Bear Agent Discord"
-              className={cn(
-                "bear-discord-link mx-3 mb-2",
-                isDesktopCollapsed && "lg:mx-auto lg:px-2",
-              )}
-            >
-              <DiscordGlyph className="h-4 w-4 shrink-0" />
-              <span className={cn(isDesktopCollapsed && "lg:hidden")}>Join the Discord</span>
-            </a>
+            <SidebarDiscordLink collapsed={isDesktopCollapsed} />
 
             <div
               className={cn(

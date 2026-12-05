@@ -642,18 +642,6 @@ export const api = {
         body: JSON.stringify(body),
       },
     ),
-  getLocalServerKinds: () =>
-    fetchJSON<{ kinds: LocalServerKind[] }>("/api/local-servers/kinds"),
-  probeLocalServer: (body: { kind: string; base_url?: string }) =>
-    fetchJSON<LocalServerProbe>("/api/local-servers/probe", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    }),
-  scanLocalServers: () =>
-    fetchJSON<{ found: LocalServerProbe[] }>("/api/local-servers/scan", {
-      method: "POST",
-    }),
   getSharedMetricsConsent: (profile = getManagementProfile()) =>
     fetchJSON<SharedMetricsConsent>(appendProfileParam("/api/shared-metrics/consent", profile)),
   saveSharedMetricsConsent: (answer: { enabled: boolean; send: boolean }, profile = getManagementProfile()) =>
@@ -2508,20 +2496,4 @@ export interface AgentPluginInstallResponse {
   after_install_path?: string | null;
   enabled?: boolean;
   error?: string;
-}
-
-export interface LocalServerKind {
-  id: string;
-  label: string;
-  provider: string;
-  default_base_url: string;
-}
-
-export interface LocalServerProbe {
-  ok: boolean;
-  kind: string;
-  base_url: string;
-  provider: string;
-  models: string[];
-  error: string | null;
 }

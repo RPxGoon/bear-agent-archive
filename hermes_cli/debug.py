@@ -614,8 +614,8 @@ def run_debug_slash(cmd_original: str = "") -> None:
 
 def _run_debug_share_nous(args, *, log_lines: int, redact: bool) -> None:
     """``hermes debug share --nous``: gzip the same bundle into the Nous envelope → Nous-S3."""
-    from hermes_cli.diagnostics_upload import NAS_BASE, NO_UPLOAD_TARGET, share_to_nous
-    if not NAS_BASE:
+    from hermes_cli.diagnostics_upload import NO_UPLOAD_TARGET, nas_base, share_to_nous
+    if not nas_base():
         print(NO_UPLOAD_TARGET)
         return
     print(_NOUS_PRIVACY_NOTICE)
