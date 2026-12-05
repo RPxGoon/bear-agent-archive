@@ -35,7 +35,7 @@ def test_old_spelling_without_the_plugin_names_the_install(argv, tmp_path, monke
         parser.parse_args(sys.argv[1:])
     err = capsys.readouterr().err
     assert exc.value.code == 2
-    assert f"`hermes {argv[0]}` moved out of core into the 'agent-importers' plugin, which is not loaded" in err
+    assert f"`bear {argv[0]}` moved out of core into the 'agent-importers' plugin, which is not loaded" in err
     assert "bear plugins install agent-importers" in err
     assert lcm.moved_command_hint("bear auth", argv[0]) == ""  # never a `bear auth` login spelling
 
