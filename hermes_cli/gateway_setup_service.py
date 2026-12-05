@@ -6,7 +6,7 @@ import sys
 logger = logging.getLogger(__name__)
 
 SERVICE_INSTALL_QUESTION = (
-    "Install the gateway service so Hermes starts automatically at login "
+    "Install the gateway service so Bear starts automatically at login "
     "and keeps scheduled jobs and messaging available?"
 )
 
@@ -52,11 +52,11 @@ def ensure_gateway_service(context: str = "setup", *, interactive: bool = False,
     from hermes_constants import is_container
 
     if is_container():
-        gw.print_info("Run hermes gateway run as the container main process; use a Docker restart policy for persistence.")
+        gw.print_info("Run bear gateway run as the container main process; use a Docker restart policy for persistence.")
         return False
     supports_systemd = gw.supports_systemd_services()
     if not (supports_systemd or gw.is_macos() or gw.is_windows()):
-        gw.print_info("No supported service manager found. Run: hermes gateway run")
+        gw.print_info("No supported service manager found. Run: bear gateway run")
         return False
     try:
         if gw._is_service_running():
@@ -67,7 +67,7 @@ def ensure_gateway_service(context: str = "setup", *, interactive: bool = False,
             if context == "import" or not wants_service_install(
                 interactive=interactive, install=install, config=config
             ):
-                gw.print_info("No service installed. Run: hermes gateway run")
+                gw.print_info("No service installed. Run: bear gateway run")
                 gw.print_info("Without a service, scheduled jobs and messaging stop at logout/reboot; jobs cannot run while the host is off.")
                 return False
             if supports_systemd and gw.has_conflicting_systemd_units():
@@ -81,7 +81,7 @@ def ensure_gateway_service(context: str = "setup", *, interactive: bool = False,
                 gw._gw_windows().install(force=False, start_now=True, start_on_login=True)
             # Installers can refuse without raising (e.g. temporary-home guard).
             if not gw._is_service_installed():
-                gw.print_warning("Gateway service install did not complete. Retry: hermes gateway install")
+                gw.print_warning("Gateway service install did not complete. Retry: bear gateway install")
                 return False
             record_service_choice("install", config)
         if supports_systemd:
@@ -99,13 +99,13 @@ def ensure_gateway_service(context: str = "setup", *, interactive: bool = False,
         gw.print_warning(f"Gateway service needs root for this scope: {exc}")
         gw._print_system_scope_remediation("start")
     except SystemExit:
-        gw.print_warning("Gateway service install did not complete. Retry: hermes gateway install")
+        gw.print_warning("Gateway service install did not complete. Retry: bear gateway install")
     except Exception as exc:
         # Setup/import boundary: a service-manager failure of any kind degrades to the printed
         # manual retry (False); it never aborts the setup wizard or a restore.
         logger.debug("gateway service setup failed", exc_info=True)
         gw.print_warning(f"Gateway service setup failed: {exc}")
-        gw.print_info("You can retry manually: hermes gateway install")
+        gw.print_info("You can retry manually: bear gateway install")
     return False
 
 
@@ -127,7 +127,7 @@ def _messaging_configured() -> bool:
 
 
 def install_after_setup(args) -> bool:
-    """``hermes gateway install --if-missing``, the installers' step after setup: setup's one
+    """``bear gateway install --if-missing``, the installers' step after setup: setup's one
     consent question, never a second install path. A recorded decline installs nothing; an
     unanswered question is asked once; a container or a host without a service manager gets
     setup's guidance. True hands an install the user spelled out with options to the explicit
@@ -140,14 +140,14 @@ def install_after_setup(args) -> bool:
         print("✓ Gateway service already installed")
         return False
     if _recorded_choice() == "decline":
-        gw.print_info("Gateway service skipped (declined in setup). Install it any time: hermes gateway install")
+        gw.print_info("Gateway service skipped (declined in setup). Install it any time: bear gateway install")
         return False
     if _requests_install_options(args):
         return True
     if _recorded_choice() is None and not _messaging_configured():
         # First-run setup asks one question and connects no platform: nothing needs a service yet.
         gw.print_info("No messaging platform connected, so no gateway service was installed. "
-                      "Connect one with: hermes setup gateway")
+                      "Connect one with: bear setup gateway")
         return False
     if ensure_gateway_service(context="setup", interactive=True):
         return False
@@ -175,9 +175,9 @@ def _wizard_install_service(backend: str) -> None:
             if result.state == "ready":
                 gw.print_success("Gateway runtime ready; no service was installed.")
             else:
-                gw.print_info(f"Gateway runtime: {result.state} ({result.reason_code or 'pending'}). Check: hermes gateway status")
+                gw.print_info(f"Gateway runtime: {result.state} ({result.reason_code or 'pending'}). Check: bear gateway status")
         else:
-            gw.print_info("Run later: hermes gateway run. Install later: hermes gateway install")
+            gw.print_info("Run later: bear gateway run. Install later: bear gateway install")
         return
     try:
         scope, did_install = None, True
@@ -188,11 +188,11 @@ def _wizard_install_service(backend: str) -> None:
         else:
             gw._gw_windows().install(force=False, start_now=start_now, start_on_login=True)
         if not did_install or not gw._is_service_installed():
-            gw.print_warning("Gateway service install did not complete. Retry: hermes gateway install")
+            gw.print_warning("Gateway service install did not complete. Retry: bear gateway install")
             return
         record_service_choice("install")
         if start_now and backend != "windows":
             gw._setup_service_action("start", failed_label="Start failed", system=scope == "system")
     except (subprocess.CalledProcessError, SystemExit) as exc:
         gw.print_error(f"Install failed: {exc}")
-        gw.print_info("You can try manually: hermes gateway install")
+        gw.print_info("You can try manually: bear gateway install")

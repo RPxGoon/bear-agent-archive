@@ -2,7 +2,7 @@
 
 After an installed revision changes, the first start of each profile runs home maintenance once
 (``hermes_cli.boot_bootstrap``): it migrates ``config.yaml``, first copying ``config.yaml`` and
-``.env`` beside themselves, drops the home's plugin-catalog cache, and more. Every ``hermes``
+``.env`` beside themselves, drops the home's plugin-catalog cache, and more. Every ``bear``
 command and the gateway process make that call for their own profile, before any command can
 refuse. While a plugin runs the profile elsewhere, its home is written by the backend the plugin
 runs, so a host process does none of it: the maintenance stays owed, and the first start after the
@@ -30,7 +30,7 @@ KEYS = "MADE_UP_PROVIDER_KEY=sk-made-up-0123456789\n"
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root with the default profile and the named profiles ``ops`` and ``dev``; this
+    """A Bear root with the default profile and the named profiles ``ops`` and ``dev``; this
     process's profile is ``ops`` (not marked yet)."""
     home = tmp_path / ".hermes"
     for folder in (home, home / "profiles" / "ops", home / "profiles" / "dev"):

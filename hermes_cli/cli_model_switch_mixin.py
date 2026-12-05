@@ -929,7 +929,7 @@ class CLIModelSwitchMixin:
                 self._close_model_picker()
                 return
             provider_data = providers[selected]
-            # Curated list (same as `hermes model` / gateway pickers); live catalog only when
+            # Curated list (same as `bear model` / gateway pickers); live catalog only when
             # it is empty (user-defined endpoints, per-resource providers such as azure-foundry).
             # Disk-cached like the gateway pickers: the live probe can walk several api-version
             # fallbacks with a 6 s timeout each, which must not block the REPL on every select.
@@ -1109,7 +1109,7 @@ class CLIModelSwitchMixin:
 
         Usage:
             /model --runtime                     — show current state
-            /model --runtime auto                — Hermes default (chat_completions)
+            /model --runtime auto                — Bear default (chat_completions)
             /model --runtime codex_app_server    — hand turns to codex subprocess
             /model --runtime on / off            — synonyms for the above
         """

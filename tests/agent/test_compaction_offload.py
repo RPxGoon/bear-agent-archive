@@ -289,7 +289,7 @@ def test_only_a_backend_that_can_open_archives_gets_archive_pointers(home, monke
 
 
 @pytest.mark.parametrize(("backend", "visible"), [("docker", "/root/.hermes/cache/pruned/"),
-                                                 ("ssh", "~/.hermes/cache/pruned/")])
+                                                 ("ssh", "~/.bear/cache/pruned/")])
 def test_the_summary_window_offload_names_the_sandbox_path_on_a_publishing_backend(home, monkeypatch, backend, visible):
     """The results a summary replaces are archived on a sandboxed backend too, with the path its read_file opens."""
     monkeypatch.setenv("TERMINAL_ENV", backend)

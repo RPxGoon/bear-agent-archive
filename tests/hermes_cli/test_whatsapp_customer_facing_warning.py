@@ -1,4 +1,4 @@
-"""``hermes whatsapp`` warns once when a bot-mode number is open to everyone with no home channel."""
+"""``bear whatsapp`` warns once when a bot-mode number is open to everyone with no home channel."""
 
 from __future__ import annotations
 

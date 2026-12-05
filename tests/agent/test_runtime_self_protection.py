@@ -1,6 +1,6 @@
 """The runtime's own interpreter/venv is not agent-deletable (#58748).
 
-A Hermes session asked to clean up "older Pythons" removed the base
+A Bear session asked to clean up "older Pythons" removed the base
 interpreter its own venv pointed at; the next boot died with ``uv trampoline
 failed to spawn Python child process``. These tests pin both defense layers:
 
@@ -166,7 +166,7 @@ def test_normal_command_unaffected(fake_runtime, monkeypatch):
 # A relative target used to be resolved against the process cwd only, so the
 # shell's own `cd` was ignored: `cd <project>; rm -rf .` was blocked whenever the
 # process cwd happened to be an ancestor of the install (the gateway's cwd is
-# usually the user's home), while `cd ~/.hermes/hermes-agent && rm -rf venv` —
+# usually the user's home), while `cd ~/.bear/hermes-agent && rm -rf venv` —
 # the delete this floor exists for — passed.
 
 

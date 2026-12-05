@@ -20,7 +20,7 @@ set -eu
 HERMES_HOME="${HERMES_HOME:-/opt/data}"
 INSTALL_DIR="/opt/hermes"
 
-# Drop to hermes via s6-setuidgid, but skip it when already non-root.
+# Drop to bear via s6-setuidgid, but skip it when already non-root.
 as_hermes() { [ "$(id -u)" = 0 ] || { "$@"; return; }; s6-setuidgid hermes "$@"; }
 
 # --- Reject the unsupported `docker run --user <uid>:<gid>` start ---
@@ -76,7 +76,7 @@ fi
 # --- Bootstrap HERMES_HOME as root ---
 # Create the directory (and any missing parents) while we still have root
 # privileges so the chown checks below see real metadata and the later
-# `s6-setuidgid hermes mkdir -p` block doesn't EACCES on root-owned
+# `s6-setuidgid bear mkdir -p` block doesn't EACCES on root-owned
 # ancestors. Without this, custom HERMES_HOME paths whose parents only
 # root can create (e.g. `HERMES_HOME=/home/hermes/.hermes` in a Compose
 # file, or any path under a fresh / not pre-populated by the image)
@@ -119,7 +119,7 @@ fi
 # When the user bind-mounts the host Docker daemon socket
 # (`-v /var/run/docker.sock:/var/run/docker.sock`) to use the `docker`
 # terminal backend from inside the container, the socket is owned by the
-# host's `docker` group (or root). The supervised hermes user (UID 10000)
+# host's `docker` group (or root). The supervised bear user (UID 10000)
 # is not a member of any group that matches the socket's GID, so every
 # `docker` invocation EACCES'es and `check_terminal_requirements()` fails.
 # See #16703.
@@ -131,7 +131,7 @@ fi
 # /etc/group entry whose GID matches the socket, the kernel-granted
 # supp group is silently wiped between PID 1 and the dropped process.
 # Confirmed empirically: `--group-add 998` alone leaves the dropped
-# hermes process with `Groups: 10000` (998 gone); after this hook adds
+# bear process with `Groups: 10000` (998 gone); after this hook adds
 # the entry, the dropped process has `Groups: 998 10000` as expected.
 #
 # Fix: detect the socket's GID at boot and ensure /etc/group has a
@@ -142,7 +142,7 @@ fi
 #   - socket owned by GID 0 (root) — some Podman setups; usermod -aG root
 #   - socket GID already used by a known container group (e.g. tty=5):
 #     reuse that group's name rather than creating a duplicate
-#   - hermes is already a member of the right group (idempotent restart)
+#   - bear is already a member of the right group (idempotent restart)
 #   - chown/groupadd failures under rootless containers — non-fatal
 for sock in /var/run/docker.sock /run/docker.sock; do
     [ -S "$sock" ] || continue
@@ -150,7 +150,7 @@ for sock in /var/run/docker.sock /run/docker.sock; do
     [ -n "$sock_gid" ] || continue
     # Already a member? Nothing to do.
     if id -G hermes 2>/dev/null | tr ' ' '\n' | grep -qx "$sock_gid"; then
-        echo "[stage2] hermes already in group $sock_gid for $sock"
+        echo "[stage2] bear already in group $sock_gid for $sock"
         break
     fi
     # Resolve or create a group name for this GID.
@@ -164,9 +164,9 @@ for sock in /var/run/docker.sock /run/docker.sock; do
         echo "[stage2] Created group $sock_group (GID $sock_gid) for Docker socket"
     fi
     if usermod -aG "$sock_group" hermes 2>/dev/null; then
-        echo "[stage2] Added hermes to group $sock_group (GID $sock_gid) for $sock"
+        echo "[stage2] Added bear to group $sock_group (GID $sock_gid) for $sock"
     else
-        echo "[stage2] Warning: usermod -aG $sock_group hermes failed; docker backend may fail with EACCES"
+        echo "[stage2] Warning: usermod -aG $sock_group bear failed; docker backend may fail with EACCES"
     fi
     break
 done
@@ -174,7 +174,7 @@ done
 # --- Fix ownership of data volume ---
 # When HERMES_UID is remapped or the top-level $HERMES_HOME isn't owned by
 # the runtime hermes UID, restore ownership to hermes — but ONLY for the
-# directories hermes actually writes to. The full $HERMES_HOME may be a
+# directories bear actually writes to. The full $HERMES_HOME may be a
 # host-mounted bind containing unrelated user files; `chown -R` would
 # silently destroy host ownership of those (see issue #19788).
 #
@@ -236,7 +236,7 @@ if [ "$needs_chown" = true ]; then
     # is already owned by the mapped user on the host side.
     #
     # Top-level $HERMES_HOME: chown the directory itself (not its contents)
-    # so hermes can mkdir new subdirs but bind-mounted host files keep
+    # so bear can mkdir new subdirs but bind-mounted host files keep
     # their existing ownership.
     if refuse_symlinked_path "chown" "$HERMES_HOME"; then
         :
@@ -244,7 +244,7 @@ if [ "$needs_chown" = true ]; then
         chown hermes:hermes "$HERMES_HOME" 2>/dev/null || \
             echo "[stage2] Warning: chown $HERMES_HOME failed (rootless container?) — continuing"
     fi
-    # Hermes-owned subdirs: recursive chown is safe here because these are
+    # Bear-owned subdirs: recursive chown is safe here because these are
     # created and managed exclusively by hermes (see the s6-setuidgid mkdir
     # -p block below for the canonical list).
     for sub in cron sessions logs hooks memories skills skins plans workspace home profiles pairing platforms/pairing; do
@@ -256,14 +256,14 @@ fi
 
 # --- Immutable install tree ---
 # Do not chown runtime code or dependency trees under $INSTALL_DIR back to the
-# hermes user. Hosted/container instances keep mutable state under
+# bear user. Hosted/container instances keep mutable state under
 # $HERMES_HOME (/opt/data) and run with PYTHONDONTWRITEBYTECODE. Keeping
 # /opt/hermes root-owned and non-writable prevents an agent session from
 # self-modifying the installed source, venv, TUI bundle, or node_modules and
 # bricking the gateway. On-demand dependency installs go to PM generations
 # under $HERMES_HOME/installs, never into this tree.
 
-# Trees the uid-hermes runtime must write that a root-run Hermes command leaves root-owned
+# Trees the uid-hermes runtime must write that a root-run Bear command leaves root-owned
 # (`docker exec` with HERMES_DOCKER_EXEC_AS_ROOT=1, `docker run --entrypoint` naming the venv
 # binary). Healed on every boot, not only when $HERMES_HOME itself is mis-owned (needs_chown
 # above), so a restart self-heals:
@@ -287,7 +287,7 @@ done
 # (CWE-59/367). The targeted data-volume chown above only runs when the
 # top-level $HERMES_HOME is mis-owned, so a warm volume with hermes-owned
 # HERMES_HOME but root-owned logs/gateways would otherwise leave
-# s6-setuidgid hermes mkdir failing with Permission denied. Non-recursive:
+# s6-setuidgid bear mkdir failing with Permission denied. Non-recursive:
 # profile leaf dirs are each created/owned by their own log/run as hermes.
 if [ -d "$HERMES_HOME/logs/gateways" ]; then
     if refuse_symlinked_path "chown" "$HERMES_HOME/logs/gateways"; then
@@ -302,7 +302,7 @@ fi
 # *subdirectories*; loose state files living directly under $HERMES_HOME
 # are missed. When those files are created or rewritten by
 # `docker exec <container> hermes …` (root unless `-u` is passed) they
-# land root-owned, and the unprivileged hermes runtime then hits
+# land root-owned, and the unprivileged bear runtime then hits
 # PermissionError on next startup (e.g. gateway.lock / state.db /
 # auth.json), producing a gateway restart loop.
 #
@@ -329,7 +329,7 @@ for f in \
 done
 
 # --- config.yaml permissions ---
-# Ensure config.yaml is readable by the hermes runtime user even if it
+# Ensure config.yaml is readable by the bear runtime user even if it
 # was edited on the host after initial ownership setup.
 if [ -f "$HERMES_HOME/config.yaml" ]; then
     if refuse_symlinked_path "chown/chmod" "$HERMES_HOME/config.yaml"; then
@@ -340,8 +340,8 @@ if [ -f "$HERMES_HOME/config.yaml" ]; then
     fi
 fi
 
-# --- Seed directory structure as hermes user ---
-# Run as hermes via s6-setuidgid so dirs end up owned correctly (matters
+# --- Seed directory structure as bear user ---
+# Run as bear via s6-setuidgid so dirs end up owned correctly (matters
 # under rootless Podman where chown back to root would fail).
 #
 # Use direct `mkdir -p` invocation (no `sh -c "..."` wrapper) so the
@@ -366,7 +366,7 @@ as_hermes mkdir -p \
 # --- XDG_RUNTIME_DIR ---
 # 0700 as dbus requires. It lives in world-writable /tmp under a predictable name
 # and holds the display-allocation lock, so it is a security boundary: refuse a
-# symlink or a directory someone else owns (chowning that one would hand hermes a
+# symlink or a directory someone else owns (chowning that one would hand bear a
 # directory whose creator keeps an fd into it), and chown rather than assume —
 # `usermod -u` above does not chown outside the home dir, so a HERMES_UID remap
 # would leave it owned by the old uid and every Xfce/dbus/lock open would EACCES.
@@ -394,10 +394,10 @@ fi
 # $HERMES_HOME. detect_install_method() reads the code-scoped stamp first.
 #
 # Why we no longer stamp $HERMES_HOME: it is a shared DATA volume, commonly
-# bind-mounted from the host (~/.hermes:/opt/data) and sometimes shared with a
+# bind-mounted from the host (~/.bear:/opt/data) and sometimes shared with a
 # host-side Desktop/CLI install. Stamping 'docker' here clobbered that host
 # install's marker, so its in-app updater read 'docker' and refused to run
-# 'hermes update'. To heal homes already poisoned by older images, remove a
+# 'bear update'. To heal homes already poisoned by older images, remove a
 # stale 'docker' stamp from $HERMES_HOME if one is present (the host install's
 # own installer re-creates its code-scoped stamp; a genuine container relies on
 # the baked /opt/hermes stamp, so deleting the data-dir copy is safe).
@@ -448,7 +448,7 @@ seed_one "SOUL.md" "docker/SOUL.md"
 #
 # OPERATOR-PROVIDED KEYS WIN: if the container environment already carries
 # API_SERVER_KEY (documented `docker run -e API_SERVER_KEY=...` flow), do
-# not generate one. Hermes loads $HERMES_HOME/.env with override=True, so
+# not generate one. Bear loads $HERMES_HOME/.env with override=True, so
 # a generated key written here would silently SHADOW the operator's env
 # key and 401 every client still using the supplied credential.
 if [ -n "${API_SERVER_KEY:-}" ]; then
@@ -596,12 +596,12 @@ fi
 # On Fly, flyd mounts the local Machines API ("flaps") unix socket at /.fly/api
 # owned root:root 0755. The gateway's scale-to-zero self-suspend
 # (gateway/scale_to_zero.py suspend_self) must POST to it, but the gateway runs
-# as the unprivileged `hermes` user — without this it gets EACCES on every
+# as the unprivileged `bear` user — without this it gets EACCES on every
 # suspend attempt and the machine can never sleep (fail-awake; verified live on
 # staging 2026-08-20: "flaps suspend request failed: [Errno 13]"). This hook
 # runs as root before user services (the gateway) start, so grant group access
 # here. Scope note: group-write exposes the WHOLE local Machines API to the
-# hermes group (any group member could e.g. stop/suspend this machine), not
+# bear group (any group member could e.g. stop/suspend this machine), not
 # just the suspend endpoint — accepted because the agent already executes
 # arbitrary user code as that same principal and the socket only controls THIS
 # machine. No-op off Fly (socket absent).
@@ -609,7 +609,7 @@ if [ -S /.fly/api ]; then
     if refuse_symlinked_path "chgrp/chmod" /.fly/api; then
         :
     elif chgrp hermes /.fly/api 2>/dev/null && chmod g+w /.fly/api 2>/dev/null; then
-        echo "[stage2] Granted hermes group access to the Fly Machines API socket"
+        echo "[stage2] Granted bear group access to the Fly Machines API socket"
     else
         echo "[stage2] Warning: could not grant group access to /.fly/api — scale-to-zero self-suspend will fail EACCES (fail-awake)"
     fi
@@ -618,7 +618,7 @@ fi
 # --- Migrate persisted config schema ---
 # Docker image upgrades replace the code under $INSTALL_DIR but preserve
 # $HERMES_HOME on the mounted volume. Run the same safe, non-interactive
-# config-schema migrations that `hermes update` runs for non-Docker installs,
+# config-schema migrations that `bear update` runs for non-Docker installs,
 # after first-boot seeding and before supervised gateway services start.
 # Set HERMES_SKIP_CONFIG_MIGRATION=1 for controlled/manual migrations.
 # Remote config mode (HERMES_CONFIG_BACKEND=remote) has no local config to migrate: the agent
@@ -670,7 +670,7 @@ print("[stage2] collected", len(removed), "unused dependency generations")
 ' || echo "[stage2] Warning: dependency refresh failed; continuing"
 
 # --- Ensure default catalog plugins are installed before services start ---
-# Runs a bounded foreground pass as the hermes user so default plugins (and
+# Runs a bounded foreground pass as the bear user so default plugins (and
 # their Python dependency generations) are live for the very first session.
 # It holds only for kinds read once at start; platform defaults go on
 # installing in the background and the running gateway serves them as they land.
@@ -785,7 +785,7 @@ fi
 # The image's Dockerfile pm-provisions pinned full Chromium into
 # $HERMES_RUNTIME_DIR (/opt/hermes/tools) at BUILD time and bakes the
 # resolved binary path into /etc/hermes/chromium-executable-path (the layout
-# differs per arch, so it is resolved at build time, not hard-coded). Hermes
+# differs per arch, so it is resolved at build time, not hard-coded). Bear
 # reads that file itself (hermes_cli/browser_runtime.py) when pm's facts are
 # hidden, so nothing is exported here: the hook only says, once per boot,
 # when the baked path no longer names a runnable binary (a custom build that

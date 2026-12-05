@@ -18,7 +18,7 @@ import pytest
 def _installed_vbs(home, configured, *, extra_env="", extra_line=""):
     script = home / "gateway.vbs"
     script.write_text("\n".join([
-        "' Hermes Agent Gateway", "Option Explicit", "Dim sh, env, existing_pp",
+        "' Bear Agent Gateway", "Option Explicit", "Dim sh, env, existing_pp",
         'Set sh = CreateObject("WScript.Shell")', 'Set env = sh.Environment("PROCESS")',
         f'env.Item("HERMES_HOME") = "{configured}"',
         'env.Item("HERMES_SUPERVISED_CHILD") = "1"',
@@ -81,7 +81,7 @@ def test_an_unexpected_whoami_answer_is_named(tmp_path, monkeypatch):
 @pytest.mark.parametrize("case,needles", [
     ("elevated", ["RunLevel", "HighestAvailable"]),
     ("launcher_env", ["PYTHONSTARTUP"]),
-    ("foreign_home", ["another Hermes home", "elsewhere"]),
+    ("foreign_home", ["another Bear home", "elsewhere"]),
 ])
 def test_a_task_that_breaks_a_rule_names_the_rule(case, needles, tmp_path, monkeypatch):
     refused = _windows_refusal(

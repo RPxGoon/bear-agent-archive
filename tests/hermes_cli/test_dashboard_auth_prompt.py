@@ -1,7 +1,7 @@
-"""The interactive sign-in setup ``hermes serve --host 0.0.0.0`` offers on a real terminal when no sign-in
+"""The interactive sign-in setup ``bear serve --host 0.0.0.0`` offers on a real terminal when no sign-in
 provider is configured: what it prints and what it stores in ``dashboard.basic_auth``.
 
-These pin the prompt as it is before ``hermes dashboard password`` shares its storage: the same transcript,
+These pin the prompt as it is before ``bear dashboard password`` shares its storage: the same transcript,
 a signing secret written whenever ``config.yaml`` has none (also when ``HERMES_DASHBOARD_BASIC_AUTH_SECRET``
 is set in the environment), the plugin re-enable line before the closing lines, and a backend that then
 signs in with the typed password. The child runs in its own session with a pseudo-terminal as stdin/stdout/stderr and no controlling
@@ -49,7 +49,7 @@ def _home(tmp_path, extra: dict | None = None):
 
 
 class _Terminal:
-    """``hermes serve`` on a pseudo-terminal: read what it prints, type answers."""
+    """``bear serve`` on a pseudo-terminal: read what it prints, type answers."""
 
     def __init__(self, env: dict, port: int):
         self.master, slave = os.openpty()

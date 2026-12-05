@@ -3,9 +3,9 @@
  * seats a bot from a NAMED profile on a second computer's gateway.
  *
  * "This device" (owner A) is the Electron-managed local backend with `default` + `scribe`.
- * "Homelab" (lender B) is a REAL `hermes gateway run` on its own HOME lending its named
- * profile `coder` (catalog at `<room_link_url>/p/coder`), plus the `hermes serve` viewer
- * Desktop connects to. A plain `hermes serve` Homelab (no lender) must make the dialog say
+ * "Homelab" (lender B) is a REAL `bear gateway run` on its own HOME lending its named
+ * profile `coder` (catalog at `<room_link_url>/p/coder`), plus the `bear serve` viewer
+ * Desktop connects to. A plain `bear serve` Homelab (no lender) must make the dialog say
  * what is missing instead of creating anything.
  *
  * Model turns are REAL when NOUS_API_KEY is in the runner's environment (each probe home gets
@@ -91,7 +91,7 @@ async function startRemoteGateway(root: string, mockUrl: string, config = MULTIP
   const deadline = Date.now() + 90_000
 
   while (Date.now() < deadline) {
-    if (child.exitCode !== null) {throw new Error(`remote hermes serve exited early (${child.exitCode}):\n${log}`)}
+    if (child.exitCode !== null) {throw new Error(`remote bear serve exited early (${child.exitCode}):\n${log}`)}
 
     try {
       if ((await fetch(`${url}/api/status`, { headers: { 'X-Hermes-Session-Token': REMOTE_TOKEN } })).ok) {break}
@@ -270,7 +270,7 @@ test.describe('cross-gateway group chat without a lender', () => {
     sandbox = createSandbox('xgw')
     writeMockProviderConfig(sandbox.hermesHome, mock.url, undefined, MULTIPLEX)
     writeEnvFile(sandbox.hermesHome, undefined, mock.url)
-    // Homelab is a plain `hermes serve`: no gateway is lending its bots.
+    // Homelab is a plain `bear serve`: no gateway is lending its bots.
     remote = await startRemoteGateway(sandbox.root, mock.url)
     writeConnectionsRegistry(sandbox, remote.url)
     ;({ app, page } = await launchDesktop(buildAppEnv(sandbox)))
@@ -509,7 +509,7 @@ test.describe('every new group chat runs on a gateway (real model turns)', () =>
     await expect(page.getByText(REMOTE_LABEL).first()).toBeVisible({ timeout: 90_000 })
     const rows = page.locator('[data-roster-key]')
     const texts = await rows.evaluateAll(nodes => nodes.map(node => (node as HTMLElement).innerText.replace(/\s+/g, ' ').trim()))
-    // Roster rows show no connection label: this device's default Bot is the one named Hermes.
+    // Roster rows show no connection label: this device's default Bot is the one named Bear.
     const index = texts.findIndex(text => /^Hermes\b/.test(text))
     console.log('PROBE_RESULT leg6 roster rows', JSON.stringify(texts), 'chosen', index)
     expect(index).toBeGreaterThanOrEqual(0)
@@ -556,7 +556,7 @@ test.describe('every new group chat runs on a gateway (real model turns)', () =>
 
     // An older build's cross-machine room: Desktop-driven, members on both computers, some history.
     const members = [
-      { name: 'default', handle: 'default-this-device', display_name: 'Hermes', connectionId: 'local', connectionKind: 'local',
+      { name: 'default', handle: 'default-this-device', display_name: 'Bear', connectionId: 'local', connectionKind: 'local',
         connectionLabel: 'This device', targetProfile: 'default', route: { connectionId: 'local', mode: 'local', profile: 'default', targetProfile: 'default' } },
       { name: LENT_PROFILE, handle: LENT_PROFILE, display_name: 'Coder', connectionId: REMOTE_ID, connectionKind: 'remote', connectionLabel: REMOTE_LABEL,
         remoteSource: true, sourceScoped: true, targetProfile: LENT_PROFILE,

@@ -253,7 +253,7 @@ export const ENUM_OPTIONS: Record<string, string[]> = {
   // speech/transcription/settings.py (local_command is auto-detected, not picked).
   'stt.provider': ['local', 'groq', 'openai', 'mistral', 'xai', 'elevenlabs', 'deepinfra'],
   // How the desktop voice conversation is wired — speech/voice/live.py owns the
-  // gpt-live branch (one full-duplex voice model delegating to Hermes).
+  // gpt-live branch (one full-duplex voice model delegating to Bear).
   'voice.voice_chat_mode': ['chained', 'gpt-live'],
   'voice.gpt_live.voice': [
     'marin',

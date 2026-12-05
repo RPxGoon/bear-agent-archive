@@ -1,4 +1,4 @@
-"""#109367: destructive shell verbs on the Hermes home or its protected stores reach the approval gate.
+"""#109367: destructive shell verbs on the Bear home or its protected stores reach the approval gate.
 
 The file tools already refuse to write these stores (agent.file_safety); the terminal gate used to
 auto-approve deleting, moving, truncating, or SQL-wiping them. Reads and copies OUT stay clean.
@@ -21,12 +21,12 @@ def home(monkeypatch, tmp_path):
 _DESTRUCTIVE = (
     "mv {h} /tmp/x",
     "mv {h}/ /tmp/x",
-    "mv ~/.hermes ~/old",
-    "rm -rf ~/.hermes/*",
+    "mv ~/.bear ~/old",
+    "rm -rf ~/.bear/*",
     "rm {h}/state.db",
     "rm {h}/state.db-wal",
     'rm "$HERMES_HOME/state.db"',
-    "rm -rf ~/.hermes/sessions",
+    "rm -rf ~/.bear/sessions",
     "unlink {h}/state.db",
     "shred -u {h}/state.db",
     "truncate -s0 {h}/state.db",
@@ -87,7 +87,7 @@ _BENIGN = (
     "echo x | tee {h}/sessions-grep.txt",
     # Moving something INTO the home and the VACUUM INTO backup destroy nothing.
     "mv /tmp/skill {h}/",
-    "mv /tmp/skill ~/.hermes",
+    "mv /tmp/skill ~/.bear",
     'sqlite3 {h}/state.db "VACUUM INTO \'/tmp/b.db\'"',
     'sqlite3 {h}/state.db "vacuum main into \'/tmp/b.db\'"',
     'sqlite3 {h}/state.db <<< "select count(*) from messages"',
@@ -119,7 +119,7 @@ def test_repeated_verb_words_stay_linear(home):
 
 def test_repeated_heredoc_lines_stay_linear(home):
     # The heredoc clause must not let the verb lookahead cross newlines (quadratic per line).
-    command = "sqlite3 ~/.hermes/state.db <<E\n" * 1990
+    command = "sqlite3 ~/.bear/state.db <<E\n" * 1990
     started = time.monotonic()
     assert detect_dangerous_command(command)[0] is True
     assert time.monotonic() - started < 6
@@ -158,7 +158,7 @@ _STORE_NEIGHBOUR_WRITES = (
     ("echo x > {p}", "sessions/new.jsonl"),
     ("cp {p} /tmp/k", "vault/vault.key"),
 )
-_SHELL_HOMES = ("~/.hermes/{}", '"$HERMES_HOME/{}"')
+_SHELL_HOMES = ("~/.bear/{}", '"$HERMES_HOME/{}"')
 
 
 @pytest.mark.parametrize("shell_home", _SHELL_HOMES)

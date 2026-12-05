@@ -167,7 +167,7 @@ def test_a_worker_that_already_died_is_never_group_signalled(monkeypatch):
 
 
 def test_main_arms_the_legacy_watchdog_then_imports_cli_before_runtime_prep(monkeypatch):
-    """``cli`` loads ~/.hermes/.env, which MCP discovery in the runtime prep needs. A gateway started
+    """``cli`` loads ~/.bear/.env, which MCP discovery in the runtime prep needs. A gateway started
     before an update still passes ``--parent-pid``; its death guard starts before the slow import."""
     events = []
 

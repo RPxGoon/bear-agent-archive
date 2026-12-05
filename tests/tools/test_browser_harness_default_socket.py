@@ -92,7 +92,7 @@ def test_a_64_char_session_under_an_ordinary_home_gets_a_socket_the_kernel_accep
 
 
 def test_each_cli_profile_drives_its_own_harness_daemon(tmp_path, monkeypatch):
-    """#149829: outside a served turn two ``hermes -p`` profiles resolved the same
+    """#149829: outside a served turn two ``bear -p`` profiles resolved the same
     ``<harness home>/runtime/bu-default.pid``, so one profile's browser_exec drove the daemon the other
     left attached to its (real-profile, logged-in) browser."""
     monkeypatch.setattr(bs, "build_browser_env", lambda: {"HOME": str(tmp_path / "u")})

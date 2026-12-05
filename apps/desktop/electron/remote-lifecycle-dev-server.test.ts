@@ -86,7 +86,7 @@ function ownedLock(devServer?: string): Record<string, unknown> {
     port: 40000,
     profile: '',
     hermesPath: '~/.local/bin/hermes',
-    hermesHome: '~/.hermes',
+    hermesHome: '~/.bear',
     logPath: spawnLogPath(OWNERSHIP_ID, SPAWN_NONCE),
     tokenFingerprint: fingerprintToken(REUSE_TOKEN),
     startedAt: '2026-07-14T00:00:00.000Z',

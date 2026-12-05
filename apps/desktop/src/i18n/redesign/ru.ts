@@ -25,7 +25,7 @@ export const ruRedesign: RedesignOverlay = {
     },
     guide: {
       upgradeRequired:
-        'Для настройки без чата необходимо обновить Bear на этом компьютере. Выполните на нём hermes update, перезапустите Bear и повторите попытку. Ваши чаты не изменены.'
+        'Для настройки без чата необходимо обновить Bear на этом компьютере. Выполните на нём bear update, перезапустите Bear и повторите попытку. Ваши чаты не изменены.'
     }
   },
   common: {
@@ -80,15 +80,15 @@ export const ruRedesign: RedesignOverlay = {
     },
     desktopCommands: {
       configFooter:
-        'Меняйте настройки в «Настройках» или редактируйте config.yaml командой `hermes config edit` на подключённом компьютере.',
+        'Меняйте настройки в «Настройках» или редактируйте config.yaml командой `bear config edit` на подключённом компьютере.',
       historyHermes: 'Агент',
       saveLegacyRefused:
         'Не сохранено: Bear на этом компьютере не умеет экспортировать скрытую, именованную или не-JSON копию. Обновите Bear или выполните /save без параметров, чтобы записать исходный JSON на подключённом компьютере.',
       savedOnHost: (path: string) => `Сохранено на подключённом компьютере: ${path}`,
       exportRemote:
-        '/export упаковывает агента с подключённого компьютера, а не с этого устройства. Выполните `hermes profile export` на подключённом компьютере.',
+        '/export упаковывает агента с подключённого компьютера, а не с этого устройства. Выполните `bear profile export` на подключённом компьютере.',
       importRemote:
-        '/import устанавливает агента на подключённый компьютер, а не на это устройство. Выполните `hermes profile import <archive>` на подключённом компьютере.',
+        '/import устанавливает агента на подключённый компьютер, а не на это устройство. Выполните `bear profile import <archive>` на подключённом компьютере.',
       checkpointsDisabled: 'Контрольные точки для этого чата не включены (задайте checkpoints.enabled в config.yaml).',
       backupUsage: 'использование: /backup export [agent] | /backup import — /backup snapshot работает в терминале'
     }
@@ -470,7 +470,7 @@ export const ruRedesign: RedesignOverlay = {
     failedImport: 'Не удалось импортировать агента',
     failedExport: 'Не удалось экспортировать агента',
     exportNeedsHost: name =>
-      `Браузер не может сохранить архив агента. На компьютере с Bear выполните: hermes profile export ${name}`,
+      `Браузер не может сохранить архив агента. На компьютере с Bear выполните: bear profile export ${name}`,
     allProfiles: 'Все агенты',
     showAllProfiles: 'Показать всех агентов',
     manageProfiles: 'Управлять агентами…',
@@ -764,7 +764,7 @@ export const ruRedesign: RedesignOverlay = {
       },
       gatewayDisconnected: 'Bear не подключён',
       alwaysDescription: pattern =>
-        `Это добавит паттерн «${pattern}» в ваш постоянный список разрешений (~/.hermes/config.yaml). Агент больше не будет спрашивать о подобных командах — ни в этом чате, ни в будущих.`,
+        `Это добавит паттерн «${pattern}» в ваш постоянный список разрешений (~/.bear/config.yaml). Агент больше не будет спрашивать о подобных командах — ни в этом чате, ни в будущих.`,
       allowSession: 'Разрешить в этом чате'
     },
     clarify: {
@@ -814,7 +814,7 @@ export const ruRedesign: RedesignOverlay = {
     poolSlotTimeoutBody:
       'Все слоты локальных бэкендов агентов заняты. Увеличьте лимит готовых бэкендов агентов в «Настройки» → «Дополнительно» или повторите попытку после освобождения неактивного бэкенда.',
     handoff: {
-      timedOut: 'Превышено время ожидания Bear. Выполняется ли `hermes gateway`?'
+      timedOut: 'Превышено время ожидания Bear. Выполняется ли `bear gateway`?'
     },
     sessionUnavailable: 'Чат недоступен',
     createSessionFailed: 'Не удалось создать новый чат',

@@ -1,7 +1,7 @@
 import type { ApprovalCopy } from './types_approval'
 
 export const deApproval: Partial<ApprovalCopy> = {
-  gatewayDisconnected: 'Hermes-Gateway ist nicht verbunden',
+  gatewayDisconnected: 'Bear-Gateway ist nicht verbunden',
   sendFailed: 'Genehmigungsantwort konnte nicht gesendet werden',
   reconnect: 'Neu verbinden',
   timedOutSystemLine:
@@ -16,7 +16,7 @@ export const deApproval: Partial<ApprovalCopy> = {
   reject: 'Ablehnen',
   alwaysTitle: 'Diesen Befehl immer erlauben?',
   alwaysDescription: pattern =>
-    `Dies fügt das Muster „${pattern}“ Ihrer dauerhaften Zulassungsliste hinzu (~/.hermes/config.yaml). Bear fragt bei solchen Befehlen nicht mehr nach – weder in dieser noch in zukünftigen Sessions.`,
+    `Dies fügt das Muster „${pattern}“ Ihrer dauerhaften Zulassungsliste hinzu (~/.bear/config.yaml). Bear fragt bei solchen Befehlen nicht mehr nach – weder in dieser noch in zukünftigen Sessions.`,
   alwaysAllow: 'Immer erlauben',
   deny: 'Ablehnen',
   allow: 'Erlauben',

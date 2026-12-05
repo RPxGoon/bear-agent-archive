@@ -220,7 +220,7 @@ describe('browser-hosted MCP OAuth', () => {
     const { api, popup } = harness({ authorizationUrl: pinnedAuthUrl, statuses: ['approved'] })
 
     await expect(completeMcpOAuth({ serverName: 'reports', profile: 'work', sleep: async () => {} })).rejects.toThrow(
-      'hermes --profile work mcp login reports'
+      'bear --profile work mcp login reports'
     )
     expect(popup.location.href).toBe('')
     expect(popup.close).toHaveBeenCalled()

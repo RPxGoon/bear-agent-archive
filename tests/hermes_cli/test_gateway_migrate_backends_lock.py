@@ -1,6 +1,6 @@
 """One backend migration at a time per home: two runs started together give one migration and one refusal.
 
-Real processes race through the real ``hermes`` entry point (``backend_migration_race_host``: the engine
+Real processes race through the real ``bear`` entry point (``backend_migration_race_host``: the engine
 tests' fake host for the service manager, process table and network; real home files, manifest and lock).
 The first run is held inside its preflight; the second must be refused before it reads any state (exit 3,
 says how to watch the first, never touches the manifest), and ``--status`` / ``--dry-run`` must not wait.

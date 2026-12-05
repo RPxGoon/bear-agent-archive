@@ -534,7 +534,7 @@ def _backend_reads_host_files() -> bool:
 
 def _archive_stub_path(host_path: str) -> str:
     """Where the model's ``read_file`` finds the archive at *host_path*: the ``~/``-relative display path on
-    the local backend, else the mounted/synced path (``/root/.hermes/...`` or ``~/.hermes/...``). Always
+    the local backend, else the mounted/synced path (``/root/.hermes/...`` or ``~/.bear/...``). Always
     ``/``-separated, so the reference scan finds ``cache/pruned/<name>`` in either form."""
     from pathlib import Path, PurePath
 
@@ -1121,7 +1121,7 @@ FILE_MUTATING_TOOL_NAMES = frozenset({"write_file", "patch"})
 
 
 # Tools whose interrupted/dangling execution is safe to discard because they
-# cannot mutate either external state or Hermes session state. Unknown/plugin/
+# cannot mutate either external state or Bear session state. Unknown/plugin/
 # MCP tools stay effect-capable by default.
 NO_EFFECT_TOOL_NAMES = frozenset({
     "read_file", "search_files", "session_search", "skill_view", "skills_list",

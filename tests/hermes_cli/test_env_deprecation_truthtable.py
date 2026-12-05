@@ -8,7 +8,7 @@ session restoration / cron / the gateway):
 
     warn_deprecated_cwd_env_vars() emits the warning IFF the deprecated key
     (TERMINAL_CWD or MESSAGING_CWD) has a genuinely non-empty value inside
-    the user's ~/.hermes/.env FILE.
+    the user's ~/.bear/.env FILE.
 
     * Process environment is IRRELEVANT — runtime bridges legitimately set
       TERMINAL_CWD in os.environ (fix commit 31561e37e).

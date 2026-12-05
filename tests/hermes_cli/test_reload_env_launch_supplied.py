@@ -1,7 +1,7 @@
 """``/reload`` (``reload_env``) and keys the process was launched with (#69738).
 
 A container supplies credentials as process environment (``docker run -e``, compose ``env_file``),
-never in ``~/.hermes/.env``. ``/reload`` drops a known key missing from ``.env`` only when ``.env`` or
+never in ``~/.bear/.env``. ``/reload`` drops a known key missing from ``.env`` only when ``.env`` or
 the running process put it there, so the launch environment survives a reload.
 """
 
@@ -47,7 +47,7 @@ def test_reload_keeps_launch_env_and_drops_what_the_process_set_later(monkeypatc
 
 
 def test_reload_drops_a_deleted_line_the_launch_env_inherited_from_a_parent_load(monkeypatch):
-    """The ``hermes --tui`` gateway child starts with every ``.env`` value already in its environment
+    """The ``bear --tui`` gateway child starts with every ``.env`` value already in its environment
     (the parent loaded the file); a line the user deletes must still leave on ``/reload``."""
     monkeypatch.setattr(env_loader, "_LAUNCH_ENVIRON", None, raising=False)
     monkeypatch.setattr(env_loader, "_LOADED_DOTENV_KEYS", set())

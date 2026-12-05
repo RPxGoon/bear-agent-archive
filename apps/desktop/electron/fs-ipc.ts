@@ -46,7 +46,7 @@ export function registerFsIpc({
   ipcMain.handle('hermes:fs:readDir', async (_event, dirPath) => readDirForIpc(dirPath))
 
   // `ctx.files`: a plugin's own data folder plus folders the user grants it.
-  // The legacy `~/.hermes` stays protected beside the resolved and default homes.
+  // The legacy `~/.bear` stays protected beside the resolved and default homes.
   registerPluginFilesIpc({
     ipcMain,
     dialog,

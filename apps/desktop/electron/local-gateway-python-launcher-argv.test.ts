@@ -36,8 +36,8 @@ afterEach(() => {
 // shell spawn (windowsShellCommand), and keep the probe flag a separate argument.
 test('a .cmd override in a path with spaces asks its launcher for the runtime as one quoted token', async () => {
   Object.defineProperty(process, 'platform', { value: 'win32' })
-  const command = 'C:\\Users\\John Doe\\AppData\\Local\\hermes\\bin\\hermes.cmd'
-  const root = 'C:\\Users\\John Doe\\AppData\\Local\\hermes\\hermes-agent'
+  const command = 'C:\\Users\\John Doe\\AppData\\Local\\bear\\bin\\hermes.cmd'
+  const root = 'C:\\Users\\John Doe\\AppData\\Local\\bear\\hermes-agent'
 
   await expect(ticketRuntimeFor({ command, kind: 'command', shell: true, root }))
     .resolves.toEqual({ command: process.execPath, env: { PYTHONPATH: root } })
@@ -49,7 +49,7 @@ test('a .cmd override in a path with spaces asks its launcher for the runtime as
 
 test('a launcher spawned without a shell keeps its bare path', async () => {
   Object.defineProperty(process, 'platform', { value: 'win32' })
-  const command = 'C:\\Users\\John Doe\\AppData\\Local\\hermes\\bin\\hermes.exe'
+  const command = 'C:\\Users\\John Doe\\AppData\\Local\\bear\\bin\\hermes.exe'
 
   await ticketRuntimeFor({ command, kind: 'command', shell: false, root: 'C:\\r' })
   expect(spawned[0].command).toBe(command)

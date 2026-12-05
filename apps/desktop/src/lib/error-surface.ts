@@ -440,7 +440,7 @@ const PROVIDER_SETTINGS_URLS: Record<string, string> = {
   nous: 'https://portal.nousresearch.com'
 }
 
-/** The provider's own settings page (privacy/data policy), when Hermes knows one. */
+/** The provider's own settings page (privacy/data policy), when Bear knows one. */
 export function providerSettingsUrl(surface?: ErrorSurface | null): string | undefined {
   return PROVIDER_SETTINGS_URLS[(surface?.provider || '').toLowerCase()]
 }

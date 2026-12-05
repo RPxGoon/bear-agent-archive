@@ -1,6 +1,6 @@
 """``/api/ops/transfer/*``: a backup carried to a cloud agent as JSON chunks, then restored there.
 
-The real routes on a FastAPI app; only the spawned ``hermes import`` is recorded, not run.
+The real routes on a FastAPI app; only the spawned ``bear import`` is recorded, not run.
 """
 
 import base64

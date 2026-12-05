@@ -89,7 +89,7 @@ def test_discovery_refuses_unsupported_owner_without_releasing_lease(tmp_path, m
         with pytest.raises(ValueError, match="not available in this build") as caught:
             discover_attach_url("old", registry_home=tmp_path)
         first, details = str(caught.value).splitlines()
-        assert "hermes --resume old" in first
+        assert "bear --resume old" in first
         assert details.startswith("Details: ")
         assert active_session_registry_snapshot(tmp_path)[0]["lease_id"] == lease.lease_id
         registry = tmp_path / "runtime" / "active_sessions.json"
@@ -136,7 +136,7 @@ def test_discovery_failure_message_names_state_and_resume_path(tmp_path):
         with pytest.raises(ValueError, match="just failed") as caught:
             discover_attach_url("held", registry_home=tmp_path)
         first, details = str(caught.value).splitlines()
-        assert "hermes --resume held" in first
+        assert "bear --resume held" in first
         assert details.startswith("Details: ")
     finally:
         lease.release()
@@ -310,7 +310,7 @@ def test_e2e_tui_attachment_refuses_a_rogue_owner_and_keeps_the_env(tmp_path):
 
 
 def test_e2e_launch_tui_exits_cleanly_against_a_rogue_listener(tmp_path, monkeypatch, capsys):
-    """hermes --resume against a hijacked port: the refusal reaches the user as
+    """bear --resume against a hijacked port: the refusal reaches the user as
     Error + exit 1, before any TUI child is spawned."""
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
 
@@ -379,7 +379,7 @@ def test_a_loose_registry_is_closed_on_read_without_a_write(tmp_path):
 
 @pytest.mark.platforms("posix")  # POSIX file modes
 def test_shared_group_home_keeps_group_access_and_setgid(tmp_path):
-    """The NixOS module runs Hermes with UMask 0007 under a setgid 2770 HERMES_HOME so
+    """The NixOS module runs Bear with UMask 0007 under a setgid 2770 HERMES_HOME so
     hermes-group users share session fencing. Hardening against other users must only
     strip the 'other' bits: squashing to owner-only locks group members out of
     active_sessions.lock, and their CLI/gateway then run with no lease at all."""

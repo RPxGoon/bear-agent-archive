@@ -176,7 +176,7 @@ async def test_an_upload_that_grew_past_the_browser_limit_is_not_copied(owner):
 @pytest_asyncio.fixture(params=['home-folder', 'profile-home'])
 async def home_in_workspace(request, tmp_path, monkeypatch):
     """A chat whose workspace holds the profile home: the user's home folder (where sessions start
-    unless ``terminal.cwd`` says otherwise; a default profile home is ``~/.hermes``) or the profile
+    unless ``terminal.cwd`` says otherwise; a default profile home is ``~/.bear``) or the profile
     home itself."""
     from gateway.runtime_bootstrap import TicketStore
     from hermes_cli import install_identity

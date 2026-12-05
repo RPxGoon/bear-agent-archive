@@ -1,7 +1,7 @@
-"""`hermes plugins update` gives a linked plugin a next step that works.
+"""`bear plugins update` gives a linked plugin a next step that works.
 
-A plugin dir that is a link to a checkout elsewhere was told to run `hermes plugins adopt`, which
-refuses it ("resolves outside the plugins directory") so that Hermes never updates or removes
+A plugin dir that is a link to a checkout elsewhere was told to run `bear plugins adopt`, which
+refuses it ("resolves outside the plugins directory") so that Bear never updates or removes
 files outside the plugins directory.
 """
 import os

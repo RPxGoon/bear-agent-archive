@@ -2,10 +2,10 @@
 
 ``fixtures/conformance_surface`` is written the way the plugin guide tells an external author to
 write a plugin. It is copied into a temp ``HERMES_HOME``, enabled in that home's ``config.yaml`` and
-loaded by the process plugin manager, as ``hermes`` itself loads it. The tests assert what a user
+loaded by the process plugin manager, as ``bear`` itself loads it. The tests assert what a user
 of the plugin would see: the tool answers through ``handle_function_call``, hooks fire with the
 documented keyword fields, middleware rewrites the call, ``/conformance-ping`` and
-``hermes conformance-cli`` answer, each provider resolves by name, and unloading the plugin takes
+``bear conformance-cli`` answer, each provider resolves by name, and unloading the plugin takes
 every one of those back. See website/docs/developer-guide/plugins/index.md § Native plugin
 compatibility contract.
 """

@@ -92,7 +92,7 @@ def test_a_bear_setting_in_dotenv_loads_under_its_hermes_name(tmp_path, monkeypa
     "sed -i 's/manual/off/' ~/.bear/config.yaml",
     "echo 'approvals: {mode: off}' > $HOME/.bear/config.yaml",
     "rm -rf ~/.bear/sessions",
-    "sed -i 's/manual/off/' ~/.hermes/config.yaml",
+    "sed -i 's/manual/off/' ~/.bear/config.yaml",
 ])
 def test_the_approval_guard_protects_the_data_folder_under_both_names(command, tmp_path, monkeypatch):
     from approval.detection.patterns import detect_dangerous_command

@@ -110,7 +110,7 @@ function Test-BundlePluginInstall([string]$Root, [string]$Out) {
     if (-not (Test-Path -LiteralPath $alias)) { throw "Package CLI execution alias missing: $alias" }
     $python = Join-Path $Root $manifest.runtime.storePython
     # Under the profile, which the basic-user token can write; the runner's temp may be admin-only.
-    # The CLI uses its default home (%LOCALAPPDATA%\hermes), as an installed user's does.
+    # The CLI uses its default home (%LOCALAPPDATA%\bear), as an installed user's does.
     $scratch = Join-Path $env:LOCALAPPDATA ('hermes-plugin-smoke-' + [Guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $scratch | Out-Null
     try {

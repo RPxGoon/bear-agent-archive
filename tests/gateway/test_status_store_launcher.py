@@ -83,7 +83,7 @@ def test_an_unreadable_manifest_keeps_the_stable_names(monkeypatch, error):
     gateway_status._gateway_command_subcommand.cache_clear()
     try:
         assert environments.cli_launcher_names() == {"hermes", "hermes.exe"}
-        assert gateway_status.looks_like_gateway_command_line("hermes gateway run")
+        assert gateway_status.looks_like_gateway_command_line("bear gateway run")
     finally:
         environments.cli_launcher_names.cache_clear()
         gateway_status._gateway_command_subcommand.cache_clear()

@@ -50,7 +50,7 @@ class AccountUsageSnapshot:
     # fetcher cannot tell accounts apart, so the snapshot belongs to the provider's legacy slot.
     identity: Optional[str] = None
     # Exact decoded provider response body (no headers/credentials) for integrations that need
-    # fields Hermes does not normalize yet. Only populated by providers that fetch a JSON body.
+    # fields Bear does not normalize yet. Only populated by providers that fetch a JSON body.
     raw: Optional[dict] = None
     # Usage-window plans only: the stacked bar layout. Every other snapshot
     # renders exactly as before.
@@ -473,7 +473,7 @@ def redeem_codex_reset_credit(
     try:
         token, resolved_base_url, account_id = _resolve_codex_usage_credentials(base_url, api_key)
     except Exception:
-        return _unavailable("No Codex credentials available. Run `hermes auth` to sign in with your ChatGPT account.")
+        return _unavailable("No Codex credentials available. Run `bear auth` to sign in with your ChatGPT account.")
     redeem_request_id = str(uuid.uuid4())
     try:
         for attempt in range(2):
@@ -509,7 +509,7 @@ def redeem_codex_reset_credit(
         code = exc.response.status_code
         if code in (401, 403):
             return _unavailable(f"Codex backend rejected the request (HTTP {code}). Reset credits require ChatGPT-account "
-                                "(OAuth) auth — run `hermes auth` and sign in with your ChatGPT account.")
+                                "(OAuth) auth — run `bear auth` and sign in with your ChatGPT account.")
         return _unavailable(f"Codex backend error (HTTP {code}) — try again shortly.")
     except Exception as exc:
         return _unavailable(f"Could not reach the Codex backend: {exc}")
@@ -570,7 +570,7 @@ def _fetch_anthropic_account_usage(
         payload = _get_anthropic_usage_payload(token)
     except httpx.HTTPStatusError as exc:
         # The resolver is deliberately read-only, so a pool row whose access token expired while no
-        # inference ran (e.g. dashboards polling `hermes usage`) answers 401 here forever. Refresh
+        # inference ran (e.g. dashboards polling `bear usage`) answers 401 here forever. Refresh
         # exactly that row through the pool (locked, single-use-safe, persisted) and retry once.
         # An explicit credential belongs to its caller's refresh path and is never rotated here.
         if exc.response.status_code != 401 or explicit:
@@ -668,7 +668,7 @@ def _call_plugin_usage_hook(profile, base_url: Optional[str], api_key: Optional[
 def describe_fetch_error(exc: BaseException) -> str:
     """Short, non-secret cause of a failed usage fetch.
 
-    Only structured fields Hermes controls are spelled out: an HTTP status (with the standard
+    Only structured fields Bear controls are spelled out: an HTTP status (with the standard
     reason phrase) and the fixed text of ``UsageCredentialUnavailable``. Every other exception —
     a transport error (``ConnectError``, ``ReadTimeout``), a plugin hook's, an ``OSError`` —
     contributes only its class name: its message is free text a transport or plugin chose, and an

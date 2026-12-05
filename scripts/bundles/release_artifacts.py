@@ -239,7 +239,7 @@ def _packaged_windows_executable_version(
     if not executable_relpath:
         raise ValueError("MSIX application manifest has no Executable attribute")
     target = PureWindowsPath(executable_relpath).as_posix().lstrip("/")
-    # MakeAppx percent-encodes part names: "Hermes Agent.exe" is stored as Hermes%20Agent.exe.
+    # MakeAppx percent-encodes part names: "Bear Agent.exe" is stored as Bear%20Agent.exe.
     entry = single(
         name for name in archive.namelist()
         if unquote(name.replace("\\", "/")).lstrip("/").casefold() == target.casefold()

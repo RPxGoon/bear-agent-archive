@@ -139,7 +139,7 @@ test.runIf(process.platform !== 'win32')(
     const current: string = command('bundles', 'build-2')
 
     try {
-      for (const destination of [current, command('bundles', 'build-1'), command('opt', 'Hermes')]) {
+      for (const destination of [current, command('bundles', 'build-1'), command('opt', 'Bear')]) {
         fs.mkdirSync(path.dirname(destination), { recursive: true })
         fs.writeFileSync(destination, destination)
       }
@@ -150,9 +150,9 @@ test.runIf(process.platform !== 'win32')(
       assert.equal(fs.readlinkSync(path.join(binDir, 'hermes')), current)
 
       fs.unlinkSync(path.join(binDir, 'hermes'))
-      fs.symlinkSync(command('opt', 'Hermes'), path.join(binDir, 'hermes'))
+      fs.symlinkSync(command('opt', 'Bear'), path.join(binDir, 'hermes'))
       provisionCliLinks({ hermes: current }, binDir, (): void => {})
-      assert.equal(fs.readlinkSync(path.join(binDir, 'hermes')), command('opt', 'Hermes'))
+      assert.equal(fs.readlinkSync(path.join(binDir, 'hermes')), command('opt', 'Bear'))
     } finally {
       fs.rmSync(root, { recursive: true, force: true })
     }

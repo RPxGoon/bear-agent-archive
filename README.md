@@ -49,7 +49,7 @@ iex (irm https://raw.githubusercontent.com/RPxGoon/bear-agent/main/scripts/insta
 ```
 
 The installer sets up Python, Node.js and everything else Bear Agent needs, then puts the `bear`
-command on your PATH (`hermes` works too). Open a new terminal afterwards so it is picked up.
+command on your PATH (`bear` works too). Open a new terminal afterwards so it is picked up.
 
 ## Get started
 
@@ -91,8 +91,8 @@ bear update         # update to the newest version
 bear doctor         # diagnose problems
 ```
 
-Settings live in `~/.hermes/config.yaml`; API keys and tokens stay on your machine in
-`~/.hermes/.env`.
+Settings live in `~/.bear/config.yaml`; API keys and tokens stay on your machine in
+`~/.bear/.env`.
 
 ## Personalize
 
@@ -122,4 +122,4 @@ The full documentation lives in [`website/docs`](website/docs):
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Bear Agent is built on the open-source Hermes Agent project.
+MIT, see [LICENSE](LICENSE). Bear Agent is built on the open-source Bear Agent project.

@@ -1,17 +1,17 @@
 ---
 sidebar_position: 2
 title: "Installation"
-description: "Install Hermes Agent with desktop bundles, source installers, Docker, Nix, or the Termux APT package"
+description: "Install Bear Agent with desktop bundles, source installers, Docker, Nix, or the Termux APT package"
 ---
 
 <head>
-  <title>Install Hermes Agent: Official Guide | Nous Research</title>
-  <meta property="og:title" content="Install Hermes Agent: Official Guide | Nous Research" />
+  <title>Install Bear Agent: Official Guide | Nous Research</title>
+  <meta property="og:title" content="Install Bear Agent: Official Guide | Nous Research" />
 </head>
 
 # Installation
 
-Get Hermes Agent up and running in under two minutes!
+Get Bear Agent up and running in under two minutes!
 
 :::tip Platform Support
 For the full platform support matrix (which OSes, distribution methods, and
@@ -22,9 +22,9 @@ platform-gated features are supported), see **[Platform Support](./platform-supp
 ### Desktop packages on macOS, Windows, and Linux
 
 Download the macOS or Windows package from the
-[Hermes website](https://hermes-agent.nousresearch.com/). Linux AppImages are
+[Bear website](https://github.com/RPxGoon/bear-agent). Linux AppImages are
 built on canary and opt-in `--with linux` stable releases, but no download page
-lists them yet. Until one does, install Hermes on Linux with
+lists them yet. Until one does, install Bear on Linux with
 [`install.sh`](#linux--macos--wsl2), or build an AppImage yourself with
 `scripts/build-bundle.sh` (see the
 [desktop build guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md)).
@@ -37,7 +37,7 @@ A local build is a one-off commit build: its CLI command is
   register its update source. Microsoft Store packages have separate Store
   ownership.
 - **macOS (macOS 13 Ventura or later, Apple Silicon `arm64`):** open the DMG,
-  then copy `Hermes Agent.app` to Applications. The ZIP artifact carries the
+  then copy `Bear Agent.app` to Applications. The ZIP artifact carries the
   signed app used by the in-app updater.
 - **Linux (AppImage, `x86_64` or `arm64`):** make the `.AppImage` executable
   (`chmod +x HermesBundled-*.AppImage`) and run it. Requires **Ubuntu 22.04 /
@@ -63,9 +63,9 @@ optional integrations can still require network access. See
 sizes and expected download versus local install/swap times.
 
 A `Hermes-Setup` bootstrap installer is different: it downloads a source
-installation and builds the desktop app. See [Hermes Desktop](../user-guide/desktop.md).
+installation and builds the desktop app. See [Bear Desktop](../user-guide/desktop.md).
 
-There is no separate remote-only Desktop download. To use Desktop with a Hermes
+There is no separate remote-only Desktop download. To use Desktop with a Bear
 backend on another machine, install one of the packages above and connect it
 from **Settings → Gateways**; see
 [Connecting to a remote backend](../user-guide/desktop.md#connecting-to-a-remote-backend).
@@ -76,8 +76,8 @@ from **Settings → Gateways**; see
 - **Linux Desktop AppImage:** requires **Ubuntu 22.04 / Debian 12 (`glibc 2.35+`)** on `x86_64` (CUDA/ROCm local engines need `glibc 2.38+`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39+`)** on `arm64`, with FUSE (`libfuse2` / FUSE 3) or `--appimage-extract-and-run`. Under `--appimage-extract-and-run` the app runs from a temporary extraction that is deleted when it quits (unless `NO_CLEANUP` is set), so CLI links and the background gateway stop working then. Older glibc systems, musl distros, and headless servers use [`install.sh`](#linux--macos--wsl2) below.
 :::
 
-### Without Hermes Desktop:
-For a command-line only install without Hermes Desktop, run:
+### Without Bear Desktop:
+For a command-line only install without Bear Desktop, run:
 
 #### Linux / macOS / WSL2
 ```bash
@@ -91,9 +91,9 @@ Run in powershell:
 iex (irm https://raw.githubusercontent.com/RPxGoon/bear-agent/main/scripts/install.ps1) 
 ```
 
-If you want to install & run Hermes Desktop after a command-line only install, simply run
+If you want to install & run Bear Desktop after a command-line only install, simply run
 ```bash
-hermes desktop
+bear desktop
 ```
 
 ### Android / Termux
@@ -108,25 +108,25 @@ The scripts clone the source, bootstrap uv, and delegate dependency preparation
 to PM. PM provides pinned Python, Node.js, npm, pnpm, ripgrep, and FFmpeg. The source
 installation selects the `all` Python extra, not every optional extra.
 PM also installs the browser and computer-use tools by default: a pinned
-Chromium (Chrome for Testing) that Hermes launches for local browsing, and
+Chromium (Chrome for Testing) that Bear launches for local browsing, and
 `cua-driver` (the computer-use driver, on macOS, Windows and glibc Linux). If a
 download fails, the install still completes and prints the command to retry.
 The browser driver behind `browser_exec` (browser-harness, the engine of the
 Browser Use CLI) is a regular Python dependency, so every install, the Desktop
 app included, already has it. Where PM has no Chromium build (Android/Termux,
-musl Linux), Hermes uses a system `chromium` on `PATH` instead.
+musl Linux), Bear uses a system `chromium` on `PATH` instead.
 Other optional tools use their feature-specific installation paths.
 
-A new install lands on the latest stable release, the channel `hermes update`
+A new install lands on the latest stable release, the channel `bear update`
 follows from then on (see [Updating](./updating.md)). To install the tip of
 `main` instead, pass `--channel main` on POSIX or `-Channel main` on Windows
-(or set `HERMES_INSTALL_CHANNEL=main` first, for the one-liners).
+(or set `BEAR_INSTALL_CHANNEL=main` first, for the one-liners).
 
 To leave the browser tools out, pass `--skip-browser` on POSIX or `-SkipBrowser`
 on Windows; for the computer-use driver, `--skip-computer-use` /
-`-SkipComputerUse`. Hermes remembers these choices: later installs and
-`hermes update` do not add them back. Run `hermes pm install chromium` or
-`hermes pm install cua-driver` to install them and undo the choice.
+`-SkipComputerUse`. Bear remembers these choices: later installs and
+`bear update` do not add them back. Run `bear pm install chromium` or
+`bear pm install cua-driver` to install them and undo the choice.
 
 The scripts create a launcher and prepare the data directory. Interactive runs
 also invoke setup and gateway configuration. `--non-interactive` on POSIX, or
@@ -134,23 +134,23 @@ also invoke setup and gateway configuration. `--non-interactive` on POSIX, or
 `--include-desktop` / `-IncludeDesktop` stage builds the desktop from source.
 
 On a terminal the scripts show one status line per step and write the output
-of git, uv and the builds to `logs/install.log` under the Hermes data
+of git, uv and the builds to `logs/install.log` under the Bear data
 directory; a failed step prints its last lines and the log path. CI (`CI` or
 `GITHUB_ACTIONS` set), redirected output, `--verbose` / `-Verbose` or
-`HERMES_INSTALL_VERBOSE=1` stream everything instead.
+`BEAR_INSTALL_VERBOSE=1` stream everything instead.
 
 #### Install layout
 
 | Method | Code | CLI entry point | Default user data |
 |---|---|---|---|
-| POSIX source script | `~/.hermes/hermes-agent/` | `~/.local/bin/hermes` wrapper | `~/.hermes/` |
-| Windows source script | `%LOCALAPPDATA%\hermes\hermes-agent\` | `%LOCALAPPDATA%\hermes\bin\` | `%LOCALAPPDATA%\hermes\` |
-| Desktop bundle (macOS / Windows) | Inside the installed app package | Packaged launchers; Windows execution aliases | Platform default Hermes data directory |
-| Linux AppImage bundle | `agent-payload` unpacked on each build's first FUSE-mounted launch into `$XDG_DATA_HOME/hermes/bundles/<version>-<commit>-<build time>/` (default `~/.local/share/hermes/bundles/`); an extracted AppImage runs it in place | Symlinks in `~/.local/bin/`: `hermes` (stable), `hermes-canary` (canary), `hermes-<short-sha>` (local and other commit builds) | `~/.hermes/` |
-| Docker | `/opt/hermes/` | Image entrypoint and `hermes` shim | Mounted `/opt/data/` |
-| Termux APT | `$PREFIX/lib/hermes-agent/` | Symlinks in `$PREFIX/bin/` | `~/.hermes/` |
+| POSIX source script | `~/.bear/hermes-agent/` | `~/.local/bin/hermes` wrapper | `~/.bear/` |
+| Windows source script | `%LOCALAPPDATA%\bear\hermes-agent\` | `%LOCALAPPDATA%\bear\bin\` | `%LOCALAPPDATA%\bear\` |
+| Desktop bundle (macOS / Windows) | Inside the installed app package | Packaged launchers; Windows execution aliases | Platform default Bear data directory |
+| Linux AppImage bundle | `agent-payload` unpacked on each build's first FUSE-mounted launch into `$XDG_DATA_HOME/hermes/bundles/<version>-<commit>-<build time>/` (default `~/.local/share/hermes/bundles/`); an extracted AppImage runs it in place | Symlinks in `~/.local/bin/`: `bear` (stable), `hermes-canary` (canary), `hermes-<short-sha>` (local and other commit builds) | `~/.bear/` |
+| Docker | `/opt/hermes/` | Image entrypoint and `bear` shim | Mounted `/opt/data/` |
+| Termux APT | `$PREFIX/lib/hermes-agent/` | Symlinks in `$PREFIX/bin/` | `~/.bear/` |
 
-`HERMES_HOME` selects user data. The POSIX script's `--dir` selects its source
+`BEAR_HOME` selects user data. The POSIX script's `--dir` selects its source
 checkout independently. Windows provides `-HermesHome` and `-InstallDir`.
 Running the POSIX script as root does not select an automatic FHS layout:
 it uses root's home unless you provide an explicit source path.
@@ -165,35 +165,35 @@ Reload your shell and start chatting:
 
 ```bash
 source ~/.bashrc   # or: source ~/.zshrc
-bear               # Start chatting! (`hermes` works too)
+bear               # Start chatting! (`bear` works too)
 bear dashboard     # Or open the control panel in your browser
 ```
 
-The installer publishes `bear` next to `hermes`; every `hermes …` command also works as `bear …`.
+The installer publishes `bear` next to `bear`; every `hermes …` command also works as `bear …`.
 
 To reconfigure individual settings later, use the dedicated commands:
 
 ```bash
-hermes model          # Choose your LLM provider and model
-hermes tools          # Configure which tools are enabled
-hermes gateway setup  # Set up messaging platforms
-hermes config set     # Set individual config values
-hermes config get     # Inspect individual config values
-hermes setup          # Or run the full setup wizard to configure everything at once
+bear model          # Choose your LLM provider and model
+bear tools          # Configure which tools are enabled
+bear gateway setup  # Set up messaging platforms
+bear config set     # Set individual config values
+bear config get     # Inspect individual config values
+bear setup          # Or run the full setup wizard to configure everything at once
 ```
 
 :::tip Fastest path: Nous Portal
 One subscription covers 300+ models plus the [Tool Gateway](../user-guide/features/tool-gateway.md) (web search, image generation, TTS, cloud browser). Skip the per-tool key juggling:
 
 ```bash
-hermes setup --portal
+bear setup --portal
 ```
 
 That logs you in, sets Nous as your provider, and turns on the Tool Gateway in one command.
 :::
 
-:::tip Already running Hermes on another machine?
-You don't need to rebuild your setup from scratch. Restore a full backup with `hermes import` (see [Exporting Hermes to another machine](../reference/faq.md#exporting-hermes-to-another-machine)), or bring over a single agent with `hermes profile import` (see [Moving a single profile to another machine](../reference/faq.md#moving-a-single-profile-to-another-machine)). Note that a profile export excludes credentials by design, so an export alone is not a full backup — [`hermes backup` vs `hermes profile export`](../reference/faq.md#hermes-backup-vs-hermes-profile-export) explains which to use.
+:::tip Already running Bear on another machine?
+You don't need to rebuild your setup from scratch. Restore a full backup with `bear import` (see [Exporting Bear to another machine](../reference/faq.md#exporting-hermes-to-another-machine)), or bring over a single agent with `bear profile import` (see [Moving a single profile to another machine](../reference/faq.md#moving-a-single-profile-to-another-machine)). Note that a profile export excludes credentials by design, so an export alone is not a full backup — [`bear backup` vs `bear profile export`](../reference/faq.md#hermes-backup-vs-hermes-profile-export) explains which to use.
 :::
 
 ---
@@ -218,7 +218,7 @@ Linux Chromium also requires system libraries supplied by the distribution.
 
 On glibc Linux, the managed Node.js links `libatomic.so.1`, which minimal
 Debian, Ubuntu and RHEL-family images do not ship. When the library is
-missing, the installer and `hermes update` install the distro package
+missing, the installer and `bear update` install the distro package
 (`libatomic1` on apt and zypper, `libatomic` on dnf/yum and apk, `gcc-libs`
 on pacman). They run the package manager directly as root, or as
 `sudo -n` otherwise. An interactive run asks for your sudo password once,
@@ -260,7 +260,7 @@ configuration, and launcher must belong to that user.
    export PATH="$HOME/.local/bin:$PATH"
    ```
 
-4. Run `hermes doctor` from that account. Use the installed wrapper, not a
+4. Run `bear doctor` from that account. Use the installed wrapper, not a
    hardcoded `venv/bin/hermes` path.
 5. For a Linux user service that must survive logout, enable lingering as an administrator:
 
@@ -283,28 +283,28 @@ ask an administrator to run. See
 | Problem | Solution |
 |---------|----------|
 | `hermes: command not found` | Reload your shell (`source ~/.bashrc`) or check PATH |
-| `API key not set` | Run `hermes model` to configure your provider, or `hermes config set OPENROUTER_API_KEY your_key` |
-| Missing config after update | Run `hermes config check` then `hermes config migrate` |
+| `API key not set` | Run `bear model` to configure your provider, or `bear config set OPENROUTER_API_KEY your_key` |
+| Missing config after update | Run `bear config check` then `bear config migrate` |
 
-For more diagnostics, run `hermes doctor` — it will tell you exactly what's missing and how to fix it.
+For more diagnostics, run `bear doctor` — it will tell you exactly what's missing and how to fix it.
 
 ### Symlinked home directories and external storage
 
-Hermes supports a symlinked `HERMES_HOME` and symlinked home subdirectories,
+Bear supports a symlinked `BEAR_HOME` and symlinked home subdirectories,
 including `hooks`, `skills`, `sessions`, and `logs`. During home initialization,
 existing directory links are preserved, and permissions on linked directories
 (and descendants such as `logs/curator`) are left to their owner.
 
 If a link target is missing, inaccessible, or not a directory, initialization
-stops with a storage error naming the path and link target. Hermes does **not**
+stops with a storage error naming the path and link target. Bear does **not**
 replace the link or create its missing target: doing so could write data onto
 the local disk while an external or NAS volume is unmounted. Check the reported
 link, restore the mount or correct its target, and verify access permissions
 before retrying. For a deliberately new dotfiles target, create it yourself only
 after confirming the intended storage is available.
 
-`hermes doctor` reports these failures as storage problems, not invalid YAML.
-Keep your existing `config.yaml`; running `hermes setup` is not the repair for an
+`bear doctor` reports these failures as storage problems, not invalid YAML.
+Keep your existing `config.yaml`; running `bear setup` is not the repair for an
 unavailable directory. This is a directory-availability check, not a mount monitor:
 an existing directory cannot establish that the intended volume is mounted.
 
@@ -313,5 +313,5 @@ an existing directory cannot establish that the intended volume is mounted.
 The update owner depends on the running installation, not only its data home.
 Source checkouts use the managed Git update path. Desktop bundles, Docker,
 Nix, and Termux packages retain their package owner's update mechanism.
-`hermes doctor` reports installation provenance. See
+`bear doctor` reports installation provenance. See
 [Updating & Uninstalling](./updating.md) before changing package-owned files.

@@ -253,14 +253,14 @@ def test_peer_process_rotation_of_the_bound_row_goes_out_on_the_next_request(poo
 
 
 def test_bound_row_removed_by_another_process_is_not_renewed_or_resurrected(pool, monkeypatch):
-    """`hermes auth remove` in another process deleted the bound account: no grant is spent and the row stays gone."""
+    """`bear auth remove` in another process deleted the bound account: no grant is spent and the row stays gone."""
     refresh = Mock(return_value={"access_token": RENEWED, "refresh_token": "fake-refresh-second-next",
                                  "expires_at_ms": int((time.time() + 3600) * 1000)})
     monkeypatch.setattr(anthropic_credentials, "refresh_anthropic_oauth_pure", refresh)
     entry = next(e for e in pool.entries() if e.id == "second")
     pool._replace_entry(entry, replace(entry, expires_at_ms=int(time.time() * 1000) - 1))
     agent = _agent(pool, "second")
-    assert load_pool("anthropic").remove_index(2).id == "second"  # the peer process's `hermes auth remove`
+    assert load_pool("anthropic").remove_index(2).id == "second"  # the peer process's `bear auth remove`
     assert agent._try_refresh_anthropic_client_credentials() is False
     refresh.assert_not_called()
     store = json.loads((Path(os.environ["HERMES_HOME"]) / "auth.json").read_text(encoding="utf-8-sig"))

@@ -63,7 +63,7 @@ export function createLaunchedProfileHost<Backend>(deps: LaunchedProfileHostDeps
   const isLaunched = (profile: null | string | undefined) => profileIsLaunched(deps.readConfig(), profile)
   const isMarked = (profile: string) => Boolean(readRunElsewhereMarker(deps.hermesHome, profile))
 
-  // Hermes's own backend on this computer serves the profile: no plugin runs
+  // Bear's own backend on this computer serves the profile: no plugin runs
   // it (a launcher entry is a remote connection too), core does not mark it,
   // and the user has not connected it to a remote host, whose backend would
   // list that computer's profiles.
@@ -106,7 +106,7 @@ export function createLaunchedProfileHost<Backend>(deps: LaunchedProfileHostDeps
   const rosterBackend = (kind: unknown, dial: () => Promise<Backend>): Promise<Backend> =>
     kind === 'local' && isLaunched(deps.primaryProfile()) ? ensureHostBackend() : dial()
 
-  // The sticky CLI profile (`hermes profile use`), as /api/profiles/active reports it.
+  // The sticky CLI profile (`bear profile use`), as /api/profiles/active reports it.
   const stickyActiveProfile = (): string => {
     try {
       return fs.readFileSync(path.join(deps.hermesHome, 'active_profile'), 'utf8').trim() || 'default'

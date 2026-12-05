@@ -966,7 +966,7 @@ def test_salvage_bounds_damaged_low_edge_from_the_aggregate_not_the_int64_domain
 
 
 def test_recover_carries_message_identity_columns(tmp_path):
-    """``hermes sessions recover`` copies the compatible columns of ``messages`` into a current-schema
+    """``bear sessions recover`` copies the compatible columns of ``messages`` into a current-schema
     database: the durable ids (``message_uid``, the merge witness, the tool-call uids) survive with the rows."""
     source = tmp_path / "source" / "state.db"
     with _store(source) as store:

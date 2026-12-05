@@ -1,6 +1,6 @@
 # Bear Agent — brand guide
 
-Bear Agent is built on the Hermes Agent core. The agent engine, CLI command (`hermes`), config
+Bear Agent is built on the Bear Agent core. The agent engine, CLI command (`bear`), config
 keys, environment variables and storage paths keep their upstream names so upstream fixes keep
 merging cleanly; everything a person *sees* in the web surfaces says **Bear**.
 
@@ -45,14 +45,14 @@ Where they live:
 ## Copy
 
 User-visible strings say "Bear" / "Bear Agent". Strings the backend matches or emits (error
-sentences, the "Hey Hermes" wake phrase, header names such as `X-Hermes-Session-Token`) are left as
+sentences, the "Hey Bear" wake phrase, header names such as `X-Hermes-Session-Token`) are left as
 they are until the Python side is renamed with them.
 
 ## The `bear` command
 
-`bear` is a convenience launcher published next to `hermes` (`~/.local/bin/bear` on Linux/macOS,
-`bear.cmd` on Windows) that runs the same `hermes` launcher. It is a wrapper, not a second entry
-point, because the updater and gateway identify their own processes by the `hermes` executable
+`bear` is a convenience launcher published next to `bear` (`~/.local/bin/bear` on Linux/macOS,
+`bear.cmd` on Windows) that runs the same `bear` launcher. It is a wrapper, not a second entry
+point, because the updater and gateway identify their own processes by the `bear` executable
 name. Every `hermes …` command works as `bear …`.
 
 ## Links

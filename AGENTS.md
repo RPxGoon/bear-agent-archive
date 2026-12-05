@@ -1,4 +1,4 @@
-# Hermes Agent - Development Guide
+# Bear Agent - Development Guide
 
 This root file is a hub: what applies everywhere, then a routing table. Each area's `AGENTS.md`
 loads automatically when you work in that directory; read it before editing there.
@@ -7,9 +7,9 @@ goes in `website/docs/developer-guide/`.
 
 **Never give up on the right solution.**
 
-## What Hermes Is
+## What Bear Is
 
-Hermes is a personal AI agent that runs one agent core across a CLI, a TUI, an Electron desktop
+Bear is a personal AI agent that runs one agent core across a CLI, a TUI, an Electron desktop
 app, a web dashboard, ACP editors and a messaging gateway (25+ platform plugins). It is extended
 through **plugins and skills**, not by growing the core.
 
@@ -37,7 +37,7 @@ call, and when in doubt a PR stays open). Long form with examples:
 **Wanted:** real bug fixes (repro on `main`, the exact line, the whole class incl. sibling paths);
 reach at the edges (adapters, providers, models, UI features) wired into the existing setup UX;
 god-file → module refactors; extending before duplicating (3+ PRs in one category → an ABC +
-orchestrator); behaviour-contract tests; E2E with real imports against a temp `HERMES_HOME` for
+orchestrator); behaviour-contract tests; E2E with real imports against a temp `BEAR_HOME` for
 resolution, config, security and I/O changes; salvage by cherry-pick so authorship survives.
 
 **Rejected even when well-built:** hooks with no concrete consumer; new `HERMES_*` env vars for
@@ -62,7 +62,7 @@ otherwise).
 
 ## Development Environment
 
-`source ./activate` (`activate.fish`, `activate.ps1`) provisions and activates the PM environment; pick an isolated `HERMES_HOME`/`HERMES_RUNTIME_DIR` first
+`source ./activate` (`activate.fish`, `activate.ps1`) provisions and activates the PM environment; pick an isolated `BEAR_HOME`/`BEAR_RUNTIME_DIR` first
 (`website/docs/reference/package-management.md#developer-workflow`). Tests need the separate test
 environment in `CONTRIBUTING.md`. **`python scripts/check`** (`just check`) runs every blocking
 lint check CI runs, with CI's pinned tools; `--install-hook pre-push` runs it on every push (re-run
@@ -86,7 +86,7 @@ hermes-agent/
 └── website/              # Docusaurus docs (developer-guide/ holds the long-form area docs)
 ```
 
-**User state:** `~/.hermes/config.yaml` (settings), `.env` (secrets only), `logs/` (`hermes logs`);
+**User state:** `~/.bear/config.yaml` (settings), `.env` (secrets only), `logs/` (`bear logs`);
 all profile-aware via `get_hermes_home()`.
 
 ### Packages and Python shape
@@ -120,7 +120,7 @@ per variant and a name → variant table (`terminal_backends/`, its table still 
 - **Never infer process identity from argv substrings;** use
   `gateway.status.looks_like_gateway_command_line` / `hermes_cli.update_cmd._hermes_holder_subcommand`
   (HX003).
-- **Never hardcode `~/.hermes`:** `get_hermes_home()` for paths, `display_hermes_home()` for text
+- **Never hardcode `~/.bear`:** `get_hermes_home()` for paths, `display_hermes_home()` for text
   (HX001). `_get_profiles_root()` is HOME-anchored on purpose.
 - **One process serves many profiles.** Code that runs outside a turn (boot probes, eviction,
   tickers, deferred callbacks, RPC methods, thread hops, child spawns) binds the owning profile scope
@@ -129,7 +129,7 @@ per variant and a name → variant table (`terminal_backends/`, its table still 
   § Profile scope (HX002/HX004/HX005/HX012, PS-P05/P06).
 - **Machine facts and executable lookup go through `hermes_platform`.**
 - **Dependencies carry upper bounds** (`>=floor,<next_major`; git URLs and Actions pinned to a SHA);
-  after editing `pyproject.toml` run `hermes pm lock` and commit `uv.lock`; never mutate a Hermes
+  after editing `pyproject.toml` run `bear pm lock` and commit `uv.lock`; never mutate a Bear
   environment with raw pip/uv.
 - **TypeScript (desktop, TUI):** feature-owned nanostores over threaded state, thin route roots,
   narrow hooks and colocated action modules, `interface` for props and shared shapes, table-driven
@@ -143,14 +143,14 @@ per variant and a name → variant table (`terminal_backends/`, its table still 
   reverts newer fixes); 1–2 invariant tests per fix, proven red on the base.
 - **Tests:** always `scripts/run_tests.sh`, never bare `pytest`; behaviour contracts, never
   change-detectors or source-reading tests; host-specific behaviour is tested on that host with
-  `@pytest.mark.platforms(...)`, never by faking `sys.platform`; tests never write to `~/.hermes/`.
+  `@pytest.mark.platforms(...)`, never by faking `sys.platform`; tests never write to `~/.bear/`.
 
 ## Routing Table
 
 | Area | Read | Covers |
 |---|---|---|
 | `run_agent.py`, `agent/` | `agent/AGENTS.md` | turn phases, message-flow invariants, compression, model/aux resolution, i18n |
-| `cli.py`, `hermes_cli/` | `hermes_cli/AGENTS.md` | CLI mixins, slash registry, config system, skins, `hermes update`, profiles / multiplex |
+| `cli.py`, `hermes_cli/` | `hermes_cli/AGENTS.md` | CLI mixins, slash registry, config system, skins, `bear update`, profiles / multiplex |
 | `gateway/` | `gateway/AGENTS.md` | adapters, message guards, streaming, notifications, token locks, § Profile scope |
 | `plugins/platforms/` new adapter | `gateway/platforms/ADDING_A_PLATFORM.md` | step-by-step adapter guide |
 | `tools/` | `tools/AGENTS.md` | adding tools, registry, toolsets, delegation, session-scoped surface tools |

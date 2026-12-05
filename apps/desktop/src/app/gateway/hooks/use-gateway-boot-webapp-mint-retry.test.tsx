@@ -435,7 +435,7 @@ describe('useGatewayBoot Webapp ticket-mint retries', () => {
     await flush()
 
     expect(mintAttempts).toBe(1)
-    expect($desktopBoot.get().error).toContain('hermes webapp')
+    expect($desktopBoot.get().error).toContain('bear webapp')
 
     await flush(30_000)
     expect(mintAttempts).toBe(1)

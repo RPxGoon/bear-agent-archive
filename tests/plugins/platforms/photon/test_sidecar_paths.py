@@ -107,7 +107,7 @@ def test_adapter_import_does_not_resolve_sidecar_dir(monkeypatch) -> None:
 
     resolve_sidecar_dir() touch/unlink-probes the source tree and may copy
     files to HERMES_HOME; the adapter and CLI resolve lazily on first use so
-    a bare import (plugin discovery, `hermes --help`, test collection) has
+    a bare import (plugin discovery, `bear --help`, test collection) has
     no filesystem side effects.
     """
     import importlib
@@ -270,7 +270,7 @@ def _sealed_bundle_sidecar(tmp_path, *, baked: bool) -> tuple[Path, Path]:
 
 @pytest.mark.parametrize("baked", [True, False], ids=["baked-deps", "mirror-failed"])
 def test_install_sidecar_never_runs_npm_inside_a_sealed_bundle(tmp_path, monkeypatch, capsys, baked) -> None:
-    """`hermes photon setup` / `install-sidecar` install into the dir the resolver left. Inside a bundle that is
+    """`bear photon setup` / `install-sidecar` install into the dir the resolver left. Inside a bundle that is
     baked deps (nothing to do) or a failed mirror (say so): never npm or its error log inside the .app."""
     import types
     from plugins.platforms.photon import cli as photon_cli

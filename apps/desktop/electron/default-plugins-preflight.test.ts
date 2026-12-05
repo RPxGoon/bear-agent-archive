@@ -588,7 +588,7 @@ test('source checkout backend uses its python interpreter and exact PYTHONPATH/e
 })
 
 test('installed launcher backend uses --run-module and quotes Windows .cmd commands', () => {
-  const cmdPath = 'C:\\Users\\John Doe\\AppData\\Local\\hermes\\bin\\hermes.cmd'
+  const cmdPath = 'C:\\Users\\John Doe\\AppData\\Local\\bear\\bin\\hermes.cmd'
 
   const inv = buildDefaultPluginsPreflightInvocation(
     { kind: 'command', command: cmdPath, shell: true, env: { HERMES_RUNTIME_DIR: 'C:\\tools' } },

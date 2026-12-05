@@ -1,4 +1,4 @@
-"""``hermes update --force``: stop every gateway this update owns at once, without a drain.
+"""``bear update --force``: stop every gateway this update owns at once, without a drain.
 
 The default pre-swap pause (``update_cmd_posix_pause._stop_gateways``) asks each gateway to finish
 its in-flight work first and waits up to the restart budget (30 min by default). ``--force`` is the
@@ -207,7 +207,7 @@ def _stop_one(token: dict, entry: dict, lock: threading.Lock) -> tuple[bool, str
             print(f"  ⏹ {_names([entry])}: also stopped {swept} background process(es) it left behind", flush=True)
         if skipped:
             print(f"  ℹ {_names([entry])}: left {skipped} recorded background process(es) running that another "
-                  "process (or an older Hermes) recorded", flush=True)
+                  "process (or an older Bear) recorded", flush=True)
         if leftover:
             return True, (f"background scope(s) {', '.join(leftover)} of gateway PID {entry['pid']} still running "
                           f"after SIGKILL (check `systemctl --user status {leftover[0]}`)")

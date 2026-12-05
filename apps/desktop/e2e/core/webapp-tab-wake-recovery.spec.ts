@@ -3,7 +3,7 @@
  * nudges during reconnect, and parallel post-reconnect config/session refreshes.
  *
  * Uses the real built Webapp renderer (`pnpm run build:webapp`), the real profile
- * gateway (`hermes webapp`), and a real Chromium tab.
+ * gateway (`bear webapp`), and a real Chromium tab.
  */
 
 import * as fs from 'node:fs'

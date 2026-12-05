@@ -141,7 +141,7 @@ _HERMES_BEHAVIORAL_VARS = frozenset({
     "HERMES_VOICE_TTS",
     "HERMES_YOLO_MODE",
     # Injected into subprocess envs by the terminal tool (_make_run_env), so
-    # any test run launched FROM a Hermes agent session inherits them and
+    # any test run launched FROM a Bear agent session inherits them and
     # hermes_constants home-resolution helpers prefer them over monkeypatched
     # HOME (test_subprocess_home_isolation red locally, green on CI).
     "HERMES_REAL_HOME",
@@ -168,7 +168,7 @@ _HERMES_BEHAVIORAL_VARS = frozenset({
     "HERMES_TUI_PROVIDER",
     "HERMES_MANAGED",
     "HERMES_MANAGED_DIR",
-    # A Nix-wrapped `hermes` on the developer's host exports the store's read-only plugins
+    # A Nix-wrapped `bear` on the developer's host exports the store's read-only plugins
     # tree; tests must discover the checkout's plugins/ (get_bundled_plugins_dir), not a
     # different release's.
     "HERMES_BUNDLED_PLUGINS",
@@ -184,7 +184,7 @@ _HERMES_BEHAVIORAL_VARS = frozenset({
     "HERMES_NEMO_RELAY_PLUGINS_TOML",
     # Kanban path/board pins must never leak from a developer shell or
     # dispatched worker into tests; otherwise tests can write fake tasks to
-    # the real ~/.hermes/kanban.db instead of the per-test HERMES_HOME.
+    # the real ~/.bear/kanban.db instead of the per-test HERMES_HOME.
     "HERMES_KANBAN_DB",
     "HERMES_KANBAN_BOARD",
     "HERMES_KANBAN_HOME",

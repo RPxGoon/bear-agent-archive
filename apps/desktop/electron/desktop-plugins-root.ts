@@ -113,7 +113,7 @@ async function listDirs(dir: string, followLinks = false): Promise<string[]> {
     const entries = await fs.promises.readdir(dir, { withFileTypes: true })
 
     // `Dirent.isDirectory()` is false for a symlink. A package root follows
-    // links to directories: `ln -s ~/src/my-plugin ~/.hermes/plugins/` is how a
+    // links to directories: `ln -s ~/src/my-plugin ~/.bear/plugins/` is how a
     // plugin is developed in place, and the Python loader already follows it.
     const linkedDir = async (name: string) => {
       try {
@@ -144,7 +144,7 @@ export type LaunchedProfilePredicate = (profile: string) => boolean
 
 const NOT_LAUNCHED: LaunchedProfilePredicate = () => false
 
-/** Every hermes home the app knows about locally: the default plus each
+/** Every bear home the app knows about locally: the default plus each
  *  profile, minus the homes of launched profiles. */
 export async function localHomes(
   hermesHome: string,

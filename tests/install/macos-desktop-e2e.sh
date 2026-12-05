@@ -20,7 +20,7 @@
 #   update   advance served main to HEAD, apply ONE update method:
 #              open-app-update            launch the installed app binary
 #                                         under Playwright, click Update now
-#              hermes-desktop-app-update  capture `hermes desktop`'s spawn,
+#              hermes-desktop-app-update  capture `bear desktop`'s spawn,
 #                                         launch the spec under Playwright,
 #                                         click Update now
 #              hermes-update              CLI update from the installed command
@@ -228,7 +228,7 @@ phase_install() {
   # attach never works, and run bare it waits forever on its setup-choice
   # screen. Launch it in the background with our env (direct exec, not
   # `open`: launchd inherits NONE of the redirect env) and drive the
-  # "Install Hermes" button with native input.
+  # "Install Bear" button with native input.
   local rc=0
   HERMES_SETUP_DEV_REPO_ROOT="$bootstrap_root" source_build_env bash "$ASSETS/drive-dmg-install.sh" \
     --app-bin "$app_bin" \
@@ -364,7 +364,7 @@ phase_update() {
     open-app-update)
       # The installed app IS the user surface here (double-click the .app);
       # hand-build the spec Playwright launches from. Env: the redirect set,
-      # which is exactly what the app's children (git, hermes update) need.
+      # which is exactly what the app's children (git, bear update) need.
       local app app_bin
       app="$(find_installed_app)" || fail "no installed app to launch"
       app_bin="$(find "$app/Contents/MacOS" -type f -perm +111 | head -1)"

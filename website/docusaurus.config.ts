@@ -4,11 +4,11 @@ import type * as Preset from '@docusaurus/preset-classic';
 import relativeDocLinks from './src/remark/relativeDocLinks';
 
 const config: Config = {
-  title: 'Hermes Agent',
+  title: 'Bear Agent',
   tagline: 'The self-improving AI agent',
   favicon: 'img/favicon.ico',
 
-  url: 'https://hermes-agent.nousresearch.com',
+  url: 'https://github.com/RPxGoon/bear-agent',
   baseUrl: '/docs/',
 
   organizationName: 'NousResearch',
@@ -156,7 +156,7 @@ const config: Config = {
     algolia: {
       appId: '2JLBVEYZN5',
       apiKey: '9629ec26628d1a126535fd5ef408990d',
-      indexName: 'hermes docs',
+      indexName: 'bear docs',
       contextualSearch: true,
     },
     colorMode: {
@@ -170,9 +170,9 @@ const config: Config = {
       },
     },
     navbar: {
-      title: 'Hermes Agent',
+      title: 'Bear Agent',
       logo: {
-        alt: 'Hermes Agent',
+        alt: 'Bear Agent',
         src: 'img/logo.png',
         srcDark: 'img/logo-dark.png',
       },
@@ -184,12 +184,12 @@ const config: Config = {
           label: 'Docs',
         },
         {
-          href: 'https://hermes-agent.nousresearch.com/marketplace',
+          href: 'https://github.com/RPxGoon/bear-agent/marketplace',
           label: 'Marketplace',
           position: 'left',
         },
         {
-          href: 'https://hermes-agent.nousresearch.com/',
+          href: 'https://github.com/RPxGoon/bear-agent',
           label: 'Download',
           position: 'left',
         },
@@ -198,7 +198,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://hermes-agent.nousresearch.com',
+          href: 'https://github.com/RPxGoon/bear-agent',
           label: 'Home',
           position: 'right',
         },
@@ -237,8 +237,8 @@ const config: Config = {
         {
           title: 'More',
           items: [
-            { label: 'Desktop Download', href: 'https://hermes-agent.nousresearch.com/' },
-            { label: 'Compare Hermes Agent', href: 'https://hermes-agent.nousresearch.com/compare' },
+            { label: 'Desktop Download', href: 'https://github.com/RPxGoon/bear-agent' },
+            { label: 'Compare Bear Agent', href: 'https://github.com/RPxGoon/bear-agent/compare' },
             { label: 'GitHub', href: 'https://github.com/NousResearch/hermes-agent' },
             { label: 'Nous Research', href: 'https://nousresearch.com' },
           ],

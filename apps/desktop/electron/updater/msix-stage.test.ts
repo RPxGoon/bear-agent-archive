@@ -239,7 +239,7 @@ const WAITING_FOR_CHECK = {
   event: 'progress',
   stage: 'fetch',
   percent: null,
-  message: 'Waiting for Windows to finish checking this version of Hermes.'
+  message: 'Waiting for Windows to finish checking this version of Bear.'
 }
 
 const STAGING = {
@@ -247,7 +247,7 @@ const STAGING = {
   stage: 'fetch',
   phase: 'staging',
   percent: null,
-  message: 'Downloading and staging the Hermes update.'
+  message: 'Downloading and staging the Bear update.'
 }
 
 /**
@@ -378,7 +378,7 @@ exit $code
     expect(stderr).toMatch(/^slept=1$/m)
   }, 30_000)
 
-  it('gives up with Hermes still running when the check does not finish', () => {
+  it('gives up with Bear still running when the check does not finish', () => {
     const clock = `
 $global:now = [datetime]'2026-12-02T17:00:00Z'
 function Get-Date { $global:now }
@@ -397,7 +397,7 @@ function Start-Sleep { param($Seconds) $global:slept++; $global:now = $global:no
       {
         event: 'error',
         ok: false,
-        error: 'Windows is still checking this version of Hermes. Try the update again in a few minutes.'
+        error: 'Windows is still checking this version of Bear. Try the update again in a few minutes.'
       }
     ])
     expect(status).toBe(1)

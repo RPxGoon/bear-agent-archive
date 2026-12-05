@@ -1,9 +1,9 @@
 """No agent or backend runs on this host for a profile a plugin runs elsewhere.
 
 ``AIAgent`` refuses a marked profile before it reads any credential, whichever frontend asks
-(``hermes serve`` and the dashboard, the PTY chat, ``/background``, ``hermes-agent``, cron,
+(``bear serve`` and the dashboard, the PTY chat, ``/background``, ``hermes-agent``, cron,
 curator). CLI commands that run a turn exit with the refusal before any banner, TUI or gateway
-contact, and ``hermes serve``/``dashboard`` exit 78 before attaching or binding. The backend the
+contact, and ``bear serve``/``dashboard`` exit 78 before attaching or binding. The backend the
 plugin runs is denied the marker folder, so it still builds its own agents.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ from hermes_cli import profiles_run_elsewhere as pre
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root (the default profile) with the named profile ``ops`` marked by a plugin."""
+    """A Bear root (the default profile) with the named profile ``ops`` marked by a plugin."""
     home = tmp_path / ".hermes"
     (home / "profiles" / "ops").mkdir(parents=True)
     (home / "config.yaml").write_text("{}\n", encoding="utf-8")

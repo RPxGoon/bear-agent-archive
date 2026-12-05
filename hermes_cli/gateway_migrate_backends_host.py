@@ -1,4 +1,4 @@
-"""Host operations for ``hermes gateway migrate --backends --apply/--restore``.
+"""Host operations for ``bear gateway migrate --backends --apply/--restore``.
 
 The plan (:mod:`hermes_cli.gateway_migrate_backends_plan`) and the engine
 (:mod:`hermes_cli.gateway_migrate_backends_apply`) reach the machine only through :class:`SystemHost`:
@@ -7,7 +7,7 @@ home's config and ``.env``, the gateway's user service, lingering, the Webapp bu
 lightweight health and interactive-provider reads on the old address; and the changes the engine makes (config/``.env`` writes, the gateway service, the
 old backend's supervisor, a detached run). This module owns no decisions.
 
-Process identity comes from Hermes' own detection (``gateway_migrate_backends.collect_backends``,
+Process identity comes from Bear's own detection (``gateway_migrate_backends.collect_backends``,
 ``gateway.status``, ``dashboard_procs``), never from text matching on ``ps`` output.
 """
 
@@ -109,11 +109,11 @@ def unit_text_environment(text: str) -> tuple[dict[str, str], Optional[str]]:
 
 
 def _future_gateway_environment(kind: str) -> tuple[dict[str, str], Optional[str]]:
-    """The environment of the gateway service ``hermes gateway install`` would write for this home, and why it
+    """The environment of the gateway service ``bear gateway install`` would write for this home, and why it
     cannot be told: a systemd user unit gets the user manager's environment, then the ``Environment=`` lines
     of :func:`hermes_cli.gateway.generate_systemd_unit`; a LaunchAgent the ``EnvironmentVariables`` of
     :func:`hermes_cli.gateway_launchd.generate_launchd_plist`."""
-    service = "the gateway service `hermes gateway install` would write"
+    service = "the gateway service `bear gateway install` would write"
     if kind == "launchd":
         import plistlib
         from xml.parsers.expat import ExpatError
@@ -228,7 +228,7 @@ def _alive_markers(path, pid: int) -> Optional[int]:
 
 def _unit_file_syntax(path: str) -> Optional[str]:
     """Why *path* cannot be read the way systemd reads it, or None. systemd's EnvironmentFile= rules
-    (systemd.exec(5)) differ from a Hermes ``.env`` for continuation lines, backslashes, quotes and a
+    (systemd.exec(5)) differ from a Bear ``.env`` for continuation lines, backslashes, quotes and a
     ``#`` after the value, so a HERMES_HOME written with any of those is not guessed."""
     with contextlib.suppress(OSError, UnicodeDecodeError):
         lines = Path(path).read_text(encoding="utf-8-sig").splitlines()
@@ -249,7 +249,7 @@ def run_quietly(fn):
     """Call *fn* with everything it prints captured: Python output and its children's (fds 1 and 2).
 
     The captured text is shown only when *fn* fails, before its exception propagates, so a step such
-    as ``hermes gateway install`` cannot fill the migration's output with its own "Next steps"."""
+    as ``bear gateway install`` cannot fill the migration's output with its own "Next steps"."""
     import io
     import sys
     import tempfile
@@ -281,16 +281,16 @@ def run_quietly(fn):
 
 def profile_args(home) -> list[str]:
     """``["-p", NAME]`` for the profile that owns *home* (``default`` for the root home), [] for a home
-    that is no profile. Every re-launch and printed command carries it: without it a ``hermes`` started
-    with the root home re-reads the sticky ``hermes profile use`` choice and acts on another profile."""
+    that is no profile. Every re-launch and printed command carries it: without it a ``bear`` started
+    with the root home re-reads the sticky ``bear profile use`` choice and acts on another profile."""
     from hermes_constants import profile_name_for_home
     name = profile_name_for_home(home) if home else None
     return ["-p", name] if name else []
 
 
 def _with_profile(argv: list[str], home: Path) -> list[str]:
-    """*argv* of a ``hermes dashboard``/``serve`` with this home's ``-p NAME`` before the subcommand
-    (unless it names a profile already): replayed without it, a sticky ``hermes profile use`` choice
+    """*argv* of a ``bear dashboard``/``serve`` with this home's ``-p NAME`` before the subcommand
+    (unless it names a profile already): replayed without it, a sticky ``bear profile use`` choice
     would start it for another profile."""
     from hermes_cli._parser import scan_profile_flag
     extra = profile_args(home)
@@ -651,7 +651,7 @@ class SystemHost:
                 save_env_value(key, value)
             os.chmod(env, 0o600)
             return None
-        with _env_write_lock(env), _staged_copy(env, expect, private=True) as staged:  # Hermes' .env writers wait
+        with _env_write_lock(env), _staged_copy(env, expect, private=True) as staged:  # Bear's .env writers wait
             for key, value in values.items():
                 save_env_value(key, value, env_path=staged)  # it keeps the copy's 0600
             os.chmod(staged, 0o600)  # a .env that did not exist: the writer's new file
@@ -693,7 +693,7 @@ class SystemHost:
         """None when ``GET /`` on *host:port* serves this install's Webapp bundle; else why not.
 
         Without sign-in ``/`` must be the bundle's own index.html (it references the build's entry
-        asset), never the "Hermes is unavailable" page. Behind sign-in ``/`` redirects to ``/login``,
+        asset), never the "Bear is unavailable" page. Behind sign-in ``/`` redirects to ``/login``,
         so the bundle is proven through its entry asset, which the gate serves publicly: it must come
         back byte for byte as built."""
         import hashlib
@@ -753,7 +753,7 @@ class SystemHost:
         in memory), and why it cannot be told (None when it can): a systemd user service gets the user
         manager's environment, then its unit's ``Environment=`` and ``EnvironmentFile=``; a LaunchAgent its
         plist's ``EnvironmentVariables``. One not installed yet (a first move installs it) gets what
-        ``hermes gateway install`` would write: :func:`_future_gateway_environment`."""
+        ``bear gateway install`` would write: :func:`_future_gateway_environment`."""
         from hermes_cli import gateway as gw
         kind = self.gateway_kind()
         if kind == "systemd":
@@ -789,7 +789,7 @@ class SystemHost:
 
     def foreign_gateway_home(self) -> Optional[str]:
         """The HERMES_HOME pinned by the gateway's unit or LaunchAgent when it belongs to ANOTHER home (two
-        homes can share ``hermes-gateway-NAME``: ``~/.hermes/profiles/NAME`` and ``/srv/x/profiles/NAME``),
+        homes can share ``hermes-gateway-NAME``: ``~/.bear/profiles/NAME`` and ``/srv/x/profiles/NAME``),
         else None. Driving it would restart, stop or remove that home's gateway."""
         from hermes_cli import gateway as gw
         from hermes_cli import gateway_service_owner as owner
@@ -803,7 +803,7 @@ class SystemHost:
         return None
 
     def legacy_gateway_units(self) -> bool:
-        """Whether a legacy ``hermes.service`` exists: ``hermes gateway install`` would stop, disable and
+        """Whether a legacy ``hermes.service`` exists: ``bear gateway install`` would stop, disable and
         delete it, which no rollback or --restore could bring back."""
         from hermes_cli import gateway as gw
         return self.gateway_kind() == "systemd" and gw.has_legacy_hermes_units()
@@ -865,7 +865,7 @@ class SystemHost:
     def write_gateway_env_dropin(self, path: str, lines: list[str]) -> None:
         from hermes_cli.gateway_migrate_backends_apply import write_private_file
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-        header = "# Written by `hermes gateway migrate --backends`: the environment of the legacy unit it replaced.\n"
+        header = "# Written by `bear gateway migrate --backends`: the environment of the legacy unit it replaced.\n"
         write_private_file(Path(path), (header + "[Service]\n" + "\n".join(lines) + "\n").encode("utf-8"))
         self.daemon_reload("user")
 
@@ -945,7 +945,7 @@ class SystemHost:
             else:
                 run_quietly(lambda: owner.refuse_foreign_systemd_unit(action, False))
         except SystemExit:
-            raise RuntimeError(f"refusing to {action} the gateway service: it belongs to another Hermes home "
+            raise RuntimeError(f"refusing to {action} the gateway service: it belongs to another Bear home "
                                f"({self.foreign_gateway_home()})") from None
 
     def gateway_preflight(self) -> Optional[str]:
@@ -960,7 +960,7 @@ class SystemHost:
         return None
 
     def install_gateway(self) -> None:
-        """``hermes gateway install`` for the user (unit + enable + lingering), non-interactive."""
+        """``bear gateway install`` for the user (unit + enable + lingering), non-interactive."""
         from hermes_cli import gateway as gw
         if self.gateway_kind() == "launchd":
             # Written, not loaded: the agent is RunAtLoad, so loading it here would start the gateway
@@ -972,7 +972,7 @@ class SystemHost:
             try:
                 gw.systemd_install(system=False, non_interactive=True)
             except SystemExit as exc:
-                raise RuntimeError(f"hermes gateway install refused (exit {exc.code})") from None
+                raise RuntimeError(f"bear gateway install refused (exit {exc.code})") from None
         run_quietly(install)  # its own "Next steps" would contradict the migration's; shown on failure
         self._require(_systemctl("user", ["enable", gw.get_service_name()]), "enable the gateway service")
 
@@ -1021,7 +1021,7 @@ class SystemHost:
 
     def live_manual_backend(self, port: int) -> Optional[dict]:
         """``{"pid", "start_time"}`` of a hand-started old backend of this home that listens on *port*
-        now (found by Hermes' own backend scan and the listener's pid), else None."""
+        now (found by Bear's own backend scan and the listener's pid), else None."""
         from hermes_cli.gateway_migrate_backends_plan import backend_address
         for item in self.backends():
             address = backend_address(list(item.argv))  # None: not a backend command line
@@ -1190,9 +1190,9 @@ class SystemHost:
     # sees the gateway on its port and exits 78 (configuration error); this drop-in makes systemd stop
     # there instead of looping under Restart=always.
     DROPIN_NAME = "hermes-migrated.conf"
-    DROPIN_TEXT = ("# Written by `hermes gateway migrate --backends`: the gateway serves this backend's address now.\n"
+    DROPIN_TEXT = ("# Written by `bear gateway migrate --backends`: the gateway serves this backend's address now.\n"
                    "# Started by hand, the old command exits 78 (configuration error) and is not restarted.\n"
-                   "# `hermes gateway migrate --backends --restore` removes this file.\n"
+                   "# `bear gateway migrate --backends --restore` removes this file.\n"
                    "[Service]\nRestartPreventExitStatus=78\n")
 
     def user_unit_dir(self) -> Path:
@@ -1281,7 +1281,7 @@ class SystemHost:
 
     def health_status(self, host: str, port: int) -> Optional[dict]:
         """One GET /api/health with one bounded timeout and no redirect followed: ``{"health": "missing"}``
-        on 401, 403 or 404 (a Hermes older than v2026.7.30), the JSON object on 200, else None."""
+        on 401, 403 or 404 (a Bear older than v2026.7.30), the JSON object on 200, else None."""
         from hermes_cli.url_utils import format_url_host
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
         request = urllib.request.Request(f"http://{format_url_host(host)}:{port}/api/health",
@@ -1297,7 +1297,7 @@ class SystemHost:
 
     def http_status(self, host: str, port: int) -> Optional[dict]:
         """Read sign-in state without invoking /api/status's install-ID or stale-record maintenance.
-        ``{"health": "missing"}`` when the backend answers 401, 403 or 404 there (a Hermes older than v2026.7.30)."""
+        ``{"health": "missing"}`` when the backend answers 401, 403 or 404 there (a Bear older than v2026.7.30)."""
         from hermes_cli.url_utils import format_url_host
         origin = f"http://{format_url_host(host)}:{port}"
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -1309,7 +1309,7 @@ class SystemHost:
             try:
                 data = read("/api/health")
             except urllib.error.HTTPError as exc:
-                # Hermes before v2026.7.30 has no /api/health: v2026.7.1-v2026.7.20 401 every /api/* path
+                # Bear before v2026.7.30 has no /api/health: v2026.7.1-v2026.7.20 401 every /api/* path
                 # outside their public list before routing (signed in or not), older ones 404 it. Since
                 # v2026.7.30 /api/health is in dashboard_auth.public_paths, which both auth gates use.
                 if exc.code in (401, 403, 404):

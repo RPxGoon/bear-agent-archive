@@ -119,7 +119,7 @@ def _systemd(home: Path, deadline: float) -> ExistingService | None:
     paths = (Path.home() / ".config/systemd/user" / unit, Path("/etc/systemd/system") / unit)
     # On non-systemd hosts there is no manager to own transient units. Installed
     # definitions still count: a broken manager is not permission to bypass one.
-    # Every Hermes entrypoint ensures the gateway, so a host with no installed unit must not
+    # Every Bear entrypoint ensures the gateway, so a host with no installed unit must not
     # touch the service manager at all (a headless runner has no user bus to answer it).
     # With a unit installed anywhere, both scopes are asked: two claiming the name is a conflict.
     installed = (*paths, Path("/usr/lib/systemd/system") / unit, Path("/lib/systemd/system") / unit)
@@ -247,7 +247,7 @@ def _windows_task_name(home: Path) -> str:
 def refresh_ready_owner_launcher(home: Path, observed) -> None:
     """Repair a ready owner's logon launcher (``refresh_dead_launcher``). Ensure returns a ready owner
     before discovery, yet one can run on the new payload while its launcher still names the deleted
-    interpreter: started by ``hermes gateway start``, or the old payload removed once it outlived it."""
+    interpreter: started by ``bear gateway start``, or the old payload removed once it outlived it."""
     if observed.state != "ready" or sys.platform != "win32":
         return
     from hermes_cli.gateway_runtime import control_home_for
@@ -292,7 +292,7 @@ def _windows(home: Path, deadline: float) -> ExistingService | None:
             # The registration installers made before the wscript launcher still runs this home's .cmd
             # wrapper, with a logon trigger and no restart policy. Running it would open a console
             # window, so it is left for the next logon like a Startup-folder entry (below). Re-registering
-            # it is `hermes gateway start` / `install`, never client startup.
+            # it is `bear gateway start` / `install`, never client startup.
             return None
         if launcher_blocked(home, name):
             # A Store install with its app execution alias off (else the repair above replaced this
@@ -301,7 +301,7 @@ def _windows(home: Path, deadline: float) -> ExistingService | None:
         return ExistingService("windows", ("schtasks.exe", "/Run", "/TN", name))
     # A Startup-folder entry (the fallback when Scheduled Task install was declined/blocked) is login
     # persistence only, with no start verb or identity to verify. Starting a stopped owner is the
-    # same detached direct spawn manual `hermes gateway start` uses beside it; the unmanaged path
+    # same detached direct spawn manual `bear gateway start` uses beside it; the unmanaged path
     # pins the explicit home and refuses a job-bound (no-breakaway) child, and the runtime lock
     # plus host attach arbitrate against the entry firing again at the next login.
     return None
@@ -309,7 +309,7 @@ def _windows(home: Path, deadline: float) -> ExistingService | None:
 
 def _no_supervisor(home: Path, deadline: float) -> None:
     """Android/Termux has no service manager (main refuses `gateway install/start` there and says
-    "Run manually: hermes gateway"): an unmanaged detached start is its only owner. Python 3.13+
+    "Run manually: bear gateway"): an unmanaged detached start is its only owner. Python 3.13+
     reports ``sys.platform == "android"``; older Termux interpreters report linux and reach the
     systemd probe, which finds no unit and lands on the same unmanaged start."""
 

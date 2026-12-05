@@ -41,7 +41,7 @@
 
 .EXAMPLE
   ./hermes-update-rehearsal.ps1 pre -Source <git-url>
-  # ... run `hermes update`, use Hermes, test ...
+  # ... run `bear update`, use Bear, test ...
   ./hermes-update-rehearsal.ps1 post
 
 .NOTES
@@ -403,7 +403,7 @@ function Invoke-Pre {
 
   Step "pointing your install at $Source"
   # insteadOf is a TRANSPORT rewrite. Your checkout's origin keeps the official
-  # URL, which matters: `hermes update` resolves its channel from the archive and
+  # URL, which matters: `bear update` resolves its channel from the archive and
   # validates it against `git config --get remote.origin.url`. Repointing origin
   # at a fork would make the update fail before any git work.
   # Straight at the fork: the updater follows main, so the fork's main is what
@@ -575,7 +575,7 @@ switch ($Command) {
       Get-Help $PSCommandPath -Detailed | Out-String | Write-Host
     }
     else {
-      Write-Host 'hermes-update-rehearsal.ps1 -- run against an EXISTING Hermes install.'
+      Write-Host 'hermes-update-rehearsal.ps1 -- run against an EXISTING Bear install.'
       Write-Host ''
       Write-Host '  pre     back up your data, snapshot the disk, point the update source at a fork'
       Write-Host '  post    restore both trees exactly as they were at the snapshot'

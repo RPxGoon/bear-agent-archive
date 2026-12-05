@@ -1,7 +1,7 @@
-"""`hermes gateway stop|restart|start` from a sandbox home must never operate ANOTHER install's systemd unit.
+"""`bear gateway stop|restart|start` from a sandbox home must never operate ANOTHER install's systemd unit.
 
-Real incident: an e2e helper ran `hermes gateway stop` with a throwaway ``HOME`` and
-``HERMES_HOME=$HOME/.hermes`` on a host whose production gateway is the system unit
+Real incident: an e2e helper ran `bear gateway stop` with a throwaway ``HOME`` and
+``HERMES_HOME=$HOME/.bear`` on a host whose production gateway is the system unit
 ``hermes-gateway.service`` (``Environment=HERMES_HOME=/root/.hermes``). The sandbox home is the
 "default" home relative to its own ``HOME``, so the service name resolved to the bare
 ``hermes-gateway``; system units are global, so that unit "existed"; ``_sync_hermes_home_from_systemd_unit``

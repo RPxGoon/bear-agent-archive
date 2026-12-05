@@ -1,6 +1,6 @@
 """The passive update check bounds the downgrade guard's git probes as a set (#148759, #155862).
 
-Each probe used to get its own 20 s timeout, so two stalled probes outlived both `hermes --version`'s
+Each probe used to get its own 20 s timeout, so two stalled probes outlived both `bear --version`'s
 15 s Desktop budget and `hermes:api`'s 30 s. What the probes cannot answer inside one shared budget
 stays unknown, which the guard treats as never a reason to refuse: the GitHub verdict decides.
 """

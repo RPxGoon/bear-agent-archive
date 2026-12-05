@@ -4,18 +4,18 @@ A bundled ``plugins/memory/<name>`` that becomes a standalone catalog plugin kee
 name, the settings it already read, its data directory and tool names, so the migration is only
 "the code now lives under ``HERMES_HOME/plugins/<name>``". Two hooks call :func:`migrate_home`:
 
-* ``hermes update`` — for every profile home that shares the venv (primary; runs where the venv was
+* ``bear update`` — for every profile home that shares the venv (primary; runs where the venv was
   just rebuilt anyway).
 * agent init — when the configured provider cannot be found at all, once per process (Desktop
-  users update through the app and never run ``hermes update`` by hand). After a failed attempt,
+  users update through the app and never run ``bear update`` by hand). After a failed attempt,
   starts skip it for :data:`STARTUP_RETRY_SECONDS`, doubling with each further failure up to
-  :data:`STARTUP_RETRY_MAX_SECONDS` (``hermes update`` always retries): every ``hermes chat``, cron
+  :data:`STARTUP_RETRY_MAX_SECONDS` (``bear update`` always retries): every ``bear chat``, cron
   run and Desktop restart otherwise paid the network round trip again and showed the same failure.
 
 Both install the catalog entry at its reviewed pin through the normal plugin install path (kill
 list, dependency constraints, enable), never a custom source, holding the lock every unattended plugin
 installer holds (``default_plugins.installer_lock``) and re-checking the home after taking it, so a
-provider another Hermes process placed meanwhile is neither cloned again nor reported as failed. Every
+provider another Bear process placed meanwhile is neither cloned again nor reported as failed. Every
 outcome — installed, refused, failed, absent from the catalog — reaches the user (terminal, Desktop,
 chat platform), never only ``agent.log``: a provider that silently stays missing is lost memory.
 """
@@ -66,7 +66,7 @@ def _failure_stamp(home: Path, plugin: str) -> Path:
 
 
 def _failure_count(stamp: Path) -> int:
-    """Consecutive failures recorded in *stamp*; the empty stamp an older Hermes touched counts once."""
+    """Consecutive failures recorded in *stamp*; the empty stamp an older Bear touched counts once."""
     try:
         text = stamp.read_text(encoding="utf-8-sig").strip()
     except OSError:
@@ -103,7 +103,7 @@ def _plugin_choice(home: Path):
     read: the loader's YAML layers (user config, ``${VAR}`` expansion, managed overlay; no defaults).
     The active home (an agent start) reads in the scope it has; another home (the update scan) reads its
     own files only, and a ``${VAR}`` provider there (from either file) is left to that profile's agent
-    start. This scans every profile on ``hermes update``; the CLI config loader would
+    start. This scans every profile on ``bear update``; the CLI config loader would
     set a profile up (directories, ``SOUL.md``) and the cached effective reader keeps a config backup,
     just to be read. A config that does not parse selects,
     enables and disables nothing, as in the memory loader."""
@@ -149,7 +149,7 @@ def _still_wanted(name: str, home: Path) -> bool:
 
 class _Outcome(enum.Enum):
     """What one install attempt left in the home."""
-    PRESENT = "present"          # installed now, or by another Hermes process meanwhile
+    PRESENT = "present"          # installed now, or by another Bear process meanwhile
     FAILED = "failed"            # the install ran and failed (reported, stamped)
     BUSY = "busy"                # the installer lock was not had: nothing ran (reported, never stamped)
     NOT_WANTED = "not_wanted"    # the user changed the selection or disabled it meanwhile: nothing owed
@@ -158,7 +158,7 @@ class _Outcome(enum.Enum):
 
 
 def provider_present(name: str, home: Path) -> bool:
-    """True when the provider resolves anywhere Hermes looks for *home* (bundled, that home's user
+    """True when the provider resolves anywhere Bear looks for *home* (bundled, that home's user
     plugins, entry point). The lookup reads the active home, so it is bound explicitly: the update
     hook walks several profile homes from one process."""
     from plugins.memory import find_provider_dir
@@ -205,7 +205,7 @@ def _pending_provider(home: Path, *, say: Callable[[str], None]) -> Optional[str
     if is_core_memory_provider(name) or provider_present(name, home):
         return None
     if name in choice.disabled:
-        say(f"  ⚠ Memory provider '{name}' is turned off: plugins.disabled lists it, so Hermes did not install "
+        say(f"  ⚠ Memory provider '{name}' is turned off: plugins.disabled lists it, so Bear did not install "
             f"its plugin and external memory is off (built-in memory still works). To use it, run "
             f"`{_install_command(name, home)}`." + _LABS_NOTICES.get(name, ""))
         return None
@@ -223,13 +223,13 @@ def _install_command(name: str, home: Path) -> str:
 def _profile_command(command: str, home: Path) -> str:
     """``hermes <command>`` aimed at *home*. ``-p`` is dropped only for the default home while no
     sticky profile is set: a bare command run from a shell targets the sticky profile, never the
-    home of the agent (Desktop, gateway, ``hermes -p``) that printed it."""
+    home of the agent (Desktop, gateway, ``bear -p``) that printed it."""
     from hermes_cli.profiles import get_active_profile
     from hermes_constants import profile_name_for_home
     profile = profile_name_for_home(home)
     if profile is None or (profile == "default" and get_active_profile() == "default"):
         return f"hermes {command}"
-    return f"hermes -p {profile} {command}"
+    return f"bear -p {profile} {command}"
 
 
 def kept_off_sentence(name: str, home: Path) -> str:
@@ -248,7 +248,7 @@ def _install_pending(home: Path, name: str, *, install: Callable[[str], dict],
                      say: Callable[[str], None], wait: float = 900.0, backoff: bool = False,
                      gated: bool = False, aside: Optional[Callable[[str], None]] = None) -> _Outcome:
     """Install *name* into *home* under the installer lock every unattended plugin installer holds
-    (:func:`default_plugins.installer_lock`). The home is read again under the lock: another Hermes
+    (:func:`default_plugins.installer_lock`). The home is read again under the lock: another Bear
     process may have placed the provider while this one waited (nothing reported: that one reports its
     own), the user may have switched to another provider or disabled this one (nothing owed), and with
     *backoff* (agent start) an install that failed while this one waited is not run again. A *gated* install
@@ -261,7 +261,7 @@ def _install_pending(home: Path, name: str, *, install: Callable[[str], dict],
     try:
         with installer_lock(wait):
             if provider_present(name, home):
-                logger.info("memory provider '%s' was installed for %s by another Hermes process meanwhile", name, home)
+                logger.info("memory provider '%s' was installed for %s by another Bear process meanwhile", name, home)
                 return _Outcome.PRESENT
             if not _still_wanted(name, home):
                 logger.info("memory provider '%s' is no longer selected (or is disabled) for %s; not installing it",
@@ -326,7 +326,7 @@ def _interactive() -> bool:
 
 
 def _unattended_consent() -> bool:
-    """Without a terminal (Desktop, gateway, ``hermes update`` from a script) nobody can answer the
+    """Without a terminal (Desktop, gateway, ``bear update`` from a script) nobody can answer the
     dependency prompt, so every provider that declares Python deps would fail to migrate. The
     configured ``memory.provider`` plus ``security.allow_lazy_installs`` (read for the active home,
     i.e. the one being migrated) is the same consent that let the bundled provider install its deps
@@ -353,18 +353,18 @@ def _home_allows_lazy_installs(home: Path) -> bool:
 
 
 def _update_may_install(home: Path, name: str, *, say: Callable[[str], None]) -> bool:
-    """``hermes update`` installs plugin code for *home* only when its provider shipped in core, and
+    """``bear update`` installs plugin code for *home* only when its provider shipped in core, and
     without a terminal only when the home allows lazy installs (in a terminal the user ran the update
     and is asked about dependencies). The dependency-consent flag is not this gate: a plugin that
     declares no dependencies (ByteRover) is placed and enabled whatever it says, so without this a
     stale ``memory.provider`` alone would fetch and activate code."""
     if name not in _LEFT_CORE:
-        say(f"  ⚠ Memory provider '{name}' is configured but not installed. It never shipped with Hermes, so "
-            f"`hermes update` does not install it: run `{_install_command(name, home)}`.")
+        say(f"  ⚠ Memory provider '{name}' is configured but not installed. It never shipped with Bear, so "
+            f"`bear update` does not install it: run `{_install_command(name, home)}`.")
         return False
     if not _interactive() and not _home_allows_lazy_installs(home):
         say(f"  ⚠ Memory provider '{name}' moved out of core and is not installed. security.allow_lazy_installs "
-            f"is off, so `hermes update` did not fetch it: run `{_install_command(name, home)}`."
+            f"is off, so `bear update` did not fetch it: run `{_install_command(name, home)}`."
             + _LABS_NOTICES.get(name, ""))
         return False
     return True
@@ -393,7 +393,7 @@ def _home_label(home: Path) -> str:
 
 
 def migrate_all_homes(*, say: Callable[[str], None] = print) -> list[str]:
-    """``hermes update`` hook: every profile home sharing this venv. Returns installed plugin names.
+    """``bear update`` hook: every profile home sharing this venv. Returns installed plugin names.
 
     Each line names the profile it is about. Homes missing the same provider share one environment,
     so they share one set of dependency answers (#125794): the first install asks, the rest reuse
@@ -445,17 +445,17 @@ def migrate_all_homes(*, say: Callable[[str], None] = print) -> list[str]:
                     break
     except KeyboardInterrupt:
         say("  ⚠ Memory provider migration cancelled. Profiles already migrated keep their plugin; "
-            "run `hermes plugins install <name>` (with `-p <profile>`) for the rest.")
+            "run `bear plugins install <name>` (with `-p <profile>`) for the rest.")
     return installed
 
 
 def _lazy_installs_off_line(name: str, home: Path) -> str:
-    return (f"  ⚠ Memory provider '{name}' is not installed: security.allow_lazy_installs is off, so Hermes did "
+    return (f"  ⚠ Memory provider '{name}' is not installed: security.allow_lazy_installs is off, so Bear did "
             f"not fetch it. Run `{_install_command(name, home)}`." + _LABS_NOTICES.get(name, ""))
 
 
 def _busy_line(name: str, home: Path) -> str:
-    return (f"  ⚠ Memory provider '{name}': another Hermes process is still installing plugins, so its "
+    return (f"  ⚠ Memory provider '{name}': another Bear process is still installing plugins, so its "
             f"plugin was not installed now. Run `{_install_command(name, home)}`." + _LABS_NOTICES.get(name, ""))
 
 
@@ -503,7 +503,7 @@ def recover_at_startup(name: str, *, say: Optional[Callable[[str], None]] = None
     from pm.install import lazy_installs_allowed
     if not lazy_installs_allowed():
         report(f"⚠ Memory provider '{name}' is not installed, so external memory is off for this session. "
-               f"security.allow_lazy_installs is off, so Hermes did not fetch it: "
+               f"security.allow_lazy_installs is off, so Bear did not fetch it: "
                f"run `{_install_command(name, home)}`." + _LABS_NOTICES.get(name, ""))
         return False
     # Agent init cannot answer a dependency prompt: under the CLI the prompt_toolkit input owns the
@@ -513,7 +513,7 @@ def recover_at_startup(name: str, *, say: Optional[Callable[[str], None]] = None
     if name not in _LEFT_CORE:
         if _pending_provider(home, say=report) == name:
             report(f"⚠ Memory provider '{name}' is not installed, so external memory is off for this session. "
-                   f"It never shipped with Hermes, so Hermes installs it only when you ask: "
+                   f"It never shipped with Bear, so Bear installs it only when you ask: "
                    f"run `{_install_command(name, home)}`.")
         return False
     if _failed_recently(home, name):

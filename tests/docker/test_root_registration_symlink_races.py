@@ -1,7 +1,7 @@
 """Root acting on the hermes-owned gateway tree must not follow hermes-planted symlinks.
 
-``/run/hermes-service`` is owned by hermes, so a hermes process can rename anything root
-creates there and put a symlink in its place. These tests play that hermes process for real,
+``/run/hermes-service`` is owned by hermes, so a bear process can rename anything root
+creates there and put a symlink in its place. These tests play that bear process for real,
 inside the image, against root registration (``HERMES_DOCKER_EXEC_AS_ROOT=1`` or a direct
 Python call) and root lifecycle control.
 """
@@ -12,7 +12,7 @@ from tests.docker.conftest import docker_exec, docker_exec_sh, poll_container, s
 SCANDIR = "/run/hermes-service"
 STAGING = "/run/.hermes-service.staging"
 
-# Runs as root. After the slot's supervise skeleton is seeded, the hermes account tries to
+# Runs as root. After the slot's supervise skeleton is seeded, the bear account tries to
 # swap every half-built slot it can reach (in the scandir and in root's staging dir).
 _SWAP_DURING_REGISTRATION = f"""
 import os, subprocess
@@ -42,7 +42,7 @@ def test_root_registration_survives_staging_swap(built_image: str, container_nam
     registered = docker_exec(container_name, "python3", "-c", _SWAP_DURING_REGISTRATION,
                              user="root", extra_docker_args=("-e", "HERMES_DOCKER_EXEC_AS_ROOT=1"))
     assert registered.returncode == 0, registered.stderr
-    # hermes could not reach root's half-built slot anywhere.
+    # bear could not reach root's half-built slot anywhere.
     assert "swapped" not in registered.stdout, registered.stdout
     victim = docker_exec_sh(container_name, "stat -c '%u:%g %a' /opt/victim", user="root")
     assert victim.stdout.strip() == "0:0 700", victim.stdout

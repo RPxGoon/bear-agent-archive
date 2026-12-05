@@ -18,8 +18,8 @@ def _allow(monkeypatch, root):
 
 def test_spaced_path_through_a_symlink_is_one_attachment(tmp_path, monkeypatch):
     real = tmp_path / "real"
-    (real / "Hermes Agent").mkdir(parents=True)
-    (real / "Hermes Agent" / "notes.md").write_text("hi", encoding="utf-8")
+    (real / "Bear Agent").mkdir(parents=True)
+    (real / "Bear Agent" / "notes.md").write_text("hi", encoding="utf-8")
     link = tmp_path / "link"
     link.symlink_to(real)
     _allow(monkeypatch, tmp_path)

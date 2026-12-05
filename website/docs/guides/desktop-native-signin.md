@@ -1,12 +1,12 @@
 ---
 sidebar_position: 18
 title: "Desktop Native Sign-In (RFC 8252)"
-description: "How the Hermes Desktop app signs in to a gated gateway using your system browser and PKCE — no embedded webview, no session cookies"
+description: "How the Bear Desktop app signs in to a gated gateway using your system browser and PKCE — no embedded webview, no session cookies"
 ---
 
 # Desktop Native Sign-In (RFC 8252)
 
-When the Hermes Desktop app connects to a **gated gateway** (a hosted or
+When the Bear Desktop app connects to a **gated gateway** (a hosted or
 self-hosted dashboard that sits behind an OAuth provider), it can sign in two
 ways:
 
@@ -33,7 +33,7 @@ and the app relies on reading a session cookie out of a private webview. RFC
 all of that: **do the authorization in the system browser and hand the app its
 own tokens.**
 
-For Hermes specifically, native sign-in means:
+For Bear specifically, native sign-in means:
 
 - **No embedded webview.** The authorization happens in Safari / Chrome /
   Firefox / Edge — whatever you use — with your logins, extensions, and
@@ -108,7 +108,7 @@ dashboard-auth subsystem. OAuth providers (e.g. the bundled **Nous** provider)
 broker the upstream IDP redirect; password providers (e.g. the bundled
 **basic-auth** plugin) can land a native client's system browser on the
 gateway's `/login` credential form instead, where OS password managers (macOS
-Passwords, etc.) can autofill it. Hermes Desktop itself currently chooses its
+Passwords, etc.) can autofill it. Bear Desktop itself currently chooses its
 embedded login window when every advertised provider is password-only (see
 below). Token-only credentials (e.g. drain) are not interactive sign-ins and do
 not advertise `native_pkce`.
@@ -132,4 +132,4 @@ The relevant endpoints (all public, pre-auth bootstrap, same as the existing
 
 - [OAuth over SSH / Remote Hosts](./oauth-over-ssh.md) — the loopback-callback
   pattern for provider/MCP OAuth on remote machines.
-- [Run Hermes with Nous Portal](./run-hermes-with-nous-portal.md)
+- [Run Bear with Nous Portal](./run-hermes-with-nous-portal.md)

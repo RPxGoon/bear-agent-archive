@@ -468,7 +468,7 @@ test('a Webapp rebuild keeps the previous generation for tabs that booted it, ne
     if (generation === 'gen-two') {
       // An update that could not rebuild gen-two marks it (hermes_cli/webapp.py mark_webapp_stale):
       // the marker still forces the rebuild, and must not cost gen-two's tabs their chunks.
-      writeFileSync(path.join(out, '.hermes-stale'), 'hermes update could not rebuild this bundle\n')
+      writeFileSync(path.join(out, '.hermes-stale'), 'bear update could not rebuild this bundle\n')
       expect(productCurrent({ source, product: 'webapp', out })).toBe(false)
     }
   }
@@ -552,7 +552,7 @@ test('Webapp builds preload the dynamic main bundle and its static CSS without p
   const out = path.join(source, 'apps/desktop/dist-webapp')
   webappSource(source)
   put(source, 'apps/desktop/vite.config.mjs', 'export default { base: "./", build: { minify: false } }\n')
-  put(source, 'apps/desktop/index.html', '<!doctype html><html><head><title>Hermes</title></head><body><div id="root"></div><script type="module" src="/src/entry.ts"></script></body></html>')
+  put(source, 'apps/desktop/index.html', '<!doctype html><html><head><title>Bear</title></head><body><div id="root"></div><script type="module" src="/src/entry.ts"></script></body></html>')
   put(source, 'apps/desktop/src/entry.ts', 'export const boot = () => import("./main")\nvoid boot()\n')
   put(source, 'apps/desktop/src/styles.css', `body { color: #111; /* ${'x'.repeat(2048)} */ }\n`)
   put(source, 'apps/desktop/src/heavy.ts', `export const heavy = "${'h'.repeat(4096)}"\n`)

@@ -1,4 +1,4 @@
-"""``hermes update --force`` stops the update's gateways at once instead of draining them."""
+"""``bear update --force`` stops the update's gateways at once instead of draining them."""
 
 import json
 import signal

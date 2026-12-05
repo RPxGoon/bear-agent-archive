@@ -236,7 +236,7 @@ def _seed_pool(slug, key):
 
 @pytest.mark.parametrize("provider", ["lab", "custom"])
 def test_a_credential_pool_owning_the_endpoint_beats_the_model_block_on_every_probe(monkeypatch, provider):
-    """A credential pool (``hermes auth add``) owning the endpoint authenticates the runtime ahead of
+    """A credential pool (``bear auth add``) owning the endpoint authenticates the runtime ahead of
     ``model.key_env``, on the named route and on the bare ``custom`` route alike; the probes send it too."""
     from hermes_cli.config import save_config
 

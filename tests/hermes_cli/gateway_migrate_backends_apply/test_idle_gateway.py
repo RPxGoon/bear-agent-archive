@@ -72,7 +72,7 @@ def test_an_idle_gateway_that_ends_itself_is_no_blocker_and_is_stopped_with_the_
 
 
 def test_an_on_demand_gateway_the_update_restarted_is_stopped_with_the_move(home, capsys):
-    """Measured on Ubuntu, `hermes update` from v0.23.x: a `hermes chat -q` before the update left an on-demand
+    """Measured on Ubuntu, `bear update` from v0.23.x: a `bear chat -q` before the update left an on-demand
     gateway (``gateway run --quiet --idle-exit``); the update paused it and replayed its argv, so its parent is
     the exited updater, not the old backend. Its runtime record is its own and names no running work."""
     host = _host(home, idle_exit=True, chats=0, parent=1, start_time=1000 + _GW)

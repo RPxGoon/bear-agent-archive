@@ -4,7 +4,7 @@
 ladder can still fall back (stored token, fallback_chain). Swallowing it at DEBUG left the goal
 loop reporting ``judge error: RuntimeError`` while the real cause was an ``invalid_grant`` refresh
 (#42177). This module remembers the latest failure so the ladder's raise and the goal judge can
-name it, and logs each distinct message once per level: DEBUG when Hermes was never logged into
+name it, and logs each distinct message once per level: DEBUG when Bear was never logged into
 Nous, WARNING otherwise.
 """
 
@@ -78,7 +78,7 @@ def pool_cooldown_message(provider_id: str, *, rate_limited_only: bool = False) 
 
     ``resolve_provider_client()`` returns ``None`` both when no credential exists and when every
     pool entry sits in a 429/quota cooldown, so the raise sites could only say "no credentials
-    were found. Run hermes auth add …" — wrong on both counts for a valid OAuth grant that is
+    were found. Run bear auth add …" — wrong on both counts for a valid OAuth grant that is
     merely rate-limited (#56810). Read the persisted pool state (no seeding, no writes) and name
     the cooldown and its reset time instead; ``None`` when the pool is empty or a credential is
     usable (the caller keeps the missing-credential diagnostic). *rate_limited_only*: also ``None``
@@ -105,8 +105,8 @@ def pool_cooldown_message(provider_id: str, *, rate_limited_only: bool = False) 
              else f"all {len(live)} credentials are")
     return (f"Provider '{provider_id}' is set in config.yaml but {which} cooling down after a "
             f"rate limit / quota error (429); the next one resets at {when}. Wait for the reset, "
-            f"add another credential with `hermes auth add {provider_id}`, or switch to a "
-            "different provider with `hermes model`.")
+            f"add another credential with `bear auth add {provider_id}`, or switch to a "
+            "different provider with `bear model`.")
 
 
 class ProviderCredentialsExhaustedError(RuntimeError):
@@ -192,7 +192,7 @@ def pool_billing_message(
     return (
         f"Provider '{provider_id}'{scope} is out of usable credentials: {which} exhausted"
         f"{code_text}. Add credits or update billing with that provider, then retry, or switch "
-        f"to a different provider with `hermes model`."
+        f"to a different provider with `bear model`."
     )
 
 
@@ -246,16 +246,16 @@ def missing_provider_credentials_message(provider_id: str) -> str:
     elif pconfig is None:
         remedy = f"Set the {provider_id.upper().replace('-', '_')}_API_KEY environment variable"
     elif str(pconfig.auth_type).startswith("oauth"):
-        problem, remedy = "no credentials were found", f"Run `hermes auth add {provider_id}` to sign in"
+        problem, remedy = "no credentials were found", f"Run `bear auth add {provider_id}` to sign in"
     else:
         problem = "no credentials were found"
-    switch = "switch to a different provider with `hermes model`."
+    switch = "switch to a different provider with `bear model`."
     return (f"Provider '{provider_id}' is set in config.yaml but {problem}. "
             + (f"{remedy}, or {switch}" if remedy else switch.capitalize()))
 
 
 def _nous_credential_present(exc: BaseException, state: Optional[dict]) -> bool:
-    """True unless Hermes was simply never logged into Nous: no persisted state and an uncoded or
+    """True unless Bear was simply never logged into Nous: no persisted state and an uncoded or
     missing-login error (``nous_auth_missing*``, which the resolver raises before any refresh). That
     is the normal condition for users who never chose Nous, and the auto-route walk hits it on every
     discovery pass. An unreadable store (*state* None) counts as present, so it still warns.
@@ -271,7 +271,7 @@ def _nous_credential_present(exc: BaseException, state: Optional[dict]) -> bool:
 def record_nous_credential_failure(exc: BaseException) -> str:
     """Remember *exc* as the latest Nous credential failure.
 
-    Logged once per distinct message and level: DEBUG when Hermes was never logged into Nous,
+    Logged once per distinct message and level: DEBUG when Bear was never logged into Nous,
     WARNING otherwise (including an unreadable auth store). Keying on the level too means an earlier
     DEBUG for the same text never hides a later WARNING.
     """

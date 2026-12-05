@@ -1,4 +1,4 @@
-"""Streamlined setup flows: the Nous Portal one-shot (`hermes portal`), first-time quick setup,
+"""Streamlined setup flows: the Nous Portal one-shot (`bear portal`), first-time quick setup,
 Blank Slate setup and the `--quick` missing-items pass. Names from setup.py are imported lazily
 per function so test patches on ``hermes_cli.setup`` take effect."""
 
@@ -20,8 +20,8 @@ def _blank_slate_done(config: dict, hermes_home, tools_line: str, *extra: str, i
     from hermes_cli.setup import _info, _print_setup_summary, print_success
     print()
     print_success("Blank Slate setup complete — minimal agent ready.")
-    _info(*([intro] if intro else []), tools_line, "  Seed skills:         hermes skills opt-in --sync",
-          "  Add MCP servers:     hermes mcp add", *extra, "  Tune agent settings: hermes setup agent", None)
+    _info(*([intro] if intro else []), tools_line, "  Seed skills:         bear skills opt-in --sync",
+          "  Add MCP servers:     bear mcp add", *extra, "  Tune agent settings: bear setup agent", None)
     _print_setup_summary(config, hermes_home)
 
 
@@ -37,7 +37,7 @@ def _reload_config_into(config: dict, *, dict_only: bool = False) -> None:
 
 def _run_nous_flow(config: dict, *, context: str, cancel_exc: tuple, cancel_lines: tuple, print_error) -> bool:
     """Run ``_model_flow_nous`` (login, model pick, provider switch, Tool Gateway opt-in) — the
-    single source of truth shared with ``hermes model``. False when cancelled or failed (the
+    single source of truth shared with ``bear model``. False when cancelled or failed (the
     message is already printed)."""
     from hermes_cli.setup import _info
     try:
@@ -55,9 +55,9 @@ def _run_nous_flow(config: dict, *, context: str, cancel_exc: tuple, cancel_line
 
 
 def _run_portal_one_shot(config: dict) -> None:
-    """One-shot Nous Portal setup (``hermes setup --portal`` / ``hermes portal``)."""
+    """One-shot Nous Portal setup (``bear setup --portal`` / ``bear portal``)."""
     from hermes_cli.setup import _info, _print_banner, _record_setup_completed, print_error, print_info, print_success
-    _print_banner("│     ☤ Hermes Setup — Nous Portal (one-shot)             │")
+    _print_banner("│     🐻 Bear Setup — Nous Portal (one-shot)             │")
     _info(None, "  One subscription, 300+ models, plus the Tool Gateway:",
           "    web search, image generation, TTS, browser automation",
           "    — all routed through your Nous Portal sub.", None,
@@ -66,13 +66,13 @@ def _run_portal_one_shot(config: dict) -> None:
     def _on_error(exc: Exception) -> None:
         from hermes_cli.auth_error_copy import provider_setup_failure_lines
         print()
-        lead, *rest = provider_setup_failure_lines(exc, retry_command="hermes portal")
+        lead, *rest = provider_setup_failure_lines(exc, retry_command="bear portal")
         print_error(f"  {lead}")
         for line in rest:
             print_info(f"  {line}")
 
-    if not _run_nous_flow(config, context="`hermes portal`", cancel_exc=(KeyboardInterrupt, EOFError, SystemExit),
-                          cancel_lines=(None, "  Setup cancelled.", "  You can retry later with `hermes portal`."),
+    if not _run_nous_flow(config, context="`bear portal`", cancel_exc=(KeyboardInterrupt, EOFError, SystemExit),
+                          cancel_lines=(None, "  Setup cancelled.", "  You can retry later with `bear portal`."),
                           print_error=_on_error):
         return
 
@@ -81,13 +81,13 @@ def _run_portal_one_shot(config: dict) -> None:
         _reload_config_into(config, dict_only=True)
     print()
     print_success("Portal setup complete.")
-    _info("  Run `hermes portal info` to inspect routing.", "  Run `hermes` to start chatting.")
+    _info("  Run `bear portal info` to inspect routing.", "  Run `bear` to start chatting.")
     _record_setup_completed(config)
 
 
 def _imported_model_label(config: dict) -> str:
     """``"<provider> · <model>"`` when *config* (just written by an agent import) names a model
-    Hermes has credentials for, else ``""``."""
+    Bear has credentials for, else ``""``."""
     from hermes_cli.auth import AuthError, resolve_provider
     from hermes_cli.models import provider_label
     from hermes_cli.setup_migration import _model_section_has_credentials
@@ -112,7 +112,7 @@ def _quick_setup_nous_portal(config: dict) -> None:
 
     def _on_error(exc: Exception) -> None:
         from hermes_cli.auth_error_copy import provider_setup_failure_lines
-        lead, *rest = provider_setup_failure_lines(exc, retry_command="hermes model")
+        lead, *rest = provider_setup_failure_lines(exc, retry_command="bear model")
         print_warning(lead)
         for line in rest:
             print_info(line)
@@ -146,13 +146,13 @@ def _claim_free_tier(config: dict) -> None:
 
 
 def _own_provider(config: dict) -> None:
-    """Any API key or subscription login (ChatGPT/Codex, OpenCode Go, Claude, …): the ``hermes model``
+    """Any API key or subscription login (ChatGPT/Codex, OpenCode Go, Claude, …): the ``bear model``
     picker, the one place every provider is listed."""
     from hermes_cli.setup import setup_model_provider
     setup_model_provider(config)
 
 
-# "How do you want to power Hermes?": (key, label), in menu order. ``imported`` and ``free`` are
+# "How do you want to power Bear?": (key, label), in menu order. ``imported`` and ``free`` are
 # offered only when they can work (``first_run_power_rows``).
 _POWER_ROWS: tuple[tuple[str, str], ...] = (
     ("imported", "Keep my imported model ({label})"),
@@ -179,16 +179,16 @@ def first_run_power_rows(config: dict, imported_from: str = "") -> list[tuple[st
 
 
 _PRIMER_ROWS = (
-    ("hermes model", "switch model or provider (your own key, a subscription, local models)"),
-    ("hermes setup gateway", "chat from Telegram, Discord, Slack, WhatsApp…"),
-    ("hermes tools", "turn tools on or off"),
-    ("hermes desktop", "open the desktop app"),
-    ("hermes setup", "the full wizard, any time"),
+    ("bear model", "switch model or provider (your own key, a subscription, local models)"),
+    ("bear setup gateway", "chat from Telegram, Discord, Slack, WhatsApp…"),
+    ("bear tools", "turn tools on or off"),
+    ("bear desktop", "open the desktop app"),
+    ("bear setup", "the full wizard, any time"),
 )
 
 
 def _print_first_run_primer(config: dict) -> None:
-    """The end of a first run: which model Hermes will use, then one line per place to go next."""
+    """The end of a first run: which model Bear will use, then one line per place to go next."""
     from hermes_cli import anon_auth
     from hermes_cli.auth import resolve_provider
     from hermes_cli.auth_constants import AuthError
@@ -202,9 +202,9 @@ def _print_first_run_primer(config: dict) -> None:
         # On the free tier the welcome host serves only ``nous/welcome`` (``pin_model_for_route``).
         name = anon_auth.trial_model() if provider == "nous" and anon_auth.trial_model() else configured
         free = " (free)" if name == anon_auth.GUEST_MODEL else ""
-        print_success(f"Hermes is ready. Model: {name}{free}" if name else "Hermes is ready.")
+        print_success(f"Bear is ready. Model: {name}{free}" if name else "Bear is ready.")
     except AuthError:
-        print_warning("No model is set up yet, so Hermes cannot chat. Pick one with: hermes model")
+        print_warning("No model is set up yet, so Bear cannot chat. Pick one with: bear model")
     print()
     print(color("  When you want more:", Colors.CYAN, Colors.BOLD))
     width = max(len(cmd) for cmd, _ in _PRIMER_ROWS) + 4
@@ -217,7 +217,7 @@ def _print_first_run_primer(config: dict) -> None:
 
 
 def _run_first_time_quick_setup(config: dict, hermes_home, is_existing: bool, power: str = "portal"):
-    """First run after one answer to "How do you want to power Hermes?" (*power*, a ``_POWER_ROWS``
+    """First run after one answer to "How do you want to power Bear?" (*power*, a ``_POWER_ROWS``
     key): set up that model, give everything else its recommended default (terminal runs locally,
     no messaging, no service), then print where to go next."""
     from hermes_cli.setup import _apply_default_agent_settings, save_config
@@ -249,7 +249,7 @@ def _print_macos_fda_tip() -> None:
           "  System Settings → Privacy & Security → Full Disk Access → enable",
           "  your terminal (and Hermes.app if you use Desktop), or run:",
           "    open \"x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles\"",
-          "  The grant is permanent — it survives every Hermes update.")
+          "  The grant is permanent — it survives every Bear update.")
 
 
 def _blank_slate_minimal_toolsets(config: dict):
@@ -292,7 +292,7 @@ def _blank_slate_minimal_toolsets(config: dict):
 
 
 def _blank_slate_minimize_config(config: dict):
-    """Turn OFF every optional config feature; all opt back in via ``hermes setup agent``."""
+    """Turn OFF every optional config feature; all opt back in via ``bear setup agent``."""
     config.setdefault("agent", {})["max_turns"] = 90
     config.setdefault("compression", {})["enabled"] = False
     mem = config.setdefault("memory", {})
@@ -333,7 +333,7 @@ def _run_blank_slate_setup(config: dict, hermes_home, is_existing: bool):
           "Everything else (web, browser, code exec, memory,",
           "delegation, cron, plugins, MCP, …) starts disabled. The",
           "essential `hermes-agent` skill is always kept so the agent",
-          "can help you drive and configure Hermes itself.", None)
+          "can help you drive and configure Bear itself.", None)
 
     # Step 1: Provider & Model (REQUIRED — the agent cannot run without it)
     print_header("Step 1 — Provider & Model (required)")
@@ -363,10 +363,10 @@ def _run_blank_slate_setup(config: dict, hermes_home, is_existing: bool):
         _blank_slate_walkthrough(config, hermes_home)
         return
     save_config(config)
-    # Blank Slate means no bundled skills; record the opt-out so future `hermes update` runs
+    # Blank Slate means no bundled skills; record the opt-out so future `bear update` runs
     # don't re-inject them.
     _set_bundled_skills_opt_out(True, "skill opt-out")
-    _blank_slate_done(config, hermes_home, "  Enable tools:        hermes tools", "  Enable plugins:      hermes plugins",
+    _blank_slate_done(config, hermes_home, "  Enable tools:        bear tools", "  Enable plugins:      bear plugins",
                       intro="Enable anything later, on demand:")
 
 
@@ -387,8 +387,8 @@ def _blank_slate_walkthrough(config: dict, hermes_home):
     def _opted_out(_result) -> None:
         _info("No skills seeded (except the essential `hermes-agent`",
               "skill). A .no-bundled-skills marker keeps future",
-              "`hermes update` runs from re-injecting them. Opt back in any",
-              "time with `hermes skills opt-in --sync`.")
+              "`bear update` runs from re-injecting them. Opt back in any",
+              "time with `bear skills opt-in --sync`.")
 
     # Seeding first clears any stale opt-out marker; declining sets it (essential skills still seed).
     _set_bundled_skills_opt_out(
@@ -409,16 +409,16 @@ def _blank_slate_walkthrough(config: dict, hermes_home):
             logger.debug("blank-slate tools_command error: %s", exc)
             print_warning(f"Tool selector encountered an error: {exc}")
     else:
-        print_info("Keeping the minimal toolset. Add tools later with `hermes tools`.")
+        print_info("Keeping the minimal toolset. Add tools later with `bear tools`.")
 
     # Built-in plugins and MCP servers (off unless chosen)
     for header, question, yes_msg, no_msg in (
         ("Plugins", "Review and enable built-in plugins now?",
-         "Manage plugins with `hermes plugins list` / `hermes plugins install`.",
-         "No plugins enabled. Add later with `hermes plugins`."),
+         "Manage plugins with `bear plugins list` / `bear plugins install`.",
+         "No plugins enabled. Add later with `bear plugins`."),
         ("MCP Servers", "Add an MCP server now?",
-         "Add servers with `hermes mcp add <name> --url ... | --command ...`.",
-         "No MCP servers configured. Add later with `hermes mcp add`."),
+         "Add servers with `bear mcp add <name> --url ... | --command ...`.",
+         "No MCP servers configured. Add later with `bear mcp add`."),
     ):
         print_header(header, gap=True)
         print_info(yes_msg if prompt_yes_no(question, default=False) else no_msg)
@@ -428,7 +428,7 @@ def _blank_slate_walkthrough(config: dict, hermes_home):
     if prompt_yes_no("Connect a messaging platform (Telegram, Discord, …)?", default=False):
         setup_gateway(config)
     save_config(config)
-    _blank_slate_done(config, hermes_home, "  Enable more tools:   hermes tools")
+    _blank_slate_done(config, hermes_home, "  Enable more tools:   bear tools")
 
 
 def _run_quick_setup(config: dict, hermes_home):
@@ -448,7 +448,7 @@ def _run_quick_setup(config: dict, hermes_home):
     current_ver, latest_ver = check_config_version()
     if not (missing_required or missing_optional or missing_config or current_ver < latest_ver):
         print_success("Everything is configured! Nothing to do.")
-        _info(None, "Run 'hermes setup' and choose 'Full Setup' to reconfigure,",
+        _info(None, "Run 'bear setup' and choose 'Full Setup' to reconfigure,",
               "or pick a specific section from the menu.")
         return
     if missing_required:
@@ -473,8 +473,8 @@ def _run_quick_setup(config: dict, hermes_home):
             _prompt_api_key(missing_tools[idx])
     if missing_messaging:  # checklist, then prompt for each selected platform's vars
         print_header("Messaging Platforms", gap=True)
-        _info("Connect Hermes to messaging apps to chat from anywhere.",
-              "You can configure these later with 'hermes setup gateway'.")
+        _info("Connect Bear to messaging apps to chat from anywhere.",
+              "You can configure these later with 'bear setup gateway'.")
         # Group by platform in first-seen order; vars matching no platform are dropped.
         grouped: dict[str, list] = {}
         emojis = {}

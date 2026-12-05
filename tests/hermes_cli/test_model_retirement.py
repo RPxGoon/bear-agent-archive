@@ -1,4 +1,4 @@
-"""A retired configured Codex model is named at startup and in `hermes doctor`, with how to switch."""
+"""A retired configured Codex model is named at startup and in `bear doctor`, with how to switch."""
 from __future__ import annotations
 
 import pytest
@@ -23,16 +23,16 @@ def test_retired_codex_primary_warns_at_startup_and_in_doctor(provider, model, r
     startup = capsys.readouterr().err
     finding = _check_retired_primary_model(False)
 
-    assert ("hermes model" in startup) is retired
+    assert ("bear model" in startup) is retired
     assert len(finding.manual_issues) == (1 if retired else 0)
     if retired:
         assert model in startup and "HTTP 400" in startup
-        assert "hermes model" in finding.manual_issues[0]
+        assert "bear model" in finding.manual_issues[0]
     assert config_path.read_text(encoding="utf-8-sig") == before
 
 
 def test_no_shipped_moa_slot_names_a_retired_model():
-    """Every MoA slot Hermes ships (schema default and the normalizer's fallback) must answer."""
+    """Every MoA slot Bear ships (schema default and the normalizer's fallback) must answer."""
     from hermes_cli.config import DEFAULT_CONFIG
     from hermes_cli.model_retirement import model_retirement
     from hermes_cli.moa_config import normalize_moa_config

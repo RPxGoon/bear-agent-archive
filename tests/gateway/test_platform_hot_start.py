@@ -1,7 +1,7 @@
 """A running gateway starts, restarts and stops ONE platform adapter when the profile's platform config
 changes, without a gateway restart, single-profile gateways included (no multiplexer involved).
 
-Live: a real ``hermes gateway run`` on a disposable root; the webhook adapter binds a real loopback-
+Live: a real ``bear gateway run`` on a disposable root; the webhook adapter binds a real loopback-
 reachable port, so "started" is a socket that accepts and "stopped" is one that refuses.
 """
 import asyncio

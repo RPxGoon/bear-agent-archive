@@ -166,7 +166,7 @@ def _store_at_other_pins(store: Path) -> Path:
 @pytest.mark.parametrize("named_by", ["HERMES_RUNTIME_DIR", "HERMES_HOME"])
 def test_faked_home_run_naming_the_account_store_never_provisions_other_pins_into_it(tmp_path, named_by):
     """A lane that passes the account's store explicitly, or inherits the agent shell's HERMES_HOME,
-    must not re-stage its checkout's pins over the ones the account's own Hermes runs on."""
+    must not re-stage its checkout's pins over the ones the account's own Bear runs on."""
     account, home = tmp_path / "account", tmp_path / "fakehome"
     store = account / ".hermes" / "tools"
     _matching_store(store)
@@ -207,8 +207,8 @@ def test_faked_home_whose_own_store_aliases_the_account_store_is_refused(tmp_pat
 @pytest.mark.platforms("posix")
 @pytest.mark.parametrize("named_by", ["HERMES_RUNTIME_DIR", "HERMES_HOME"])
 def test_suffixed_account_store_is_protected_like_the_default_one(tmp_path, named_by):
-    """HERMES_DATA_DIR_SUFFIX selects the account's ~/.hermes<suffix> home (hermes_constants), so
-    its store is the account's store as much as ~/.hermes/tools is."""
+    """HERMES_DATA_DIR_SUFFIX selects the account's ~/.bear<suffix> home (hermes_constants), so
+    its store is the account's store as much as ~/.bear/tools is."""
     account, home = tmp_path / "account", tmp_path / "fakehome"
     store = _store_at_other_pins(account / ".hermes-isolated" / "tools")
     naming = {"HERMES_DATA_DIR_SUFFIX": "-isolated", **_naming(named_by, store)}
@@ -375,7 +375,7 @@ def test_resolved_store_preserves_its_final_newline(tmp_path, ends_in):
 
 @pytest.mark.platforms("posix")
 def test_bootstrap_uv_is_not_staged_into_the_account_store_the_faked_home_links_to(tmp_path):
-    """setup-hermes.sh stages its bootstrap uv into ``$HOME/.hermes/tools`` before pm runs. With the
+    """setup-hermes.sh stages its bootstrap uv into ``$HOME/.bear/tools`` before pm runs. With the
     faked home's ``.hermes`` linked to the account's and a separate HERMES_HOME choosing pm's store,
     that staging must go where pm provisions, not into the account's store."""
     account, home = tmp_path / "account", tmp_path / "fakehome"

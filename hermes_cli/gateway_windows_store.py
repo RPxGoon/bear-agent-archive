@@ -4,11 +4,11 @@ A Store install runs from a versioned folder under ``WindowsApps``. Windows runs
 for processes that carry the package's identity, and Task Scheduler and Explorer start the sign-in
 launcher without it, so a launcher that runs the bundled ``python.exe`` never starts the gateway
 (#154335). On a Store install the launcher runs the package's app execution alias instead, which
-Windows starts inside the package. Every other start (``hermes gateway start``/``restart``, an
+Windows starts inside the package. Every other start (``bear gateway start``/``restart``, an
 ensure from the desktop app) comes from a process that already carries the identity and keeps
 running Python directly.
 
-Every package update replaces the versioned folder, and a Store install has no ``hermes update`` to
+Every package update replaces the versioned folder, and a Store install has no ``bear update`` to
 re-render the launcher afterwards, so the launcher repair that runs on the next ensure lives here.
 """
 
@@ -58,7 +58,7 @@ def is_packaged_program(path: str) -> bool:
 
 def _alias_name() -> str:
     """This install's CLI launcher name: the package declares one alias per payload launcher, and a
-    desktop channel build names its CLI ``hermes-<channel>`` so it never shadows a stable ``hermes``."""
+    desktop channel build names its CLI ``hermes-<channel>`` so it never shadows a stable ``bear``."""
     from pm.environments import own_cli_command_name
 
     return own_cli_command_name()
@@ -74,8 +74,8 @@ def own_alias(python_exe: str) -> str | None:
 def alias_unavailable_message() -> str:
     return (f"Windows starts this Microsoft Store install at sign-in only through its app execution alias, "
             f"and the alias is turned off. Turn on Settings > Apps > Advanced app settings > "
-            f"App execution aliases > Hermes ({_alias_name()}.exe). Until then, the gateway starts when "
-            f"you open the Hermes desktop app.")
+            f"App execution aliases > Bear ({_alias_name()}.exe). Until then, the gateway starts when "
+            f"you open the Bear desktop app.")
 
 
 @dataclass(frozen=True)
@@ -140,7 +140,7 @@ def launcher_blocked(home: Path, task_name: str) -> bool:
 
 def autostart_problem() -> str | None:
     """Why this Store install's sign-in auto-start cannot start the gateway, or ``None`` (also off a
-    Store install). ``hermes gateway status`` prints it instead of a healthy auto-start.
+    Store install). ``bear gateway status`` prints it instead of a healthy auto-start.
 
     Judged by the program the installed launcher runs: a script install's working launcher in the
     shared home is fine whatever this install's alias does. Without a launcher of this installer's,
@@ -162,7 +162,7 @@ def autostart_problem() -> str | None:
         return None
     # The alias is there, so a launcher that cannot start runs Python inside the package.
     return ("the launcher runs Python inside the app package, which Windows does not allow at sign-in. "
-            "Repair: hermes gateway install (opening the desktop app repairs it too)")
+            "Repair: bear gateway install (opening the desktop app repairs it too)")
 
 
 def _needs_repair(program: str) -> bool:
@@ -171,7 +171,7 @@ def _needs_repair(program: str) -> bool:
     A Store install repairs only launchers that cannot start: a program inside a package never starts
     at sign-in (#154335) and a package update deletes the versioned folder it names (#150448), and
     this install's alias may be turned off. A script install sharing the home keeps its own launcher
-    for its own ``hermes update``, working or not. Elsewhere the rule is unchanged: an interpreter
+    for its own ``bear update``, working or not. Elsewhere the rule is unchanged: an interpreter
     that no longer exists.
     """
     if is_packaged_program(_python()):
@@ -186,7 +186,7 @@ def _needs_repair(program: str) -> bool:
 def refresh_dead_launcher(home: Path, task_name: str) -> bool:
     """Re-render ``home``'s launcher when its program can never start the gateway; True if rewritten.
 
-    A Store install has no ``hermes update`` to re-render it, so ensure does. Only a launcher this
+    A Store install has no ``bear update`` to re-render it, so ensure does. Only a launcher this
     installer wrote for ``home`` is touched, and only its files: the task and the Startup entry
     already point at them. With the alias off the launcher is left as it is: nothing could replace
     it with one that runs.
@@ -227,7 +227,7 @@ def task_launcher_script() -> Path:
 
     Normally re-rendered for this install. On a Store install, a working launcher that runs another
     install's program (a script install sharing the home) is kept as it is: automatic paths never
-    take auto-start over from it, only an explicit ``hermes gateway install`` does.
+    take auto-start over from it, only an explicit ``bear gateway install`` does.
     """
     w = _w()
     if is_packaged_program(_python()):

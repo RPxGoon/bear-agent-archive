@@ -1,5 +1,5 @@
 """A real gateway (``python -m gateway.run``) in a temp home with the Webapp's listener on a fixed port,
-plus the CLI as a child process of that home: the old ``hermes dashboard`` / ``hermes serve`` entry points
+plus the CLI as a child process of that home: the old ``bear dashboard`` / ``bear serve`` entry points
 run against what a migrated host really has. No model is reached (the model points at a closed port and
 no turn is submitted)."""
 from __future__ import annotations
@@ -61,7 +61,7 @@ runpy.run_module("hermes_cli.main", run_name="__main__", alter_sys=True)
 
 
 def audited_launcher(directory: Path, log: Path) -> str:
-    """A ``hermes`` launcher (kept running while the CLI runs as its child) for the audited CLI."""
+    """A ``bear`` launcher (kept running while the CLI runs as its child) for the audited CLI."""
     path = directory / "hermes"
     path.write_text(f'#!/bin/sh\n"{sys.executable}" -c \'{AUDITED}\' "{log}" "$@"\n', encoding="utf-8")
     path.chmod(0o755)

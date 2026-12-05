@@ -130,7 +130,7 @@ describe('runExportProfileFlow', () => {
       await expect(runExportProfileFlow('glam')).resolves.toBeNull()
       expect(exportProfileArchive).not.toHaveBeenCalled()
       expect($notifications.get().at(-1)?.kind).toBe('error')
-      expect($notifications.get().at(-1)?.message).toContain('hermes profile export glam')
+      expect($notifications.get().at(-1)?.message).toContain('bear profile export glam')
     } finally {
       clearWebappSession()
       Reflect.deleteProperty(window, 'hermesDesktop')

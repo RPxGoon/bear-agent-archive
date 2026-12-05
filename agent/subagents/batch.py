@@ -275,7 +275,7 @@ _SYNC_FALLBACK_NOTES = {
     "no_async": (
         "Background delegation is not available in this session — it cannot "
         "receive a detached subagent result after the turn ends (a "
-        "finite chat using -Q, --oneshot, or non-TTY stdio, `hermes -z`, a /bg background task, a cron "
+        "finite chat using -Q, --oneshot, or non-TTY stdio, `bear -z`, a /bg background task, a cron "
         "job, a Kanban worker, or a stateless HTTP endpoint). The subagent(s) ran SYNCHRONOUSLY and the result is included above."
     ),
     "at_capacity": (

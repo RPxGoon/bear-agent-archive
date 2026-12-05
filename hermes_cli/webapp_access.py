@@ -119,7 +119,7 @@ def _registered_callback(record: dict) -> Optional[tuple[Optional[str], Optional
 def registered_lan_origin(home: Path, port: int) -> Optional[str]:
     """``http://<LAN address>:<port>`` when Web Access last registered Nous sign-in for *home*'s
     Webapp on the LAN at that address and *port*, and the address is still this machine's; else None.
-    Sign-in returns only to the callback the Portal has, so ``hermes webapp`` opens this address."""
+    Sign-in returns only to the callback the Portal has, so ``bear webapp`` opens this address."""
     callback = _registered_callback(_registration(home))
     if callback is None or callback[1] != port or callback[0] != lan_address():
         return None
@@ -162,7 +162,7 @@ def sign_in_address(home: Path, bound_host: str, port: int, public_url: str) -> 
 
 def _register_nous_sign_in(callback_url: str) -> None:
     """Register Web Access's own portal client with *callback_url*, or update it in place, as
-    ``hermes dashboard register --redirect-uri`` does for the dashboard's. It never sends the
+    ``bear dashboard register --redirect-uri`` does for the dashboard's. It never sends the
     dashboard's client id and writes nothing to ``.env``: the Portal may replace a client's redirect
     URI on every registration. The same callback for the same client and Portal is never posted
     twice, so a start with nothing changed asks the Portal nothing."""
@@ -243,7 +243,7 @@ def _shown_address(host: str) -> Optional[str]:
 
 #: How many ports above the default Start tries for a standalone profile's Webapp.
 _PORT_SEARCH = 100
-#: Under the Hermes root every profile shares: one standalone profile's gateway at a time chooses and
+#: Under the Bear root every profile shares: one standalone profile's gateway at a time chooses and
 #: saves its Webapp port, so a Start in another gateway's process sees that claim before it chooses.
 _PORT_CLAIM_LOCK = Path("webapp") / "port-claim.lock"
 _PORT_CLAIM_HOLDER = threading.local()
@@ -256,7 +256,7 @@ def _port_to_serve(home: Path, host: str) -> tuple[int, Optional[int]]:
     A ``webapp.port`` in *home*'s config is the user's, and so is the default profile's gateway, which
     serves the documented address (9120 unless set): both keep it, and Start writes no port. A standalone
     profile's gateway with no ``webapp.port`` would find the default port taken by the default gateway's
-    Webapp, so it gets the first port above it that no other Hermes home on this machine claims and
+    Webapp, so it gets the first port above it that no other Bear home on this machine claims and
     nothing listens on now (for a specific address, on loopback too), and Start writes it to that profile's ``webapp.port``: the profile keeps that
     address across restarts, and the gateway, the launcher and the sign-in callback all use it.
 
@@ -275,7 +275,7 @@ def _port_to_serve(home: Path, host: str) -> tuple[int, Optional[int]]:
     _create_user_only(lock)
     try:
         with _file_lock(lock, _PORT_CLAIM_HOLDER, _PORT_CLAIM_TIMEOUT_SECONDS,
-                        "Timed out waiting for another Hermes profile to choose its Webapp port"):
+                        "Timed out waiting for another Bear profile to choose its Webapp port"):
             claimed = _claimed_ports(home)
             # A specific address also takes the port on loopback (its loopback socket).
             hosts = [host, *filter(None, [loopback_companion(host)])]
@@ -350,7 +350,7 @@ def _claimed_port(home: Path) -> Optional[int]:
 
 
 def _claimed_ports(home: Path) -> set[int]:
-    """The Webapp ports the other Hermes homes beside *home* claim: the default profile's (9120 unless
+    """The Webapp ports the other Bear homes beside *home* claim: the default profile's (9120 unless
     set) and every other profile's own ``webapp.port``, whether or not its gateway runs now. Only that
     setting is read from their configs."""
     from gateway.webapp_listener import DEFAULT_PORT
@@ -382,7 +382,7 @@ def _port_free(host: str, port: int) -> bool:
 
 
 def build_bundle() -> None:
-    """Build the Webapp bundle the gateway serves, with the function ``hermes webapp`` uses (it
+    """Build the Webapp bundle the gateway serves, with the function ``bear webapp`` uses (it
     reuses a current bundle), so Start never turns on a Webapp with nothing to serve."""
     from hermes_cli.config import get_project_root
     from hermes_cli.webapp import WebappBuildError, prepare_webapp_renderer
@@ -391,7 +391,7 @@ def build_bundle() -> None:
         prepare_webapp_renderer(get_project_root())
     except WebappBuildError as exc:
         raise WebappAccessError(
-            f"{str(exc).rstrip('.')}. Run hermes webapp --build-only to see the full output, then start again.") from exc
+            f"{str(exc).rstrip('.')}. Run bear webapp --build-only to see the full output, then start again.") from exc
 
 
 def register(callback_url: str) -> None:
@@ -451,7 +451,7 @@ def _gateway_state(home: Path) -> dict:
 def _mode(settings) -> Optional[str]:
     """Who the configured Webapp serves: ``public`` (its own URL pins the callback and Host),
     ``lan`` (a wildcard bind, or one specific address of this machine), ``local`` (a loopback bind, as
-    ``hermes webapp`` sets it up), or None when it is off."""
+    ``bear webapp`` sets it up), or None when it is off."""
     from gateway.webapp_listener import _is_wildcard, _specific_address
 
     if not settings.enabled:

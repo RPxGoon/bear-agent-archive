@@ -407,9 +407,9 @@ def test_collect_retired_spillover_unlinks_unreferenced_archives(backend, scope_
     # The deleted session points at both archives; a surviving sibling still points at one of them.
     for sid in ("s-spill", "s-sibling"):
         store.sessions.create(NewSession(session_id=SessionId(sid), source="cli"))
-    store.messages.append(SessionId("s-spill"), NewMessage(role="tool", content="output in ~/.hermes/cache/spillover/gone.txt", tool_call_id="c1", tool_name="terminal"))
-    store.messages.append(SessionId("s-spill"), NewMessage(role="assistant", content="short", api_content="see ~/.hermes/cache/spillover/kept.txt"))
-    store.messages.append(SessionId("s-sibling"), NewMessage(role="user", content="~/.hermes/cache/spillover/kept.txt"))
+    store.messages.append(SessionId("s-spill"), NewMessage(role="tool", content="output in ~/.bear/cache/spillover/gone.txt", tool_call_id="c1", tool_name="terminal"))
+    store.messages.append(SessionId("s-spill"), NewMessage(role="assistant", content="short", api_content="see ~/.bear/cache/spillover/kept.txt"))
+    store.messages.append(SessionId("s-sibling"), NewMessage(role="user", content="~/.bear/cache/spillover/kept.txt"))
     assert store.sessions.delete(SessionId("s-spill"), media_root=MEDIA_ROOT) == (SessionId("s-spill"),)
     scanned: list = []
 

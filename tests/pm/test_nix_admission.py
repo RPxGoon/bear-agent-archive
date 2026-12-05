@@ -125,7 +125,7 @@ def test_an_unsatisfied_plugin_enabled_earlier_does_not_block_other_changes(clie
 
 def test_an_unsatisfied_plugin_enabled_earlier_does_not_block_calls_that_leave_it_enabled(client, tmp_path, monkeypatch,
                                                                                          isolated_python):
-    """Memory setup, an extra's setup and `hermes pm install` change no selection: only what they bring is judged."""
+    """Memory setup, an extra's setup and `bear pm install` change no selection: only what they bring is judged."""
     import sys
 
     site = tmp_path / "app-site"
@@ -188,7 +188,7 @@ def test_extras_are_checked_through_the_worker(client, tmp_path, monkeypatch, is
     (tmp_path / "home").mkdir()
     with pytest.raises(InstallError, match="extra 'no-such-extra' \\(no such extra in this Hermes\\)") as caught:
         client.sync_venv(["no-such-extra"], explicit=True)
-    assert caught.value.remedy == "nothing was changed"  # no rebuild adds an extra Hermes does not declare
+    assert caught.value.remedy == "nothing was changed"  # no rebuild adds an extra Bear does not declare
     assert client.venv_is_current() is True
     assert client.venv_is_current(extras=["no-such-extra"]) is False
     with pytest.raises(InstallError, match="part of its Nix package"):
@@ -236,7 +236,7 @@ def test_a_plugin_is_admitted_by_what_the_package_build_added_whatever_path_the_
 
 
 def test_a_nix_package_owes_no_pm_tools_once_pm_has_installed_one(tmp_path, monkeypatch, isolated_python):
-    """`hermes pm install python` leaves a facts file, as a plugin sync before this fix did (#145208).
+    """`bear pm install python` leaves a facts file, as a plugin sync before this fix did (#145208).
     The tools the package puts on PATH still are not PM's to report, so an extra's install is not
     stopped at "tools not on PATH" (#161632)."""
     from pm.install import drift
@@ -248,7 +248,7 @@ def test_a_nix_package_owes_no_pm_tools_once_pm_has_installed_one(tmp_path, monk
 
 
 def test_pm_repair_on_a_nix_package_says_what_repairs_it(tmp_path, monkeypatch, isolated_python, capsys):
-    """The plugin loader tells a user with a missing dependency to run `hermes pm repair`."""
+    """The plugin loader tells a user with a missing dependency to run `bear pm repair`."""
     from pm import cli
 
     _nix_package(tmp_path, monkeypatch, isolated_python)
@@ -323,7 +323,7 @@ def test_missing_reports_extras_against_the_installed_core(tmp_path, monkeypatch
     assert package.missing(["web"]) == []
     assert package.missing(["voice"]) == ["absent-dist>=2 (extra 'voice')"]
     assert package.missing(["all"]) == ["absent-dist>=2 (extra 'all')"]
-    assert package.missing(["unknown"]) == ["extra 'unknown' (no such extra in this Hermes)"]
+    assert package.missing(["unknown"]) == ["extra 'unknown' (no such extra in this Bear)"]
     plugin = tmp_path / "plugin"
     plugin.mkdir()
     (plugin / "plugin.yaml").write_text('name: plugin\npython_dependencies: ["odd-dist>=1", "present-dist>=2", '

@@ -358,9 +358,9 @@ test('update-all deduplicates the same recovery scope and keeps primary preceden
 test.runIf(process.platform !== 'win32').each([0, 23])(
   'POSIX managed launcher executes the updater command and atomically publishes status %i',
   async (exitCode: number): Promise<void> => {
-    const home: string = await mkdtemp(path.join(os.tmpdir(), 'hermes managed launch '))
+    const home: string = await mkdtemp(path.join(os.tmpdir(), 'bear managed launch '))
     const shell: string = (await exec('command -v bash', { shell: 'bash' })).stdout.trim()
-    const launcher: string = path.join(home, 'hermes launcher')
+    const launcher: string = path.join(home, 'bear launcher')
 
     try {
       await writeFile(
@@ -572,7 +572,7 @@ test.runIf(process.platform !== 'win32')(
 
       assert.equal(clean.ok, true)
       assert.equal(clean.owed, undefined)
-      assert.equal(clean.message, 'Remote Hermes updated and every managed SSH profile is ready.')
+      assert.equal(clean.message, 'Remote Bear updated and every managed SSH profile is ready.')
 
       // The debt survives a failed restoration: update and restore verdicts stay independent.
       const unrestored = await run([{ step: 'dependencies', reason: 'sync failed' }], { restoreFails: true })
@@ -601,7 +601,7 @@ test.runIf(process.platform !== 'win32')(
       const detail = managedSshUpdateAllRow({ id: 'home' }, partial).detail || ''
       assert.ok(detail.includes(instruction), detail)
       assert.match(detail, /local_changes/)
-      assert.doesNotMatch(detail, /Re-run `hermes update`/)
+      assert.doesNotMatch(detail, /Re-run `bear update`/)
     } finally {
       await rm(home, { force: true, recursive: true })
     }
@@ -753,7 +753,7 @@ test('terminal status without its durable receipt fails instead of claiming succ
   const target = {
     platform: 'Linux' as const,
     hermesPath: '~/.local/bin/hermes',
-    hermesHome: '~/.hermes',
+    hermesHome: '~/.bear',
     ssh: { exec: async () => observation({ marker: 'absent', exitCode: 0 }) }
   }
 
@@ -776,7 +776,7 @@ test('live or malformed remote markers fail actionably at bounded update and rec
     const target = {
       platform: 'Linux' as const,
       hermesPath: '~/.local/bin/hermes',
-      hermesHome: '~/.hermes',
+      hermesHome: '~/.bear',
       ssh: { exec: async () => observation({ marker, ...(marker === 'live' ? { markerPid: 44 } : {}) }) }
     }
 
@@ -801,7 +801,7 @@ test('a journaled launch requires correlated terminal proof or an observed live-
   const target = {
     platform: 'Linux' as const,
     hermesPath: '~/.local/bin/hermes',
-    hermesHome: '~/.hermes',
+    hermesHome: '~/.bear',
     ssh: { exec: async () => observation({ marker: 'absent' }) }
   }
 
@@ -835,7 +835,7 @@ test('remote launch intent fences crash recovery even before the local journal r
   const target = {
     platform: 'Linux' as const,
     hermesPath: '~/.local/bin/hermes',
-    hermesHome: '~/.hermes',
+    hermesHome: '~/.bear',
     ssh: { exec: async () => observation({ marker: 'absent', launchIntent: 'present' }) }
   }
 
@@ -1240,7 +1240,7 @@ test('a connection attached to the remote host gateway is a per-row skip: Deskto
 
   assert.equal(blocker?.reason, 'remote-gateway-attached')
   assert.match(blocker?.message || '', /gateway running on the remote \(default, work\)/)
-  assert.match(blocker?.message || '', /Run `hermes update` on the remote/)
+  assert.match(blocker?.message || '', /Run `bear update` on the remote/)
 
   const row: any = managedSshUpdateAllRow({ connectionId: 'box' }, refusedManagedSshUpdate('box', CORRELATION, blocker!.message, blocker!.reason))
   assert.equal(row.skipped, true)

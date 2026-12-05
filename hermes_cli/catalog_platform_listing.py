@@ -1,8 +1,8 @@
 """Messaging platforms the curated plugin catalog offers that this home does not provide yet.
 
-``hermes gateway setup``, ``hermes setup gateway``, the dashboard Channels page and the Desktop
+``bear gateway setup``, ``bear setup gateway``, the dashboard Channels page and the Desktop
 Messaging page list the same rows and install a pick through the same path: the catalog install
-``hermes plugins install <name>`` uses (pinned commit, kill list, security scan), then enable, so
+``bear plugins install <name>`` uses (pinned commit, kill list, security scan), then enable, so
 the platform is configurable the moment the install returns. Only supported entries are offered
 here (``official`` / ``verified`` tiers); community platforms, Hermes Labs ones among them (built by
 Nous Research, unsupported, possibly out of date), stay in the plugin browser, where their status
@@ -11,7 +11,7 @@ is the first thing shown.
 Callers bind the owning profile (``_profile_scope`` / ``-p``) before calling; every read and the
 install resolve ``get_hermes_home()``. A setup surface outlives the installs it lists: a dashboard
 or Desktop backend that loaded plugins before the gateway's background default install finished,
-or before another terminal's ``hermes plugins install``, must see that plugin on the next read, so
+or before another terminal's ``bear plugins install``, must see that plugin on the next read, so
 every read goes through :func:`refresh_platform_plugins` instead of the process-lifetime discovery.
 """
 
@@ -28,7 +28,7 @@ _TIER_BADGES: dict[str, Badge] = {"official": "official", "verified": "verified"
 # Why a row cannot install, keyed by the reason code the surfaces translate.
 LAZY_OFF = "lazy_installs_off"
 BLOCKED_SENTENCES = {
-    LAZY_OFF: "security.allow_lazy_installs is off, so Hermes does not install plugins from setup.",
+    LAZY_OFF: "security.allow_lazy_installs is off, so Bear does not install plugins from setup.",
 }
 
 
@@ -90,7 +90,7 @@ def platform_list_signature(home: Path) -> str:
 
 def installed_catalog_names() -> frozenset[str]:
     """Catalog entries installed into the bound home and enabled, read from the install records
-    ``hermes plugins list`` reads, not from what this process loaded: an enabled plugin this process
+    ``bear plugins list`` reads, not from what this process loaded: an enabled plugin this process
     cannot import yet (its dependencies arrived in a newer environment) is installed all the same."""
     from hermes_cli.plugins_cmd import (
         PluginOperationError, _get_enabled_set, _plugins_dir, _read_install_metadata, _read_manifest)
@@ -127,7 +127,7 @@ def _runs_here(entry: Any) -> bool:
 
 def available_catalog_platforms(provided: Optional[Collection[str]] = None) -> list[CatalogPlatform]:
     """Catalog ``category: platform`` entries this list offers that nothing loaded provides, sorted by
-    title. A removed (kill-listed) entry, one for another OS or one this Hermes is too old for is left
+    title. A removed (kill-listed) entry, one for another OS or one this Bear is too old for is left
     out: its install would be refused, and so is an entry installed and enabled here that this process
     has not loaded (:func:`installed_catalog_names`). Never raises; an unreadable catalog lists nothing."""
     from hermes_cli.default_plugins import fetch_allowed
@@ -199,6 +199,6 @@ def _already_installed(name: str) -> Optional[dict[str, Any]]:
     target = _catalog_installed_dir(name)
     plugin_name = str((_read_manifest(target).get("name") if target else None) or name)
     platforms = platforms_of(plugin_name)
-    warnings = [] if platforms else [f"{plugin_name} is installed; restart Hermes to load it in this window."]
+    warnings = [] if platforms else [f"{plugin_name} is installed; restart Bear to load it in this window."]
     return {"ok": True, "plugin_name": plugin_name, "platforms": platforms, "warnings": warnings,
             "already_installed": True}

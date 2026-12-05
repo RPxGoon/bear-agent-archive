@@ -3,7 +3,7 @@
 Users map env-var names to ``op://vault/item/field`` references in
 ``secrets.onepassword.env``; each is resolved with one ``op read -- <ref>``
 call using whatever auth the user's ``op`` already has (``OP_SERVICE_ACCOUNT_TOKEN``
-headless, ``OP_SESSION_*`` interactive) — Hermes never authenticates on the
+headless, ``OP_SESSION_*`` interactive) — Bear never authenticates on the
 user's behalf, and failures never block startup. Complete pulls are cached
 in-process and under ``<hermes_home>/op_cache.json`` (values only; auth
 material is fingerprinted, never stored).
@@ -234,7 +234,7 @@ def apply_onepassword_secrets(
     preserve: frozenset = frozenset(),
 ) -> FetchResult:
     """Resolve configured ``op://`` references and set them on ``os.environ``
-    (``hermes secrets onepassword sync --apply``). Never raises. Refs already
+    (``bear secrets onepassword sync --apply``). Never raises. Refs already
     satisfied by the env (``override_existing`` false, or the name in ``preserve``,
     ``secrets.preserve_existing``) and the token var
     are skipped *before* fetching, so ``op`` never runs for a discarded value."""
@@ -293,7 +293,7 @@ class OnePasswordSource(SecretSource):
     # override_existing defaults True: an explicit VAR→op:// binding is the
     # strongest user intent; a stale .env line must not silently defeat it.
     override_existing_default = True
-    _AUTH_HINT = ("Run `hermes secrets onepassword token` to paste a fresh service-account token "
+    _AUTH_HINT = ("Run `bear secrets onepassword token` to paste a fresh service-account token "
                   "({token_env}), or `op signin` for an interactive session.")
     remediation_hints = {ErrorKind.AUTH_FAILED: _AUTH_HINT, ErrorKind.AUTH_EXPIRED: _AUTH_HINT,
                          ErrorKind.BINARY_MISSING: _MISSING_BINARY_HINT}

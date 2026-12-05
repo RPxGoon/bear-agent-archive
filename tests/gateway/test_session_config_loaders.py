@@ -1,5 +1,5 @@
 """A gateway-owned session runs with ``provider_routing`` and ``prefill_messages_file`` from its own
-profile's config as of its creation, as a new ``hermes chat`` process read them once at startup on
+profile's config as of its creation, as a new ``bear chat`` process read them once at startup on
 pre-merge main (CFG-6, CFG-7). The daemon-start snapshot on the runner never reaches it, and the
 in-process turn and a managed worker get the same values."""
 import json
@@ -243,7 +243,7 @@ def _create(owner, connection, home, request_id, **params):
 
 @pytest.mark.asyncio
 async def test_the_in_process_agent_carries_the_sessions_launch_key(tmp_path, monkeypatch):
-    """``hermes chat --api-key`` (#142362): the in-process build marks the session's launch key on
+    """``bear chat --api-key`` (#142362): the in-process build marks the session's launch key on
     the agent, so the per-turn .env credential refresh never swaps it for the provider's .env key.
     A keyless session's agent carries no mark."""
     from tests.gateway.test_local_create_env_refs import _owner

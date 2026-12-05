@@ -1,4 +1,4 @@
-"""The post-update fleet check for a user with no old ``hermes serve`` / ``hermes dashboard`` backend.
+"""The post-update fleet check for a user with no old ``bear serve`` / ``bear dashboard`` backend.
 
 Pins main's behavior: the check prints the same text, starts no process and opens no connection.
 Holds on main and with the old-backend notice (which only looks further when the update's own
@@ -72,7 +72,7 @@ def test_the_fleet_check_prints_main_s_text_and_starts_nothing(plan, monkeypatch
 
     assert _events == []
     out = capsys.readouterr().out
-    assert "old Hermes backend" not in out
+    assert "old Bear backend" not in out
     assert out == _MAIN_OUTPUT
 
 
@@ -80,7 +80,7 @@ def test_the_fleet_check_prints_main_s_text_and_starts_nothing(plan, monkeypatch
 _MAIN_OUTPUT = (
     "\n"
     "Tip: You can now select a provider and model:\n"
-    "  hermes model              # Select provider and model\n"
+    "  bear model              # Select provider and model\n"
     "\n"
     "Fleet version check:\n"
     "  ✓ default (pid 1234) @ ? — up to date\n"

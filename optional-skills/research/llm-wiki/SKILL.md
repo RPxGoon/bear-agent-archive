@@ -2,7 +2,7 @@
 name: llm-wiki
 description: "Karpathy's LLM Wiki: build/query interlinked markdown KB."
 version: 2.2.0
-author: Hermes Agent
+author: Bear Agent
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -37,7 +37,7 @@ Use this skill when the user:
 
 ## Wiki Location
 
-**Location:** Set via `WIKI_PATH` environment variable (e.g. in `${HERMES_HOME:-~/.hermes}/.env`).
+**Location:** Set via `WIKI_PATH` environment variable (e.g. in `${BEAR_HOME:-~/.bear}/.env`).
 
 If unset, defaults to `~/wiki`.
 

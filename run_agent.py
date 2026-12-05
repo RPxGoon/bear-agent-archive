@@ -9,13 +9,13 @@
 # hermes_bootstrap must be the very first import (UTF-8 stdio on Windows; no-op on POSIX).
 try:
     import hermes_bootstrap
-except ModuleNotFoundError as exc:  # partial `hermes update` left the bootstrap unregistered
+except ModuleNotFoundError as exc:  # partial `bear update` left the bootstrap unregistered
     if exc.name != "hermes_bootstrap" and not "hermes_bootstrap".startswith(f"{exc.name}."):
         raise  # the bootstrap exists but cannot load: skipping it would skip PM activation
 
 import sys
 
-# `hermes-agent` runs this module without hermes_cli.main, which repairs a `hermes update` killed
+# `hermes-agent` runs this module without hermes_cli.main, which repairs a `bear update` killed
 # while git wrote the new tree; do it here, before importing anything else from the checkout.
 if "hermes_cli.main" not in sys.modules:
     from hermes_cli import _early_recovery
@@ -42,7 +42,7 @@ from hermes_cli._startup_fast import project_root_str
 
 
 def _launch_cwd_for_session(source: str) -> Optional[str]:
-    """cwd to stamp on a new session row (``hermes -c`` / ``--resume``), or None.
+    """cwd to stamp on a new session row (``bear -c`` / ``--resume``), or None.
 
     Only local CLI sessions record one: gateway/cron/remote backends (non-"local" ``TERMINAL_ENV``) have no
     stable host cwd for the agent's tools.
@@ -317,7 +317,7 @@ class AIAgent(
 
     def _session_row_model_config(self) -> Any:
         """``model_config`` for the lazily created session row: the init config plus a live /yolo toggled
-        before the first turn (``hermes --resume`` restores it)."""
+        before the first turn (``bear --resume`` restores it)."""
         from approval.yolo import with_session_yolo
         return with_session_yolo(self._session_init_model_config, self.session_id)
 
@@ -645,7 +645,7 @@ class AIAgent(
             "This is a known backend-side pattern that has affected ChatGPT "
             "Plus accounts intermittently. "
             "gpt-5.5 is also retired from Codex with ChatGPT sign-in: switch to `gpt-6.1-sol` "
-            "(`gpt-6-luna` on Free/Go plans) with `hermes model`, "
+            "(`gpt-6-luna` on Free/Go plans) with `bear model`, "
             "or to a different model/provider in your fallback chain. "
             "See hermes-agent#21444 for symptom history."
         )
@@ -1582,7 +1582,7 @@ def main(
 
     # One TLS authority: trust the OS store before any outbound call (bare
     # requests/urllib included) resolves a CA bundle — see agent/ssl_verify.py.
-    # The `hermes` CLI does this in hermes_cli.main; this console script
+    # The `bear` CLI does this in hermes_cli.main; this console script
     # bypasses it. Never raises.
     from agent.ssl_verify import install_truststore
 

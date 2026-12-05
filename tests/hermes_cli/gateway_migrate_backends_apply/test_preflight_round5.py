@@ -157,7 +157,7 @@ def test_a_launch_that_needs_its_working_directory_is_refused_when_it_cannot_be_
 
 
 def test_a_hermes_model_flag_is_not_python_module_mode(home):
-    """`hermes -m <model> dashboard` from an absolute entry point runs anywhere: not refused."""
+    """`bear -m <model> dashboard` from an absolute entry point runs anywhere: not refused."""
     host = FakeHost(home, supervisor="manual")
     host.argv = ["/opt/hermes/bin/hermes", "-m", "local-model", *_TAIL]
     host.process_cwd = lambda pid: None

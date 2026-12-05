@@ -1,4 +1,4 @@
-"""Dashboard user themes: parsing a theme file and discovering ``~/.hermes/dashboard-themes/``."""
+"""Dashboard user themes: parsing a theme file and discovering ``~/.bear/dashboard-themes/``."""
 
 import hermes_cli.web_server_dashboard as _web_server_dashboard
 
@@ -29,7 +29,7 @@ class TestNormaliseThemeDefinition:
 
 
 class TestDiscoverUserThemes:
-    """Tests for _discover_user_themes() — scans ~/.hermes/dashboard-themes/."""
+    """Tests for _discover_user_themes() — scans ~/.bear/dashboard-themes/."""
 
     def test_returns_empty_when_dir_missing(self, tmp_path, monkeypatch):
         monkeypatch.setenv("HERMES_HOME", str(tmp_path))

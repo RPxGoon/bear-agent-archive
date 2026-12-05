@@ -81,7 +81,7 @@ const OWN_PANE_VIEW: Partial<Record<ProviderView, true>> = { 'custom-endpoints':
 // Grouping key precedence:
 //   1. Backend `provider_label` / `provider` (from the unified provider catalog
 //      in hermes_cli/provider_catalog.py) — the SAME provider identity
-//      `hermes model` uses. This is authoritative: a provider tagged by the
+//      `bear model` uses. This is authoritative: a provider tagged by the
 //      backend always renders a card, even with no PROVIDER_GROUPS row.
 //   2. Desktop prefix match (`providerGroup`) — legacy fallback for provider
 //      env vars that predate the backend tagging.
@@ -507,9 +507,9 @@ function ConnectedProviderRow({
   const title = providerTitle(provider)
   const connectedEmail = connectedAccountEmail(provider)
   const Trail = provider.flow === 'external' ? Terminal : ChevronRight
-  // Hermes can clear this provider's creds via the API.
+  // Bear can clear this provider's creds via the API.
   const canDisconnect = provider.disconnectable ?? provider.flow !== 'external'
-  // External (CLI-managed) provider Hermes can't clear via the API, but ships a
+  // External (CLI-managed) provider Bear can't clear via the API, but ships a
   // command we can run in the embedded terminal (Electron shell only).
   const terminalDisconnect = !canDisconnect && Boolean(provider.disconnect_command) && canRunInTerminal()
   // An API-key-configured account is managed on the Keys page; an inherited
@@ -772,7 +772,7 @@ export function ProvidersSettings({
   const refreshOAuthProviders = oauth.refresh
 
   // External (CLI-managed) providers can't be cleared via the API by design —
-  // Hermes never deletes creds another tool owns behind a silent API call.
+  // Bear never deletes creds another tool owns behind a silent API call.
   // Instead we run the documented removal command in the embedded terminal so
   // the user sees exactly what executes, then return them to chat to watch it.
   async function handleTerminalDisconnect(provider: OAuthProvider) {

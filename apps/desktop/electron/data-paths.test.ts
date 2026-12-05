@@ -23,7 +23,7 @@ test('default data roots append the suffix literally on each platform', (): void
     const paths: typeof path = platform === 'win32' ? path.win32 : path.posix
     const home: string = platform === 'win32' ? 'C:\\Users\\test' : '/home/test'
     const local: string = paths.join(home, 'AppData', 'Local')
-    const userData: string = paths.join(home, 'app-data', 'Hermes')
+    const userData: string = paths.join(home, 'app-data', 'Bear')
     const base: string = platform === 'win32' ? paths.join(local, 'bear') : paths.join(home, '.bear')
 
     for (const suffix of ['', '-asdfasdf', 'magic-test', ' spaced ']) {
@@ -77,7 +77,7 @@ test('explicit homes and userData retain precedence, and suffixed Windows homes 
   )
 })
 
-test('a pre-rename hermes folder stays the default until the backend has moved it', (): void => {
+test('a pre-rename bear folder stays the default until the backend has moved it', (): void => {
   const home: string = '/home/test'
   const only = (...dirs: string[]) => (dir: string): boolean => dirs.includes(dir)
 

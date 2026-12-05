@@ -1,6 +1,6 @@
 /**
- * Transfer this agent into a Hermes Cloud agent: `hermes backup` on the source, stream the archive
- * chunk by chunk to the cloud agent, which restores it with `hermes import --keep-host` (it keeps
+ * Transfer this agent into a Hermes Cloud agent: `bear backup` on the source, stream the archive
+ * chunk by chunk to the cloud agent, which restores it with `bear import --keep-host` (it keeps
  * its own Nous Portal sign-in, model and provider, Hermes Cloud tools and scheduler).
  * Pure async over an injected `request`, so it is tested without Electron. Never opens a dialog.
  */
@@ -23,7 +23,7 @@ export interface ActionStatus {
   running: boolean
   /** A keep-host import's undo point once it has written it; still present if the import fails. */
   undo_archive?: null | string
-  /** The messaging platforms a transfer's restore switched off (`hermes import --messaging-off`). */
+  /** The messaging platforms a transfer's restore switched off (`bear import --messaging-off`). */
   messaging_off?: string[]
   /** Set when the restore finished but the agent's gateway did not start again. */
   gateway_down?: string
@@ -186,7 +186,7 @@ export function failureText(lines: string[]): string {
   return lines.slice(-3).join('\n')
 }
 
-/** `hermes backup` on `owner`; resolves to the archive path on that backend. */
+/** `bear backup` on `owner`; resolves to the archive path on that backend. */
 export async function runBackup(
   request: TransferRequestFn,
   owner: TransferEndpoint,

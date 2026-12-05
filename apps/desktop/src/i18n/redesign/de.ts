@@ -94,14 +94,14 @@ export const deRedesign: RedesignOverlay = {
   promptNotices: {
     desktopCommands: {
       configFooter:
-        'Ändere Einstellungen unter Einstellungen oder bearbeite config.yaml mit `hermes config edit` auf dem verbundenen Rechner.',
+        'Ändere Einstellungen unter Einstellungen oder bearbeite config.yaml mit `bear config edit` auf dem verbundenen Rechner.',
       saveLegacyRefused:
         'Nicht gespeichert: Bear auf diesem Rechner kann keine geschwärzte, benannte oder Nicht-JSON-Kopie exportieren. Aktualisiere Bear oder führe /save ohne Optionen aus, um rohes JSON auf dem verbundenen Rechner zu schreiben.',
       savedOnHost: (path: string) => `Auf dem verbundenen Rechner gespeichert: ${path}`,
       exportRemote:
-        '/export packt einen Agenten auf dem verbundenen Rechner, und das ist nicht dieser Rechner. Führe `hermes profile export` auf dem verbundenen Rechner aus.',
+        '/export packt einen Agenten auf dem verbundenen Rechner, und das ist nicht dieser Rechner. Führe `bear profile export` auf dem verbundenen Rechner aus.',
       importRemote:
-        '/import installiert einen Agenten auf dem verbundenen Rechner, und das ist nicht dieser Rechner. Führe `hermes profile import <archive>` auf dem verbundenen Rechner aus.',
+        '/import installiert einen Agenten auf dem verbundenen Rechner, und das ist nicht dieser Rechner. Führe `bear profile import <archive>` auf dem verbundenen Rechner aus.',
       historyHermes: 'Agent',
       checkpointsDisabled:
         'Checkpoints sind für diesen Chat nicht aktiviert (checkpoints.enabled in config.yaml setzen).',
@@ -118,7 +118,7 @@ export const deRedesign: RedesignOverlay = {
   },
   sendDiagnostics: {
     privacyNotice:
-      'Damit laden Sie ein Debug-Paket in den internen Nous-Speicher hoch (kein öffentliches Paste). Es enthält Systeminfos (Betriebssystem, Versionen, Provider, welche API-Keys konfiguriert sind – niemals die Keys selbst) sowie vollständige Logs des Agenten, des Hermes-Dienstes und der Desktop-App (bis zu 512 KB je Datei), die sehr wahrscheinlich Gesprächsinhalte, Tool-Ausgaben und Dateipfade enthalten. Geheimnisse werden vor dem Upload geschwärzt. Das Paket ist nur für Nous-Mitarbeitende und freigeschaltete Discord-Moderatoren einsehbar und wird nach 14 Tagen automatisch gelöscht.'
+      'Damit laden Sie ein Debug-Paket in den internen Nous-Speicher hoch (kein öffentliches Paste). Es enthält Systeminfos (Betriebssystem, Versionen, Provider, welche API-Keys konfiguriert sind – niemals die Keys selbst) sowie vollständige Logs des Agenten, des Bear-Dienstes und der Desktop-App (bis zu 512 KB je Datei), die sehr wahrscheinlich Gesprächsinhalte, Tool-Ausgaben und Dateipfade enthalten. Geheimnisse werden vor dem Upload geschwärzt. Das Paket ist nur für Nous-Mitarbeitende und freigeschaltete Discord-Moderatoren einsehbar und wird nach 14 Tagen automatisch gelöscht.'
   },
   keybinds: {
     categories: {
@@ -218,7 +218,7 @@ export const deRedesign: RedesignOverlay = {
     about: {
       channel: {
         heldBody: (v: string) =>
-          `Dieser Build ist neuer als das stabile Release ${v}, und deine Chats nutzen bereits seine Hermes-Laufzeit, die ${v} nicht öffnen kann. Bear bleibt bei diesem Build, bis ein neueres stabiles Release erscheint.`
+          `Dieser Build ist neuer als das stabile Release ${v}, und deine Chats nutzen bereits seine Bear-Laufzeit, die ${v} nicht öffnen kann. Bear bleibt bei diesem Build, bis ein neueres stabiles Release erscheint.`
       }
     },
     connections: {
@@ -252,7 +252,7 @@ export const deRedesign: RedesignOverlay = {
       unavailableTitle: 'Rechnereinstellungen nicht verfügbar',
       unavailableDesc: 'Die Desktop-IPC-Brücke stellt keine Rechnereinstellungen bereit.',
       webappHostDesc:
-        'Die Webapp läuft immer auf dem Rechner, der sie bereitstellt. Die gespeicherten Verbindungen unten sind die Liste dieses Rechners, geteilt mit der Hermes-Desktop-App; andere Rechner werden über diesen Rechner erreicht.',
+        'Die Webapp läuft immer auf dem Rechner, der sie bereitstellt. Die gespeicherten Verbindungen unten sind die Liste dieses Rechners, geteilt mit der Bear-Desktop-App; andere Rechner werden über diesen Rechner erreicht.',
       webappOauthPaste: {
         description:
           'Wenn der Anmelde-Tab auf einer Adresse endete, die nicht lädt (dieser Browser läuft nicht auf dem Rechner mit Bear), füge diese Adresse hier ein.'
@@ -312,7 +312,7 @@ export const deRedesign: RedesignOverlay = {
       testFailed: 'Verbindungstest zum Remote-Rechner fehlgeschlagen',
       applyFailed: 'Rechnereinstellungen konnten nicht angewendet werden',
       saveFailed: 'Rechnereinstellungen konnten nicht gespeichert werden',
-      webappHostTitle: 'Hermes-Rechner',
+      webappHostTitle: 'Bear-Rechner',
       envOverrideTitle: 'Diese Verbindung wurde durch den Start von Bear festgelegt.',
       cloudSignedInDesc:
         'Sie sind angemeldet. Wählen Sie unten einen Agenten; die Session wird automatisch aktualisiert.'
@@ -474,7 +474,7 @@ export const deRedesign: RedesignOverlay = {
     gatewayRunning: 'Messaging läuft',
     gatewayStopped: 'Messaging gestoppt',
     restartGateway: 'Bear neu starten',
-    gatewayRestartFailed: 'Hermes-Neustart fehlgeschlagen.',
+    gatewayRestartFailed: 'Bear-Neustart fehlgeschlagen.',
     sharedGatewayRestartTitle: 'Bear für alle Agenten neu starten?',
     sharedGatewayRestartDescription: bots => `Alle Agenten auf diesem Gerät verbinden sich neu: ${bots}`,
     sharedGatewayRestarted: count => `Bear neu gestartet (${count} ${count === 1 ? 'Agent' : 'Agenten'})`,
@@ -509,20 +509,20 @@ export const deRedesign: RedesignOverlay = {
     sharedListenerUrl: 'Erreichbar unter',
     hintGatewayStopped: 'Starten Sie Bear über die Statusleiste, um die Verbindung herzustellen.',
     gatewayStopped: 'Messaging gestoppt',
-    restartToApply: 'Diese Änderung wird nach einem Hermes-Neustart wirksam.',
-    restartToReconnect: 'Neue Zugangsdaten werden nach einem Hermes-Neustart wirksam.',
+    restartToApply: 'Diese Änderung wird nach einem Bear-Neustart wirksam.',
+    restartToReconnect: 'Neue Zugangsdaten werden nach einem Bear-Neustart wirksam.',
     appliedLive: 'Ohne Neustart von Bear angewendet.',
     connectingLive: 'Bear verbindet sich mit den neuen Zugangsdaten.',
     restartNeeded: 'Gespeichert. Starten Sie Bear neu, damit die neuen Einstellungen wirksam werden.',
     restartFailedManual:
-      'Hermes-Neustart fehlgeschlagen – starten Sie Bear manuell neu und prüfen Sie die Hermes-Logs.',
+      'Bear-Neustart fehlgeschlagen – starten Sie Bear manuell neu und prüfen Sie die Bear-Logs.',
     relayLink: {
       managedNote: (platform: string) =>
         `Team Gateway übernimmt auf dieser Instanz das Messaging, daher schaltet Bear die direkte ${platform}-Verbindung bei jedem Start ab. Um sie parallel zum Relay zu betreiben, setze GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in der Umgebung von Bear (eine direkte Verbindung verhindert das Herunterskalieren auf null und kann Nachrichten doppelt zustellen).`
     },
     telegramQr: {
       savedRestarting: 'Telegram gespeichert; Bear wird neu gestartet…',
-      savedRestartFailed: detail => `Telegram gespeichert; Hermes-Neustart fehlgeschlagen${detail}`
+      savedRestartFailed: detail => `Telegram gespeichert; Bear-Neustart fehlgeschlagen${detail}`
     },
     fieldCopy: {
       DISCORD_HOME_CHANNEL: {
@@ -540,7 +540,7 @@ export const deRedesign: RedesignOverlay = {
     restartNeeded:
       'Webhooks sind aktiviert, aber Bear braucht vor dem Onlinegehen des Empfängers noch einen Neustart.',
     restartGateway: 'Bear neu starten',
-    restartFailed: (detail: string) => `Hermes-Neustart fehlgeschlagen${detail}`,
+    restartFailed: (detail: string) => `Bear-Neustart fehlgeschlagen${detail}`,
     enabledRestarting: 'Webhooks aktiviert; Bear wird neu gestartet …'
   },
   profiles: {
@@ -557,7 +557,7 @@ export const deRedesign: RedesignOverlay = {
     failedImport: 'Agent konnte nicht importiert werden',
     failedExport: 'Agent konnte nicht exportiert werden',
     exportNeedsHost: name =>
-      `Der Browser kann kein Agentenarchiv speichern. Führe auf dem Rechner mit Bear aus: hermes profile export ${name}`,
+      `Der Browser kann kein Agentenarchiv speichern. Führe auf dem Rechner mit Bear aus: bear profile export ${name}`,
     allProfiles: 'Alle Agenten',
     showAllProfiles: 'Alle Agenten anzeigen',
     manageProfiles: 'Agenten verwalten…',
@@ -572,7 +572,7 @@ export const deRedesign: RedesignOverlay = {
     },
     remoteOverride: {
       description:
-        'Chats mit diesem Agenten laufen auf dem von Ihnen festgelegten Remote-Hermes statt auf diesem Computer.',
+        'Chats mit diesem Agenten laufen auf dem von Ihnen festgelegten Remote-Bear statt auf diesem Computer.',
       collisionWarning: (label: string) =>
         `Ein Rechner mit dem Namen “${label}” existiert bereits in den Einstellungen. Diese Agenten-Verbindung ist davon getrennt und ändert ihn nicht.`,
       confirmTitle: 'Diesen Agenten mit einem Remote-Rechner verbinden?',
@@ -757,7 +757,7 @@ export const deRedesign: RedesignOverlay = {
   },
   updates: {
     bundleOutOfSyncDesc:
-      'Die Hermes-Laufzeit wurde aktualisiert, die Desktop-App selbst ist aber noch ein älterer Build – neue Oberflächenfunktionen (wie der Agenten-Modus) fehlen, bis sie aktualisiert wird. Führen Sie das Update unten aus, um die App neu zu bauen. Falls das die Warnung nicht behebt, installieren Sie den neuesten Desktop-Installer neu.',
+      'Die Bear-Laufzeit wurde aktualisiert, die Desktop-App selbst ist aber noch ein älterer Build – neue Oberflächenfunktionen (wie der Agenten-Modus) fehlen, bis sie aktualisiert wird. Führen Sie das Update unten aus, um die App neu zu bauen. Falls das die Warnung nicht behebt, installieren Sie den neuesten Desktop-Installer neu.',
     applyStatus: {
       noReturn:
         'Das Backend kam nicht wieder online. Das Update wurde möglicherweise nicht abgeschlossen — prüfen Sie den Rechner, auf dem Bear läuft.'
@@ -874,7 +874,7 @@ export const deRedesign: RedesignOverlay = {
         'Die Freigabe ist abgelaufen — der Befehl wurde nicht ausgeführt. Bitten Sie den Agenten, es erneut zu versuchen, oder erhöhen Sie das Limit unter Einstellungen → Sicherheit → Freigabe-Timeout.',
       allowSession: 'Für diesen Chat erlauben',
       alwaysDescription: pattern =>
-        `Dies fügt das Muster „${pattern}“ Ihrer dauerhaften Zulassungsliste hinzu (~/.hermes/config.yaml). Der Agent fragt bei solchen Befehlen nicht mehr nach – weder in diesem noch in zukünftigen Chats.`
+        `Dies fügt das Muster „${pattern}“ Ihrer dauerhaften Zulassungsliste hinzu (~/.bear/config.yaml). Der Agent fragt bei solchen Befehlen nicht mehr nach – weder in diesem noch in zukünftigen Chats.`
     },
     clarify: {
       gatewayDisconnected: 'Bear ist nicht verbunden'
@@ -981,7 +981,7 @@ export const deRedesign: RedesignOverlay = {
   firstRun: {
     guide: {
       upgradeRequired:
-        'Bear auf diesem Rechner benötigt ein Update für die Einrichtung ohne Chat. Führen Sie auf dem Rechner hermes update aus, starten Sie Bear neu und versuchen Sie es erneut. Ihre Chats bleiben unverändert.'
+        'Bear auf diesem Rechner benötigt ein Update für die Einrichtung ohne Chat. Führen Sie auf dem Rechner bear update aus, starten Sie Bear neu und versuchen Sie es erneut. Ihre Chats bleiben unverändert.'
     },
     intro: {
       greeting: 'Hallo, ich bin Ihr Agent.'

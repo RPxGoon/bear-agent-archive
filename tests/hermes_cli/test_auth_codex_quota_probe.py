@@ -3,7 +3,7 @@
 Covers issue #43747 (externally-reset variant): Codex 429s persist a
 ``last_error_reset_at`` that can be days in the future, but the upstream
 window can reopen early (banked reset redeemed, plan upgrade, upstream
-reset).  Hermes must detect that and lift the stale local cooldown instead
+reset).  Bear must detect that and lift the stale local cooldown instead
 of refusing requests until re-auth.
 """
 
@@ -580,7 +580,7 @@ def test_pool_instances_probing_one_cooling_row_spend_its_refresh_token_once(tmp
     row at once. The pre-probe refresh spends a single-use token: it must run under the store lock and re-read
     the row, or every instance POSTs it and OpenAI answers ``refresh_token_reused`` (the login is lost).
 
-    A ``device_code`` row is the ``hermes auth`` singleton: the winner writes the renewed pair there too, and the
+    A ``device_code`` row is the ``bear auth`` singleton: the winner writes the renewed pair there too, and the
     other instances adopting it must keep the 429 cooldown, not treat a token rotation as a re-login."""
     import threading
 

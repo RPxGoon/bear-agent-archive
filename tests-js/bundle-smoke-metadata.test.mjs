@@ -246,7 +246,7 @@ test('verifyLinuxHeader and verifyLinuxMetadata enforce type-2 ELF arch, desktop
   }
   const desktop = [
     '[Desktop Entry]',
-    'Name=Hermes Agent Canary',
+    'Name=Bear Agent Canary',
     'Exec=AppRun --no-sandbox %U',
     `StartupWMClass=${expected.appId}`,
     `X-AppImage-Version=${version}`,

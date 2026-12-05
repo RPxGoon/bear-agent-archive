@@ -172,7 +172,7 @@ def test_doctor_reports_selected_import_tree_not_interpreter_prefix(tmp_path, mo
 
 @pytest.mark.platforms("posix")
 @pytest.mark.parametrize("method, remedy", [
-    ("git", "hermes pm repair"), ("nix", "Nix"), ("docker", "docker pull"), ("apt", "pkg upgrade"),
+    ("git", "bear pm repair"), ("nix", "Nix"), ("docker", "docker pull"), ("apt", "pkg upgrade"),
 ])
 def test_remedies_and_launcher_repairs_respect_install_owner(tmp_path, monkeypatch, capsys, method, remedy):
     project, _home, command = _tree(tmp_path, monkeypatch)
@@ -195,7 +195,7 @@ def test_remedies_and_launcher_repairs_respect_install_owner(tmp_path, monkeypat
         assert command.is_symlink() and command.resolve() == entry
     else:
         assert not command.exists()
-        assert "hermes pm repair" not in out
+        assert "bear pm repair" not in out
 
 
 def _bundled_tree(tmp_path, monkeypatch, *, app_dir: Path | None = None, cli_name: str = "hermes",
@@ -204,7 +204,7 @@ def _bundled_tree(tmp_path, monkeypatch, *, app_dir: Path | None = None, cli_nam
     home.mkdir(exist_ok=True)
     user_home = tmp_path / "user"
     user_home.mkdir(exist_ok=True)
-    payload_root = (app_dir or (tmp_path / "Applications" / "Hermes Agent Canary.app" / "Contents" / "Resources")) / "agent-payload"
+    payload_root = (app_dir or (tmp_path / "Applications" / "Bear Agent Canary.app" / "Contents" / "Resources")) / "agent-payload"
     project = payload_root / "hermes-agent"
     project.mkdir(parents=True)
     (project / "hermes").write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
@@ -410,7 +410,7 @@ sys.exit(doctor.run_doctor(Namespace(fix=False)))
 
 
 def _doctor_after_startup(project: Path, inherited: str, tools: Path) -> subprocess.CompletedProcess:
-    """Doctor's command check in a child that boots like `hermes doctor`: real activation first."""
+    """Doctor's command check in a child that boots like `bear doctor`: real activation first."""
     repo = Path(__file__).resolve().parents[2]
     # The payload venv stands in for the bundle's own dependencies.
     (site_packages(project.parent / "venv") / "test-deps.pth").write_text(
@@ -425,7 +425,7 @@ def _doctor_after_startup(project: Path, inherited: str, tools: Path) -> subproc
 @pytest.mark.parametrize("inherited, rc", [
     ("system", 1),  # startup's own <payload>/bin must not hide the missing ~/.local/bin
     ("payload_bin", 0),  # the user put the bundle's bin dir on PATH themselves
-    ("other_link", 0),  # another PATH dir links to the launcher; the venv's own hermes must not shadow it
+    ("other_link", 0),  # another PATH dir links to the launcher; the venv's own bear must not shadow it
 ])
 def test_path_check_judges_the_path_doctor_inherited(tmp_path, monkeypatch, inherited, rc):
     project, launcher, link_dir = _bundled_tree(tmp_path, monkeypatch, on_path=False)
@@ -489,7 +489,7 @@ def test_command_installation_path_check_respects_zdotdir_and_configured_rc(tmp_
     assert f"{zdotdir}/.zprofile" in out_missing
 
     (zdotdir / ".zprofile").write_text(
-        '# Hermes Agent command\n'
+        '# Bear Agent command\n'
         'case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac\n',
         encoding="utf-8",
     )
@@ -670,7 +670,7 @@ def test_command_installation_path_check_accepts_trailing_slash_or_other_path_sy
 def test_path_check_ignores_a_path_only_the_hermes_env_file_sets(tmp_path, monkeypatch, capsys):
     _project, launcher, link_dir = _bundled_tree(tmp_path, monkeypatch, on_path=False)
     (link_dir / "hermes").symlink_to(launcher)
-    # A process whose startup put nothing in front of PATH, then loaded ~/.hermes/.env as main.py does.
+    # A process whose startup put nothing in front of PATH, then loaded ~/.bear/.env as main.py does.
     monkeypatch.setattr(environments, "_inherited_path", None)
     monkeypatch.setattr(env_loader, "_DOTENV_PUBLISHED", {})
     env_file = Path(os.environ["HERMES_HOME"]) / ".env"
@@ -678,7 +678,7 @@ def test_path_check_ignores_a_path_only_the_hermes_env_file_sets(tmp_path, monke
     env_loader.load_hermes_dotenv(hermes_home=env_file.parent, load_external_secrets=False)
     assert os.environ["PATH"].split(os.pathsep)[0] == str(link_dir)
 
-    # Hermes's own processes see the .env PATH; a new terminal never reads that file.
+    # Bear's own processes see the .env PATH; a new terminal never reads that file.
     assert doctor.run_doctor(Namespace(fix=False)) == 1
 
     assert "~/.local/bin is not on your PATH" in capsys.readouterr().out
@@ -730,7 +730,7 @@ def test_source_install_warns_when_local_bin_missing_from_path_even_when_launche
     assert "~/.local/bin is not on your PATH" in out
 
     (tmp_path / ".bashrc").write_text(
-        '# Hermes Agent command\n'
+        '# Bear Agent command\n'
         'case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac\n',
         encoding="utf-8",
     )

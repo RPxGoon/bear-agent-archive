@@ -13,11 +13,11 @@
 # re-exec and continue directly.
 #
 # Routing:
-#   no args                       → exec `hermes` (the default)
+#   no args                       → exec `bear` (the default)
 #   first arg is an executable    → exec it directly (sleep, bash, sh, …)
 #   first arg is anything else    → exec `hermes <args>` (subcommand passthrough)
 #
-# Drop to hermes via s6-setuidgid, but skip it when already non-root.
+# Drop to bear via s6-setuidgid, but skip it when already non-root.
 set -e
 
 if [ -z "${HERMES_MAIN_WRAPPER_ENV_READY:-}" ] && \
@@ -34,7 +34,7 @@ drop() { [ "$(id -u)" = 0 ] && set -- s6-setuidgid hermes "$@"; exec "$@"; }
 # Mirror the guard in stage2-hook.sh (cont-init). This is the surface the
 # user actually sees in `docker run` output: when the container is pinned to
 # an arbitrary non-root, non-hermes UID, the bootstrap was skipped and the
-# baked image dirs (owned by the hermes build UID) are unwritable, so fail
+# baked image dirs (owned by the bear build UID) are unwritable, so fail
 # fast here with actionable guidance rather than crashing on `cd`/EACCES
 # further down. See stage2-hook.sh for the full rationale.
 cur_uid="$(id -u)"
@@ -59,7 +59,7 @@ EOF
 fi
 
 # HOME comes through with-contenv as /root (the /init context). Override
-# to the hermes user's home before dropping privileges so libraries that
+# to the bear user's home before dropping privileges so libraries that
 # resolve paths via $HOME (e.g. discord lockfile under XDG_STATE_HOME)
 # don't try to write to /root.
 export HOME=/opt/data
@@ -72,7 +72,7 @@ _hermes_orig_cwd="${HERMES_ORIG_CWD:-$PWD}"
 cd /opt/data
 
 # Restore the original working directory before handing off to
-# the user's command so `hermes chat` starts in the Docker -w
+# the user's command so `bear chat` starts in the Docker -w
 # directory, not /opt/data.
 cd "$_hermes_orig_cwd"
 
@@ -80,7 +80,7 @@ if [ $# -eq 0 ]; then
     drop hermes
 fi
 
-# A leading flag is a hermes global option (`-p <profile> gateway run`), never an executable:
+# A leading flag is a bear global option (`-p <profile> gateway run`), never an executable:
 # `command -v -p` parses -p as an option to `command` itself and succeeds, so the wrapper exec'd
 # "-p" and the container restart-looped.
 case "$1" in
@@ -93,5 +93,5 @@ case "$1" in
         ;;
 esac
 
-# Hermes subcommand pass-through.
+# Bear subcommand pass-through.
 drop hermes "$@"

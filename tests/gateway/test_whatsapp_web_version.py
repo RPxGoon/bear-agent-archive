@@ -130,7 +130,7 @@ def test_pairing_reads_the_pin_the_gateway_bridge_gets_for_every_layout(tmp_path
 
 @pytest.mark.parametrize("value", ["٢.٣٠٠٠.١٢٣", "2.3000.4294967296", [2.3, 1, 0], [2, 3000, True], "2.3000"])
 def test_cli_pairing_refuses_a_pin_the_bridge_would_refuse_before_clearing_the_session(tmp_path, monkeypatch, value):
-    """bridge.js accepts only three ASCII uint32 parts; Python must refuse the rest BEFORE `hermes whatsapp`
+    """bridge.js accepts only three ASCII uint32 parts; Python must refuse the rest BEFORE `bear whatsapp`
     offers to clear the linked session, or the session is gone and the bridge then refuses the pin."""
     import json
     import subprocess

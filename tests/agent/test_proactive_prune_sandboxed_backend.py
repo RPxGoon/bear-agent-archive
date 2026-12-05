@@ -16,8 +16,8 @@ _BODY = "original body " * 200
 
 @pytest.mark.parametrize(("backend", "visible_root"), [
     ("docker", "/root/.hermes/cache/pruned/"), ("modal", "/root/.hermes/cache/pruned/"),
-    ("ssh", "~/.hermes/cache/pruned/"), ("daytona", "~/.hermes/cache/pruned/"),
-    ("vercel_sandbox", "~/.hermes/cache/pruned/")])
+    ("ssh", "~/.bear/cache/pruned/"), ("daytona", "~/.bear/cache/pruned/"),
+    ("vercel_sandbox", "~/.bear/cache/pruned/")])
 def test_publishing_backend_archives_and_names_the_sandbox_path(tmp_path, monkeypatch, backend, visible_root):
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
     monkeypatch.setenv("TERMINAL_ENV", backend)
@@ -99,7 +99,7 @@ def test_read_file_pushes_a_synced_backend_before_opening_an_archive(tmp_path, m
 
 
 def test_sandbox_archive_is_read_at_the_path_the_sandbox_names(tmp_path, monkeypatch):
-    """On daytona the stub names ``~/.hermes/...``: the sandbox's ``~``, not the host's. The byte read must get that
+    """On daytona the stub names ``~/.bear/...``: the sandbox's ``~``, not the host's. The byte read must get that
     path, or a one-line JSON archive falls through to the ordinary reader and comes back cut at the per-line cap."""
     import base64
     import json
@@ -116,7 +116,7 @@ def test_sandbox_archive_is_read_at_the_path_the_sandbox_names(tmp_path, monkeyp
     archived = write_pruned_original(body, "s1", "terminal", "call_1")
     assert archived is not None
     host_path, stub_path = archived
-    assert stub_path.startswith("~/.hermes/")
+    assert stub_path.startswith("~/.bear/")
     raw = open(host_path, "rb").read()
     requested = []
 

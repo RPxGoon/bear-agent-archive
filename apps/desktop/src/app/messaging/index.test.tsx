@@ -319,7 +319,7 @@ describe('MessagingView setup-guide link', () => {
   })
 
   it('opens a real docs URL through the validated external opener', async () => {
-    const docsUrl = 'https://hermes-agent.nousresearch.com/docs/user-guide/messaging/teams'
+    const docsUrl = 'https://github.com/RPxGoon/bear-agent/blob/main/website/docs/user-guide/messaging/teams.md'
     getMessagingPlatforms.mockResolvedValue({ platforms: [platform({ docs_url: docsUrl })] })
 
     await renderMessaging()
@@ -709,7 +709,7 @@ describe('MessagingView catalog platforms', () => {
     blocked: '',
     blocked_reason: '',
     disclosure: 'Messages travel between QQ servers and your gateway.',
-    install_command: 'hermes plugins install qqbot',
+    install_command: 'bear plugins install qqbot',
     name: 'qqbot',
     summary: 'QQ Bot messaging platform.',
     title: 'qqbot'
@@ -836,7 +836,7 @@ describe('MessagingView catalog platforms', () => {
     await renderMessaging()
     fireEvent.click(await screen.findByRole('button', { name: /qqbot.*Official/i }))
     expect(await screen.findByText(/security\.allow_lazy_installs/)).toBeTruthy()
-    expect(screen.getByText('hermes plugins install qqbot')).toBeTruthy()
+    expect(screen.getByText('bear plugins install qqbot')).toBeTruthy()
     expect(screen.queryByRole('button', { name: /^Install$/ })).toBeNull()
   })
 })

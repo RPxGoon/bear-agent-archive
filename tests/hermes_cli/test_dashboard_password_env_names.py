@@ -1,4 +1,4 @@
-"""``hermes dashboard password`` looks an override up in a ``.env`` by its exact name. On Linux and macOS a
+"""``bear dashboard password`` looks an override up in a ``.env`` by its exact name. On Linux and macOS a
 ``hermes_dashboard_basic_auth_password`` line is another variable, which the provider never reads, so it
 stays where it is and nothing is refused for it. On Windows environment names ignore case, so the same line
 is HERMES_DASHBOARD_BASIC_AUTH_PASSWORD there and would override the new password: the command refuses,

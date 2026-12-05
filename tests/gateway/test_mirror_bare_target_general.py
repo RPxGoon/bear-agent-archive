@@ -1,6 +1,6 @@
 """A bare (thread-less) group target mirrors into the General room, not the newest room.
 
-Reported on a live install, 2026-10-17 (reproduced 2×): ``hermes send -t telegram:<group> ...``
+Reported on a live install, 2026-10-17 (reproduced 2×): ``bear send -t telegram:<group> ...``
 (a bare target = the chat's General room, thread 1) delivered fine, but its delivery-mirror
 landed in the NEWEST-STARTED live thread session of the chat — thread 95 — instead of the
 General session (thread 1). The General agent then never saw the outgoing ask in context, so

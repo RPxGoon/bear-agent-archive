@@ -1,7 +1,7 @@
-"""``hermes gateway migrate --backends --apply / --restore / --status``: move this home from the old
-``hermes dashboard`` / ``hermes serve`` backend to the gateway's Webapp on the same address.
+"""``bear gateway migrate --backends --apply / --restore / --status``: move this home from the old
+``bear dashboard`` / ``bear serve`` backend to the gateway's Webapp on the same address.
 
-Shape copied from ``hermes gateway migrate --multiplex`` (``gateway_migrate.py``): plan + preflight that
+Shape copied from ``bear gateway migrate --multiplex`` (``gateway_migrate.py``): plan + preflight that
 change nothing, a manifest written before the first change, apply, verify, and a compensator that puts
 everything back. The manifest (``backend_migration.json`` in the home) is the single record of the
 host's prior state and of where a run got to (``step``); ``--status`` reads it, ``--restore`` undoes a
@@ -362,7 +362,7 @@ def _apply_steps(run: Run, plan: BackendPlan, *, force_interrupt: bool) -> float
     run.step("manifest", "done")
     run.step("webapp_bundle")
     if plan.bundle_missing:
-        print("→ Building the Webapp bundle (hermes webapp --build-only)...")
+        print("→ Building the Webapp bundle (bear webapp --build-only)...")
         host.build_bundle()
         if (reason := host.bundle_missing()) is not None:
             raise StepFailed(f"the Webapp bundle is still missing after the build: {reason}")
@@ -587,7 +587,7 @@ def apply(host, plan: BackendPlan, *, detached: bool = False, force_interrupt: b
         else:
             print(f"✗ Nothing changed: {missing} (pid {plan.rec.get('pid')}), so a rollback could not start it "
                   f"again as it ran. Check that this user can read the environment and working directory of pid "
-                  f"{plan.rec.get('pid')} (or start it with an absolute `hermes` command), then re-run.")
+                  f"{plan.rec.get('pid')} (or start it with an absolute `bear` command), then re-run.")
         if detached:
             record_refusal(host, mode="apply", reason=missing, exit_code=EXIT_BLOCKED)
         return EXIT_BLOCKED
@@ -678,7 +678,7 @@ def _put_back(home: Path, m: dict, key: str, name: str) -> None:
     """Write ``home/name`` back from its backup, checked immediately before the write: only while it is
     exactly as this migration wrote it and the backup can be read. Otherwise nothing is written (the
     caller keeps the old backend down and prints the manual steps). ``.env`` is checked and written under
-    the ``.env`` write lock Hermes' own writers take, as the apply's write is."""
+    the ``.env`` write lock Bear's own writers take, as the apply's write is."""
     from hermes_cli.config import _env_write_lock
     with _env_write_lock(Path(home) / name) if name == ".env" else contextlib.nullcontext():
         _put_back_checked(home, m, key, name)
@@ -731,15 +731,15 @@ def _replayed_multiplex_write(data: bytes) -> Optional[str]:
     """sha256 of *data* after the gateway's ``gateway.multiplex_profiles: true`` write, else None.
 
     The gateway's own writer (``gateway_migrate.set_multiplex_flag``) on a copy in a fresh temporary
-    directory, published with ``atomic_config_replace`` instead of ``_write_user_config`` (no Hermes-home
-    skeleton or metrics side effects): nothing is created in any Hermes home. A copy that cannot be read,
+    directory, published with ``atomic_config_replace`` instead of ``_write_user_config`` (no Bear-home
+    skeleton or metrics side effects): nothing is created in any Bear home. A copy that cannot be read,
     parsed or written proves nothing (None)."""
     try:
         with tempfile.TemporaryDirectory(prefix="hermes-multiplex-replay-") as scratch:
             copy = Path(scratch) / "config.yaml"
             copy.write_bytes(data)
             set_multiplex_flag(copy, True, atomic_config_replace)
-            return hashlib.sha256(copy.read_bytes()).hexdigest()  # config-reader: ok — a private scratch copy, no Hermes home's config
+            return hashlib.sha256(copy.read_bytes()).hexdigest()  # config-reader: ok — a private scratch copy, no Bear home's config
     except (OSError, RuntimeError, ValueError, TypeError):  # a refused read or write, an unwritable copy
         logger.debug("could not replay the gateway's multiplex write", exc_info=True)
         return None
@@ -821,7 +821,7 @@ def _relative_path(word: str) -> bool:
 def _launch_needs_cwd(argv: list) -> Optional[str]:
     """What in *argv* depends on the working directory it was started in, else None: a relative launcher
     path, or after a Python interpreter ``-m`` (module mode imports from it) or a relative script. A word
-    after a non-Python launcher (``hermes -m MODEL``) is that program's own option; after ``-c`` the words
+    after a non-Python launcher (``bear -m MODEL``) is that program's own option; after ``-c`` the words
     are the inline code's arguments (code that itself uses the working directory is not detected)."""
     from hermes_cli.gateway_migrate_backends_plan import _PYTHON_EXE, _SHORT_C_CLUSTER
     if _relative_path(str(argv[0])):
@@ -1268,11 +1268,11 @@ def _manual_close_step(m: dict, hermes: str, raw_home: Optional[str]) -> str:
 
 def _manual_rollback_steps(m: dict, *, home: Optional[Path] = None) -> list[str]:
     """The numbered-by-the-caller steps that finish a rollback by hand, from the recorded state. Every
-    ``hermes`` command names this run's profile (``hermes -p NAME``), so it acts on this home."""
+    ``bear`` command names this run's profile (``bear -p NAME``), so it acts on this home."""
     from hermes_cli.gateway_migrate_backends_plan import hermes_command
     rec = m["old_backend"]
     raw_home = m.get("home") or (str(home) if home is not None else None)
-    home_text = raw_home or "the Hermes home"
+    home_text = raw_home or "the Bear home"
     hermes = hermes_command(raw_home, powershell=os.name == 'nt')
     steps = [f"{hermes} gateway stop", *(_file_step(m, home_text, key, name) for key, name in _RESTORED_FILES)]
     if not m["gateway"]["installed"]:
@@ -1642,12 +1642,12 @@ def _gateway_service_blockers(host, plan: BackendPlan) -> None:
     from hermes_cli.gateway_migrate_backends_plan import hermes_command
     if (other := host.foreign_gateway_home()) is not None:
         unit = (plan.gateway or {}).get("unit") or "the gateway service"
-        plan.blockers.append(f"{unit} belongs to another Hermes home (it runs HERMES_HOME={other}): the move "
+        plan.blockers.append(f"{unit} belongs to another Bear home (it runs HERMES_HOME={other}): the move "
                              f"would restart, stop or remove that home's gateway. Run the migration from that "
                              f"home, or remove its service there first, then run this again. Nothing changed.")
     # An automatic move replaces the legacy units it can (plan._legacy, which blocks on the others).
     if host.legacy_gateway_units() and not (plan.rec and (plan.legacy_units or any("legacy" in b for b in plan.blockers))):
-        plan.blockers.append("A legacy Hermes gateway unit (hermes.service) is installed: installing the gateway "
+        plan.blockers.append("A legacy Bear gateway unit (hermes.service) is installed: installing the gateway "
                              "would stop, disable and delete it, and a rollback or --restore could not bring it "
                              f"back. Run `{hermes_command(host.home, powershell=os.name == 'nt')} gateway "
                              "migrate-legacy` first, then run this again. Nothing changed.")

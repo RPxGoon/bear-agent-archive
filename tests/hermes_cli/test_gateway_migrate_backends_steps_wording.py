@@ -1,10 +1,10 @@
-"""The printed by-hand steps match what ``hermes gateway status`` and ``hermes webapp --status`` print.
+"""The printed by-hand steps match what ``bear gateway status`` and ``bear webapp --status`` print.
 
 The branch step reads "# then by what it prints: 'A' or 'B' -> install; ... -> start; ... -> restart".
 Each case runs the real status function with controlled inputs on the host it belongs to (systemd on
 Linux, launchd on macOS, the Windows service on Windows), captures its output, and checks that the
 first group of the step whose quoted line appears there names the right command. The functions are the
-systemd and launchd service status, the no-service and by-hand paths of ``hermes gateway status``, and
+systemd and launchd service status, the no-service and by-hand paths of ``bear gateway status``, and
 the Windows service status. The closing ``webapp --status`` runs while a just-started gateway may still
 be binding, so the step before it quotes what ``webapp --status`` prints then (captured the same way)
 and says to wait and run it again.
@@ -24,11 +24,11 @@ from hermes_cli import gateway_migrate_backends_windows as win
 
 @pytest.fixture(autouse=True)
 def _standard_root(monkeypatch):
-    """The homes here stand for the user's standard Hermes root, so steps say `hermes -p NAME`; the root
+    """The homes here stand for the user's standard Bear root, so steps say `bear -p NAME`; the root
     pin for any other root is tested in test_gateway_migrate_backends_root_pin.py."""
     monkeypatch.setattr("hermes_cli.gateway_migrate_backends_plan._is_standard_root", lambda root: True)
 
-_H = "hermes -p work"
+_H = "bear -p work"
 
 
 def _groups(steps: list[str]) -> list[tuple[list[str], str]]:
@@ -36,7 +36,7 @@ def _groups(steps: list[str]) -> list[tuple[list[str], str]]:
     (line,) = [s for s in steps if s.startswith("# then by what it prints")]
     groups = []
     # Each alternative starts with a quoted status line, so "; '" separates them even when a command pins
-    # HERMES_HOME for PowerShell ("$env:HERMES_HOME='…'; hermes -p NAME …").
+    # HERMES_HOME for PowerShell ("$env:HERMES_HOME='…'; bear -p NAME …").
     for part in re.split(r";\s*(?=')", line.split(":", 1)[1]):
         quoted, _, command = part.partition(" -> ")
         groups.append((re.findall(r"'([^']+)'", quoted), command.strip()))
@@ -53,7 +53,7 @@ def _system_unit_steps():
 
 
 def _windows_steps():
-    item = SimpleNamespace(supervisor="scheduled-task", unit="Hermes Dashboard", unit_path=None, pid=11)
+    item = SimpleNamespace(supervisor="scheduled-task", unit="Bear Dashboard", unit_path=None, pid=11)
     return win.manual_steps("127.0.0.1", 9119, item, home="/home/u/.hermes/profiles/work")
 
 
@@ -107,16 +107,16 @@ def _no_service(monkeypatch, pids: list[int]):
 
 
 def _windows(monkeypatch, tmp_path, installed: str | None, pids: list[int]):
-    """The whole of `hermes gateway status` on Windows: the service ladder in ``_cmd_status`` picks
+    """The whole of `bear gateway status` on Windows: the service ladder in ``_cmd_status`` picks
     ``gateway_windows.status()`` only when a Scheduled Task or Startup entry exists. Only the machine's
     state is set here (task, Startup entry, gateway pids); the host checks are the real ones."""
     from hermes_cli import gateway as gw
     from hermes_cli import gateway_windows as gwin
-    entry = tmp_path / "Hermes Gateway.lnk"
+    entry = tmp_path / "Bear Gateway.lnk"
     entry.write_text("", encoding="utf-8")
     for name in ("_print_start_attestation_warning", "_print_scheduled_task_drift"):
         monkeypatch.setattr(gwin, name, lambda *a, **k: None)
-    monkeypatch.setattr(gwin, "get_task_name", lambda: "Hermes Gateway")
+    monkeypatch.setattr(gwin, "get_task_name", lambda: "Bear Gateway")
     monkeypatch.setattr(gwin, "is_task_registered", lambda: installed == "task")
     monkeypatch.setattr(gwin, "is_startup_entry_installed", lambda: installed == "startup")
     monkeypatch.setattr(gwin, "get_startup_entry_path", lambda: entry)
@@ -135,7 +135,7 @@ def _windows(monkeypatch, tmp_path, installed: str | None, pids: list[int]):
 def _assert_posix_branch(capsys, call, verb: str) -> None:
     printed = _printed(capsys, call)
     steps = _system_unit_steps()
-    assert "not installed ->" not in "\n".join(steps)  # `hermes gateway status` never prints that there
+    assert "not installed ->" not in "\n".join(steps)  # `bear gateway status` never prints that there
     assert _command_for(steps, printed) == f"{_H} gateway {verb}", printed
 
 

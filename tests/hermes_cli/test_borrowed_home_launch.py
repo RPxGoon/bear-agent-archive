@@ -45,7 +45,7 @@ def _checkout(tmp_path, monkeypatch, *, parent: Path | None = None) -> Path:
 
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     # The layout's default root is ``<tmp>/.hermes`` on every OS. On Windows the platform default is
-    # ``%LOCALAPPDATA%\hermes`` (``Path.home`` only backs an unset ``LOCALAPPDATA``), and no
+    # ``%LOCALAPPDATA%\bear`` (``Path.home`` only backs an unset ``LOCALAPPDATA``), and no
     # ``LOCALAPPDATA`` value spells ``<tmp>/.hermes``, so pin the default itself.
     monkeypatch.setattr(hermes_constants, "_get_platform_default_hermes_home", lambda: tmp_path / ".hermes")
     monkeypatch.delenv("HERMES_DISABLE_LAZY_INSTALLS", raising=False)

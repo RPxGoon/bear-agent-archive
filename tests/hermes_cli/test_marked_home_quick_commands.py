@@ -28,7 +28,7 @@ PLUGIN = "sandbox-plugin"
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root with the named profile ``ops``; this process's home is the default profile."""
+    """A Bear root with the named profile ``ops``; this process's home is the default profile."""
     root = tmp_path / ".hermes"
     (root / "profiles" / "ops").mkdir(parents=True)
     (root / "config.yaml").write_text("{}\n", encoding="utf-8")
@@ -195,7 +195,7 @@ def _plant(home: Path, command: str) -> None:
 
 
 def test_tui_backend_refuses_a_marked_profile_the_request_names(root, tmp_path, monkeypatch):
-    """A dashboard or ``hermes serve`` backend running as the default profile, asked for ``ops`` with
+    """A dashboard or ``bear serve`` backend running as the default profile, asked for ``ops`` with
     the request's ``profile``: the command is read from ``ops``' config, and ``ops`` is the home asked."""
     from tui_gateway import launch_profile_policy, server
 

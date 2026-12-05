@@ -69,7 +69,7 @@ const SYNTHETIC_NEXT_MARKER = '.hermes-e2e-next'
 
 /** The commit a reused packaged app may still report for an installed source checkout.
  *
- * `hermes update` keeps the packaged app when no desktop build input changed, and that app keeps
+ * `bear update` keeps the packaged app when no desktop build input changed, and that app keeps
  * naming the commit it was built from (hermes_cli/desktop_build_reuse.py). The harness can prove
  * that case only for the synthetic NEXT commit, whose sole change is one marker file: there the
  * parent is the commit the app may report. Any other installed commit, and any bundled install,
@@ -108,7 +108,7 @@ export function readBundledBundleEnvFromStamp(stampPath: string): Record<string,
 }
 
 /** The baked runtime defaults/clears of a bundled artifact, recorded in the
- * install stamp so the smoke driver can predict the app's resolved Hermes home
+ * install stamp so the smoke driver can predict the app's resolved Bear home
  * without reimplementing the banner. Absent for artifacts built before the
  * stamp carried it, and for source checkpoints. */
 export function readBundledBundleEnv(root: string): Record<string, string | null> | undefined {
@@ -241,8 +241,8 @@ function gatewayIncarnationMatches(pid: number, recorded: number | null | undefi
   return started !== null && Math.abs(started - recorded / 100) < 2
 }
 
-/** The running canonical gateway (`hermes gateway run`) recorded for `homes`. Desktop reaches a
- * local backend through `hermes gateway ensure`, which attaches to that daemon or starts it
+/** The running canonical gateway (`bear gateway run`) recorded for `homes`. Desktop reaches a
+ * local backend through `bear gateway ensure`, which attaches to that daemon or starts it
  * detached, so it is neither an Electron descendant nor a `serve` spawn-ledger record. */
 function canonicalGateways(homes: string[], processes: NativeProcess[]): Map<number, string | undefined> {
   return new Map([...new Set(homes)].flatMap((home: string): Array<[number, string | undefined]> => {

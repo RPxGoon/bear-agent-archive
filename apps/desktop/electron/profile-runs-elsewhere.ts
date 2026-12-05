@@ -1,6 +1,6 @@
 // Core's host-only marker for a profile a plugin runs somewhere other than this
 // host's backend (for example in a sandbox behind the plugin's launcher). One
-// file per profile: `<hermes root>/profiles_run_elsewhere/<profile>.json`, whose
+// file per profile: `<bear root>/profiles_run_elsewhere/<profile>.json`, whose
 // presence is the marker and whose `{"plugin": "<id>"}` only names the owner
 // (`hermes_cli/profiles_run_elsewhere.py`).
 //
@@ -89,6 +89,6 @@ export function assertProfileMayRunLocally(hermesRoot: string, profile: null | s
   const runner = marker.plugin ? `runs through the ${marker.plugin} plugin` : 'runs through a plugin'
 
   throw new Error(
-    `Profile "${name}" ${runner}, but this app has no connection to it. Hermes won't start it on this computer.`
+    `Profile "${name}" ${runner}, but this app has no connection to it. Bear won't start it on this computer.`
   )
 }

@@ -217,7 +217,7 @@ test('findRunningGatewayProfiles returns [] when no pid files exist', () => {
 })
 
 test('findRunningGatewayProfiles drops stale (non-hermes) recycled PIDs', () => {
-  // Two profiles have pid files, but only coder's pid is a live hermes process.
+  // Two profiles have pid files, but only coder's pid is a live bear process.
   // The recycled PID at 5678 belongs to an unrelated process (e.g. Chrome).
   const fs = makeFs({
     '/home/u/.hermes/profiles/coder/gateway.pid': { content: '{"pid":1234}' },
@@ -468,7 +468,7 @@ test('migrateActiveProfileIfMissing writes heuristic choice with _migrated=true'
 test('migrateActiveProfileIfMissing is a no-op for single-profile (default-only) installs', () => {
   // No heuristic candidate can beat 'default', so the orchestrator must NOT
   // write a file — preserves legacy launch behavior for the 99% case.
-  // Production default DB is ~/.hermes/state.db, not profiles/default/state.db.
+  // Production default DB is ~/.bear/state.db, not profiles/default/state.db.
   let written: unknown = null
 
   const fs = makeFs({
@@ -524,7 +524,7 @@ test('migrateActiveProfileIfMissing prefers a single running gateway over heuris
 })
 
 // ---------------------------------------------------------------------------
-// Production layout: default is ~/.hermes, not ~/.hermes/profiles/default
+// Production layout: default is ~/.bear, not ~/.bear/profiles/default
 // ---------------------------------------------------------------------------
 
 test('profileStateDbPath puts default at hermesHome, named under profilesRoot', () => {
@@ -570,7 +570,7 @@ test('findRunningGatewayProfiles sees default gateway.pid at hermesHome', () => 
 
 test('migrateActiveProfileIfMissing does not pin a tiny named profile over a large default DB', () => {
   // Regression for #100576: first-boot after update listed only
-  // ~/.hermes/profiles/<name>, never scored ~/.hermes/state.db, and wrote
+  // ~/.bear/profiles/<name>, never scored ~/.bear/state.db, and wrote
   // { profile: named, _migrated: true }.
   let written: unknown = null
 

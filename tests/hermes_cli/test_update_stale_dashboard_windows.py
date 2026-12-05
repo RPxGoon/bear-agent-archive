@@ -1,4 +1,4 @@
-"""Windows relaunch of the backends ``hermes update`` stops.
+"""Windows relaunch of the backends ``bear update`` stops.
 
 Windows has no systemd or launchd owner to restart a stopped backend, so the update brings each one
 back from its own argv and reports the ones it does not. Every test here needs the interpreter to be
@@ -68,7 +68,7 @@ class TestWindowsRelaunchAfterUpdate:
         assert result["unrecovered"] == [4242]
 
     def test_without_restart_managed_nothing_is_respawned(self):
-        """``hermes dashboard --stop`` stops and never relaunches."""
+        """``bear dashboard --stop`` stops and never relaunches."""
         _result, respawn, _ = _stop({4242: _argv(9230)}, restart_managed=False)
 
         respawn.assert_not_called()
@@ -144,8 +144,8 @@ class TestWindowsRelaunchReview:
         assert result["unrecovered"] == [1001 if work_first else 1002]
 
     def test_the_hermes_exe_launcher_and_its_child_are_one_backend(self):
-        """A hand-started ``hermes dashboard`` is the ``hermes.exe`` launcher plus its Python child with the
-        same hermes argv. Only the child is stopped and relaunched; the pair is never reported as one
+        """A hand-started ``bear dashboard`` is the ``hermes.exe`` launcher plus its Python child with the
+        same bear argv. Only the child is stopped and relaunched; the pair is never reported as one
         backend brought back and one left down."""
         launcher, child = [r"C:\h\bin\hermes.exe", *_argv(9230)[3:]], _argv(9230)
         result, respawn, _ = _stop({1001: launcher, 1002: child}, parents={1002: 1001})

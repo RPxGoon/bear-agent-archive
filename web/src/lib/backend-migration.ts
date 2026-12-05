@@ -1,5 +1,5 @@
 /**
- * The System page's "move to a single Hermes" card: `/api/gateway/migrate/backends/*` (hermes gateway
+ * The System page's "move to a single Bear" card: `/api/gateway/migrate/backends/*` (bear gateway
  * migrate --backends). The backend owns every fact; this module turns its JSON into plain words for a
  * non-technical reader and reads one status poll into one of the card's phases.
  *
@@ -35,7 +35,7 @@ export interface BackendMigrationStatus {
   reason?: string | null;
   log_tail?: string[];
   served_by?: string;
-  /** The profile the answer is about (the name `hermes -p` takes), when the home is a profile's. */
+  /** The profile the answer is about (the name `bear -p` takes), when the home is a profile's. */
   profile?: string | null;
   /** The engine's own spelling of the commands the card shows (with its root pin). */
   commands?: MigrateCommands;
@@ -151,8 +151,8 @@ export function qualifyCommands(text: string, profile: string | null | undefined
   return text.replace(/(^|[^\w./-])hermes (?!-p |--profile)/g, `$1hermes -p ${profile} `);
 }
 
-/** `hermes -p <profile> gateway migrate --backends <flag>`. `-p` is given whenever the profile is known:
- *  without it a sticky `hermes profile use` choice would pick another home. */
+/** `bear -p <profile> gateway migrate --backends <flag>`. `-p` is given whenever the profile is known:
+ *  without it a sticky `bear profile use` choice would pick another home. */
 export function migrateCommand(
   profile: string | null | undefined,
   flag: "--restore" | "--status",
@@ -175,10 +175,10 @@ export function findingSentence(plan: BackendMigrationPlan): string {
 export const DASHBOARD_PAGES = "Sessions, Analytics, Logs, Cron, Skills, Plugins, MCP, Channels, Pairing, Config, Keys, System";
 const PAGES = `this dashboard's pages (${DASHBOARD_PAGES} and its other pages)`;
 
-/** The server's own spelling of `hermes webapp` (a profile outside the standard root keeps its
+/** The server's own spelling of `bear webapp` (a profile outside the standard root keeps its
  *  `HERMES_HOME` pin). A server from before it sent one, such as an old backend not restarted since the
  *  update, sends only the migrate commands: its spelling cannot change any more, so the same prefix is read
- *  off its restore command. With no commands at all: `hermes -p <profile> webapp`. */
+ *  off its restore command. With no commands at all: `bear -p <profile> webapp`. */
 export function webappCommand(profile: string | null | undefined, commands?: MigrateCommands | null): string {
   if (commands?.webapp) return commands.webapp;
   const tail = " gateway migrate --backends --restore";
@@ -202,7 +202,7 @@ function publicHost(url: string | null): string | null {
 /** How a browser gets in afterwards, decided from the address the web app will serve and never from the
  *  older server's sign-in state: `stays` when the web app keeps its own address (it opens there the way it
  *  does today), `launch` when it takes a local-only address (it then opens only through the one-use link
- *  `hermes webapp` gives), `signIn` when that address asks for sign-in, `unknown` for a plan with no address. */
+ *  `bear webapp` gives), `signIn` when that address asks for sign-in, `unknown` for a plan with no address. */
 export function accessAfterMove(
   plan: BackendMigrationPlan | null | undefined,
 ): "launch" | "signIn" | "stays" | "unknown" {
@@ -258,7 +258,7 @@ export function impactLines(
     lines.push("Bear is set up to start by itself when this computer starts.");
   }
   lines.push("The address is unavailable for a few seconds during the switch.");
-  // Putting things back, and the undo command, are promised only for a move Hermes carries out and records,
+  // Putting things back, and the undo command, are promised only for a move Bear carries out and records,
   // never for steps followed by hand.
   if (plan.unsupported.length === 0) lines.push("If anything goes wrong, everything is put back the way it was.");
   lines.push(
@@ -346,7 +346,7 @@ export function isFileNote(step: string): boolean {
 
 /** An engine step to read, not to run: the planners' prose lines (they start with `#`), the rollback's
  *  per-file notes, and its "start the old backend again the way you started it before …". Every other
- *  step the engine emits starts with the program to run (or the HERMES_HOME pin in front of `hermes`). */
+ *  step the engine emits starts with the program to run (or the HERMES_HOME pin in front of `bear`). */
 export function isProseStep(step: string): boolean {
   return step.startsWith("#") || isFileNote(step)
     || step.startsWith("start the old backend again the way you started it before");

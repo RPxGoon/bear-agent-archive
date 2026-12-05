@@ -1,6 +1,6 @@
-"""A symlinked profile that is really another install must not fail `hermes update` (#120240).
+"""A symlinked profile that is really another install must not fail `bear update` (#120240).
 
-``~/.hermes/profiles/work -> ~/.hermes-work`` where ``~/.hermes-work`` has its own checkout and
+``~/.bear/profiles/work -> ~/.hermes-work`` where ``~/.hermes-work`` has its own checkout and
 gateway: the plan inventories that gateway, the restart phase correctly leaves it alone, and the
 fleet matrix already classifies it ``external``. Reconciliation must agree instead of reporting it
 ``unaccounted`` and exiting 1.

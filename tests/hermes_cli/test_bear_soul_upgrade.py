@@ -6,9 +6,9 @@ from hermes_cli.default_soul import DEFAULT_SOUL_MD
 
 def test_upgrades_the_untouched_upstream_default_to_the_bear_identity(tmp_path, monkeypatch):
     # The upstream default was auto-written, not user-authored: it upgrades so the agent stops
-    # introducing itself as Hermes by Nous Research.
+    # introducing itself as Bear by Nous Research.
     upstream = DEFAULT_SOUL_MD.replace(
-        "You are Bear Agent, a personal AI agent.", "You are Hermes Agent, built by Nous Research."
+        "You are Bear Agent, a personal AI agent.", "You are Bear Agent, built by Nous Research."
     )
     assert upstream != DEFAULT_SOUL_MD
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))

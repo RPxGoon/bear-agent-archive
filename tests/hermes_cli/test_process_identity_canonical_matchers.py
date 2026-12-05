@@ -14,19 +14,19 @@ LOOPBACK = "--host 127.0.0.1 --port 0"
 # (cmdline, holder subcommand, desktop-local reap?, Windows updater "Desktop backend"?). Substring
 # scanners get every "trap" row wrong: "serve" appears inside --preserve-cache / observer.py / a flag
 # value. The updater's kill set additionally requires the Desktop's `-m hermes_cli.main` spawn shape —
-# a user-launched `hermes serve` / `hermes dashboard` is refused on, never tree-killed.
+# a user-launched `bear serve` / `bear dashboard` is refused on, never tree-killed.
 CMDLINES = [
     ("python -m hermes_cli.main serve " + LOOPBACK, "serve", True, True),
     ("python -m hermes_cli.main dashboard", "dashboard", False, True),
     ("/venv/bin/hermes serve --isolated --host=127.0.0.1 --port=0 --ssh-owner-nonce abc", "serve", True, False),
     (r"C:\hermes\.venv\Scripts\hermes.exe serve --host 100.106.105.2 --port 9119", "serve", False, False),
     ("hermes.exe dashboard", "dashboard", False, False),
-    ("hermes --profile ops serve " + LOOPBACK, "serve", True, False),
-    ("hermes -m serve kanban --preserve-cache " + LOOPBACK, "kanban", False, False),
+    ("bear --profile ops serve " + LOOPBACK, "serve", True, False),
+    ("bear -m serve kanban --preserve-cache " + LOOPBACK, "kanban", False, False),
     ("python -m hermes_cli.main kanban --preserve-cache " + LOOPBACK, "kanban", False, False),
-    ("hermes --reasoning high dashboard " + LOOPBACK, "dashboard", False, False),
-    ("hermes gateway run --replace", "gateway", False, False),
-    ("hermes chat --model serve", "chat", False, False),
+    ("bear --reasoning high dashboard " + LOOPBACK, "dashboard", False, False),
+    ("bear gateway run --replace", "gateway", False, False),
+    ("bear chat --model serve", "chat", False, False),
     ("python observer.py serve " + LOOPBACK, None, False, False),
 ]
 
@@ -42,9 +42,9 @@ def test_kill_and_relaunch_predicates_agree_with_the_canonical_holder_matcher(
 
 
 def test_desktop_local_serve_spares_fixed_port_and_remote_hosts():
-    assert not _is_desktop_local_serve_cmdline("hermes serve --host 100.106.105.2 --port 9119 --skip-build")
-    assert not _is_desktop_local_serve_cmdline("hermes serve --host 127.0.0.1 --port 9119")
-    assert _is_desktop_local_serve_cmdline("hermes serve --host localhost --port 0")
+    assert not _is_desktop_local_serve_cmdline("bear serve --host 100.106.105.2 --port 9119 --skip-build")
+    assert not _is_desktop_local_serve_cmdline("bear serve --host 127.0.0.1 --port 9119")
+    assert _is_desktop_local_serve_cmdline("bear serve --host localhost --port 0")
 
 
 def test_profile_liveness_is_the_shared_ladder(tmp_path, monkeypatch):
@@ -69,9 +69,9 @@ def test_profile_liveness_is_the_shared_ladder(tmp_path, monkeypatch):
     assert calls == [(tmp_path / "gateway.pid", False)]
 
 
-# ``hermes serve`` is a substring of ``hermes server``: a terminal multiplexer started as
-# ``herdr --session hermes server`` was SIGTERMed by ``hermes update`` and its unit restarted (#121156).
-DECOY = "tool --name hermes server 30"
+# ``bear serve`` is a substring of ``bear server``: a terminal multiplexer started as
+# ``herdr --session bear server`` was SIGTERMed by ``bear update`` and its unit restarted (#121156).
+DECOY = "tool --name bear server 30"
 BACKENDS = [
     "/opt/hermes/venv/bin/python -m hermes_cli.main serve --port 0",
     "/usr/bin/python3 /opt/hermes/hermes_cli/main.py dashboard --no-open",
@@ -215,11 +215,11 @@ def test_backend_address_ignores_path_decoys_and_invalid_ports():
     "cmd",
     [
         # Malformed --port fragment in flattened path text.
-        "hermes serve --host 0.0.0.0 --port 9120 --ssh-session-token-file /home/user/keys --port 8111/token",
+        "bear serve --host 0.0.0.0 --port 9120 --ssh-session-token-file /home/user/keys --port 8111/token",
         # Numeric --port fragment in flattened path text must not overwrite the real port.
-        "hermes serve --host 0.0.0.0 --port 9120 --ssh-session-token-file /home/user/keys --port 8111 notes/token",
+        "bear serve --host 0.0.0.0 --port 9120 --ssh-session-token-file /home/user/keys --port 8111 notes/token",
         # --host fragment in flattened path text must not overwrite the real host.
-        "hermes serve --host 0.0.0.0 --port 9120 --ssh-session-token-file /home/user/keys --host 10.0.0.9 notes/token",
+        "bear serve --host 0.0.0.0 --port 9120 --ssh-session-token-file /home/user/keys --host 10.0.0.9 notes/token",
     ],
     ids=["malformed-port-fragment", "numeric-port-fragment", "host-fragment"],
 )
@@ -235,11 +235,11 @@ def test_parse_dashboard_runtime_keeps_valid_port_before_flattened_path_fragment
     "cmd,expected",
     [
         (
-            "hermes serve --port 9120 --ssh-session-token-file /home/user/keys --port 8111 notes/token",
+            "bear serve --port 9120 --ssh-session-token-file /home/user/keys --port 8111 notes/token",
             ("serve", "127.0.0.1", 9120),
         ),
         (
-            "hermes serve --host 0.0.0.0 --ssh-session-token-file /home/user/keys --host 10.0.0.9 notes/token",
+            "bear serve --host 0.0.0.0 --ssh-session-token-file /home/user/keys --host 10.0.0.9 notes/token",
             ("serve", "0.0.0.0", 9119),
         ),
     ],

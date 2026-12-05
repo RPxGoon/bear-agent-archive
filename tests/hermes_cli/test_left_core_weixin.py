@@ -246,7 +246,7 @@ def _send_only_home_with_installer_in_flight(tmp_path, *, mode: str = "places"):
 
 
 def _run_send(monkeypatch, home, *, on_wait=None, install=None):
-    """``hermes send --to weixin:wxid_x hi`` through cmd_send; the delivery is a stand-in recording whether the
+    """``bear send --to weixin:wxid_x hi`` through cmd_send; the delivery is a stand-in recording whether the
     plugin was enabled in the home when it ran. *on_wait* runs as the send starts waiting on the installer lock;
     *install* stands in for the catalog install (default: none may run)."""
     import argparse
@@ -272,7 +272,7 @@ def _run_send(monkeypatch, home, *, on_wait=None, install=None):
 
 
 def test_the_first_send_waits_for_the_install_already_in_flight(tmp_path, monkeypatch):
-    """An upgraded send-only home's first command is ``hermes send`` while the background default-plugin child
+    """An upgraded send-only home's first command is ``bear send`` while the background default-plugin child
     is still installing weixin: the send waits for that install (the installer lock) and delivers through the
     plugin it placed, instead of failing on an unregistered platform. It never installs a second copy."""
     home, signals, child = _send_only_home_with_installer_in_flight(tmp_path)
@@ -311,7 +311,7 @@ def test_a_send_whose_in_flight_install_failed_installs_weixin_itself(tmp_path, 
 
 
 def test_a_ready_weixin_never_waits_on_a_leftover_installing_marker(tmp_path, monkeypatch):
-    """An earlier ``hermes send`` recovered the install the default-plugin child was killed in, so weixin is enabled
+    """An earlier ``bear send`` recovered the install the default-plugin child was killed in, so weixin is enabled
     while that child's ``installing`` marker is still on disk; another process now holds the installer lock for
     something else. The ready plugin outranks the leftover marker: the send goes straight to its target."""
     home, signals, child = _send_only_home_with_installer_in_flight(tmp_path)
@@ -343,7 +343,7 @@ def test_a_send_that_outwaits_its_budget_says_the_installer_is_busy(tmp_path, mo
 
 def test_a_json_send_whose_installer_lock_cannot_be_opened_still_prints_json(tmp_path, monkeypatch, capsys):
     """Greptile: the installer's lock file cannot be opened (``PermissionError`` from the shared cache) while
-    weixin's install looks in flight. ``hermes send --json`` still answers with one JSON object on stdout (the
+    weixin's install looks in flight. ``bear send --json`` still answers with one JSON object on stdout (the
     send's own result) and says on stderr why it did not wait, instead of exiting on a traceback."""
     import json
     from hermes_cli.default_plugins import installing_marker
@@ -405,7 +405,7 @@ def test_a_send_never_reinstalls_weixin_the_default_installer_placed_and_the_use
 
 
 def test_update_skips_a_profile_whose_default_weixin_was_removed_and_still_migrates_the_next(tmp_path, monkeypatch):
-    """`hermes update` queued two Weixin profiles; before it got the installer lock the default installer placed weixin
+    """`bear update` queued two Weixin profiles; before it got the installer lock the default installer placed weixin
     in the first and the user removed it. The first stays without weixin, and the update still installs it in the
     second instead of treating the skip as a failure for the whole group."""
     import pm.plugins_state as ps

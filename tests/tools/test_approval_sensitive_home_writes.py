@@ -94,7 +94,7 @@ class TestCreateAndLinkIntoSensitivePaths:
         "touch -- -r ~/.bashrc",
         "touch -- --reference ~/.bashrc",
         'touch "$HOME/.bashrc"',
-        "touch ~/.hermes/.env",
+        "touch ~/.bear/.env",
         # A redirect glued to or following the target does not end the create/link.
         "touch ~/.bashrc>/dev/null",
         "touch ~/.netrc>x",

@@ -55,7 +55,7 @@ _YOLO_MODE_FROZEN: bool = is_truthy_value(os.getenv("HERMES_YOLO_MODE", ""))
 _lock = threading.RLock()  # re-entrant: a card settle checks and resolves under one hold
 _session_approved: dict[str | tuple[str, str], set] = {}
 _session_yolo: set[str] = set()
-# Session keys whose launch YOLO (`hermes chat --yolo` session policy) was already seeded by
+# Session keys whose launch YOLO (`bear chat --yolo` session policy) was already seeded by
 # ``approval.yolo.apply_launch_yolo``: once per boundary, so a later `/yolo` off sticks.
 _launch_yolo_applied: set[str] = set()
 _permanent_approved: set = set()
@@ -325,7 +325,7 @@ def approve_session(session_key: str, pattern_key: str):
 
 
 def _release_permission_mode_dependents(session_key: str) -> None:
-    """Drop resources whose immutable mode derives from Hermes YOLO. Lazy import so approval-only
+    """Drop resources whose immutable mode derives from Bear YOLO. Lazy import so approval-only
     sessions never load computer-use; releasing on BOTH edges makes enabling YOLO replace a
     standard backend and disabling it revoke a private unrestricted daemon immediately."""
     try:
@@ -745,7 +745,7 @@ class _Unattended:
     clause: str     # "why nobody can approve" (lower-case sentence fragment)
     scope: str      # "in cron jobs" — completes "To allow ... {scope}"
     trust: str      # execute_code: "approve only if {trust}"
-    # A person typed this turn's request and only cannot answer a prompt (-q). Hermes itself started
+    # A person typed this turn's request and only cannot answer a prompt (-q). Bear itself started
     # every other context's turn (cron, an unattended platform, a wake), so only those refuse a remote
     # repository write the person never asked for.
     person_asked: bool = False
@@ -769,11 +769,11 @@ _SINGLE_QUERY_CTX = _Unattended(
     "single-query mode (-q) runs without a user present to approve it",
     "in single-query mode", "this single-query run is intentionally trusted", person_asked=True,
 )
-# A person asked only when no Hermes turn launched the request: a `chat -q` a Kanban wake,
+# A person asked only when no Bear turn launched the request: a `chat -q` a Kanban wake,
 # background process or delegate ran, or a Kanban worker, is that turn's request, not theirs.
 _HERMES_LAUNCHED_SINGLE_QUERY_CTX = _Unattended(
     "single_query", "single_query_mode",
-    "this single-query run (-q) was started by a Hermes turn, not by a user present to approve it",
+    "this single-query run (-q) was started by a Bear turn, not by a user present to approve it",
     "in single-query mode", "this single-query run is intentionally trusted",
 )
 _CRON_CTX = _Unattended(
@@ -783,7 +783,7 @@ _CRON_CTX = _Unattended(
 
 
 def _unattended_contexts() -> list[_Unattended]:
-    """Active unattended contexts in evaluation order: single-query first (``hermes chat -q``
+    """Active unattended contexts in evaluation order: single-query first (``bear chat -q``
     exports HERMES_INTERACTIVE=1 but nobody answers); cron beats a platform marker because
     cron binds the platform for delivery routing only."""
     contexts = []
@@ -800,7 +800,7 @@ def _unattended_contexts() -> list[_Unattended]:
     elif _is_unattended_turn_approval_context():
         contexts.append(_Unattended(
             "unattended", "unattended_mode", _unattended_clause(),
-            "in unattended turns", "turns Hermes starts on this profile are intentionally trusted",
+            "in unattended turns", "turns Bear starts on this profile are intentionally trusted",
         ))
     return contexts
 
@@ -876,7 +876,7 @@ def _unattended_deny(command: str, ctx: _Unattended) -> dict | None:
         if ctx.name == "single_query":
             result.update(pattern_key=keys[0], description=description)
         return result
-    # A person's own turn (attended, or -q) runs these unprompted; a turn Hermes started may not.
+    # A person's own turn (attended, or -q) runs these unprompted; a turn Bear started may not.
     if ctx.person_asked:
         return None
     writes = [key for key in detect_remote_writes(command) if not _is_permanently_approved(key)]
@@ -1223,7 +1223,7 @@ def _ask_human(spec: _GateSpec, *, command: str, description: str,
 def _presence(approval_callback=None) -> tuple:
     """``(approval_callback, is_cli, is_gateway, is_ask)`` for the current context.
 
-    Single-query ``-q`` and cron clear the presence trio: ``hermes chat -q`` exports
+    Single-query ``-q`` and cron clear the presence trio: ``bear chat -q`` exports
     HERMES_INTERACTIVE=1 for sudo prompts, and a gateway sets HERMES_EXEC_ASK=1 at startup and
     passes its environ to every external cron worker (#110932) — in neither can a human answer
     the card, so the gate must resolve from ``approvals.<ctx>_mode`` instead of parking on a

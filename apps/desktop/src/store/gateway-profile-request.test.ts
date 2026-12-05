@@ -120,7 +120,7 @@ describe('requestGatewayForProfile', () => {
       // The target profile's backend never comes up.
       const getConnection = vi.fn(async (profile: null | string) => {
         if (profile === 'jody') {
-          throw new Error('Failed to connect to Hermes gateway')
+          throw new Error('Failed to connect to Bear gateway')
         }
 
         return { port: 4242, token: 'primary-token' }
@@ -165,7 +165,7 @@ describe('requestGatewayForProfile', () => {
       const getConnection = vi.fn(async (profile: null | string) => {
         if (profile === 'jody') {
           if (!jodyUp) {
-            throw new Error('Failed to connect to Hermes gateway')
+            throw new Error('Failed to connect to Bear gateway')
           }
 
           return { port: 5151, profile, token: 'secondary-token' }
@@ -748,7 +748,7 @@ describe('attached shared-remote group turns (#96493)', () => {
   })
 
   it('never collapses a pooled LOCAL profile onto the primary when its pool probe fails', async () => {
-    // A local Desktop primary is one `hermes serve --profile <primary>` child;
+    // A local Desktop primary is one `bear serve --profile <primary>` child;
     // pooled profiles get their own child. Sending `session.create` with
     // `profile: sean` to the primary still succeeds (profile_home
     // multiplexing), but the lease then belongs to the primary's pid while
@@ -848,7 +848,7 @@ describe('session-owner calls for a profile on the shared local host backend (#1
   }
 
   it('reuses the primary socket when main says the profile rides the host backend (sharedPrimary)', async () => {
-    // Under multiplex-only (#118246) one local `hermes serve` serves every
+    // Under multiplex-only (#118246) one local `bear serve` serves every
     // profile. A registry secondary here is a second WebSocket to the SAME
     // process: the backend joins it to the chat and the renderer processes
     // every event twice (garbled deltas, duplicate interim bubble).
@@ -895,9 +895,9 @@ describe('session-owner calls for a profile on the shared local host backend (#1
     setPrimaryGatewayConnection({ connectionId: 'local', mode: 'local' })
     const getConnectionFor = installLocalHost(profile => ({ profile, sharedPrimary: true }))
     await ensureGatewayForProfile('default')
-    getConnectionFor.mockRejectedValue(new Error('Hermes gateway did not start'))
+    getConnectionFor.mockRejectedValue(new Error('Bear gateway did not start'))
 
-    await expect(ensureGatewayForAgent('local', 'work')).rejects.toThrow('Hermes gateway did not start')
+    await expect(ensureGatewayForAgent('local', 'work')).rejects.toThrow('Bear gateway did not start')
 
     expect(getConnectionFor).toHaveBeenCalledOnce()
     expect(secondaryGateways).toHaveLength(0)
@@ -911,7 +911,7 @@ describe('session-owner calls for a profile on the shared local host backend (#1
       setPrimaryGateway(primary as never, 'default')
       setPrimaryGatewayConnection({ connectionId: 'local', mode: 'local' })
       const getConnectionFor = installLocalHost(profile => ({ profile, sharedPrimary: true }))
-      const unavailable = new Error('Hermes gateway did not start')
+      const unavailable = new Error('Bear gateway did not start')
       getConnectionFor.mockRejectedValue(unavailable)
       const poll = () => requestGatewayForAgent('local', 'work', 'session.control.read')
 

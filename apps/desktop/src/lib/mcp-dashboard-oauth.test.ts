@@ -230,7 +230,7 @@ describe('Desktop MCP client callback lifecycle', () => {
 
       const action = completeMcpDesktopOAuth({ serverName: 'reports', sleep: async () => {} })
 
-      await expect(action).rejects.toThrow('Run `hermes --profile research mcp login reports` on that machine')
+      await expect(action).rejects.toThrow('Run `bear --profile research mcp login reports` on that machine')
       expect(openExternal).not.toHaveBeenCalled()
       expect(bridge.cancel).toHaveBeenCalledWith('listener-1')
       expect(rpc).toHaveBeenCalledWith(

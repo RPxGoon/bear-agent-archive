@@ -1,5 +1,5 @@
 """Plugin idle tasks run on their own thread: the host's poll (gateway housekeeping, CLI startup,
-``hermes serve``'s ticker) starts each due run and returns at once, the claim still keeps one run
+``bear serve``'s ticker) starts each due run and returns at once, the claim still keeps one run
 at a time, and the worker records the run and releases the claim whatever ``fn`` does."""
 
 from __future__ import annotations

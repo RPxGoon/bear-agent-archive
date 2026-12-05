@@ -1,4 +1,4 @@
-"""What the rest of Hermes says about a feature that left core: install hints for a platform, provider,
+"""What the rest of Bear says about a feature that left core: install hints for a platform, provider,
 terminal backend, host, moved command or plugin name, and the env names and legacy plugin keys the rows
 reserve.
 """
@@ -48,7 +48,7 @@ def platform_install_hint(platform: str, home: Optional[Path] = None) -> str:
     home = Path(home or get_hermes_home())
     # Before the installed-but-off branch: a tree an install still running placed is not yet enabled.
     if _install_in_flight() and not _installed_for_good(home, feature.plugin):
-        return (f". {feature.label} moved out of core into the '{feature.plugin}' plugin; another Hermes "
+        return (f". {feature.label} moved out of core into the '{feature.plugin}' plugin; another Bear "
                 "process is installing plugins right now: retry in a minute, once it finishes")
     if not plugin_present(feature.plugin, home):
         return f". {_install_sentence(feature, home)}"
@@ -95,7 +95,7 @@ def provider_install_hint(name: str) -> str:
     """For a provider name nothing resolves to that a left-core plugin supplies: the sentence naming its
     install command for the active home (its enable command when installed but disabled; its load error and
     update command when installed but it failed to load), else ``""``.
-    Appended to every "unknown provider" error (runtime resolution, ``/model``, ``hermes model``, ``hermes
+    Appended to every "unknown provider" error (runtime resolution, ``/model``, ``bear model``, ``hermes
     auth add``)."""
     feature = _provider_feature(name)
     if feature is None:
@@ -112,7 +112,7 @@ def provider_install_hint(name: str) -> str:
     error = _load_error(feature)
     return (f"{feature.label} moved out of core into the '{feature.plugin}' plugin, which is installed but failed "
             f"to load{f' ({error})' if error else ''}: run `{command.replace(' install ', ' update ')}`, or "
-            f"see `hermes logs` for the cause.")
+            f"see `bear logs` for the cause.")
 
 
 def _load_error(feature: LeftCoreFeature) -> str:
@@ -171,8 +171,8 @@ def legacy_plugin_keys(plugin: str) -> set[str]:
 
 
 def moved_command_hint(prog: str, value: str, action: str = "") -> str:
-    """For a command a left-core plugin took over: ``hermes auth [<action>] <cli>`` (core's old login
-    spelling), core's old nested spelling (``hermes mcp serve``), or the plugin's own ``hermes <cli>`` /
+    """For a command a left-core plugin took over: ``bear auth [<action>] <cli>`` (core's old login
+    spelling), core's old nested spelling (``bear mcp serve``), or the plugin's own ``hermes <cli>`` /
     ``hermes <command>`` / ``hermes <old_cli>`` while the plugin is not loaded, the line saying where it
     went and how to get it for the active home, else ``""``."""
     from hermes_constants import get_hermes_home
@@ -183,7 +183,7 @@ def moved_command_hint(prog: str, value: str, action: str = "") -> str:
         get = "" if present else f" Install it with: `{_install_command(moved.plugin, home)}`."
         return (f"{moved.label} moved out of core into the '{moved.plugin}' plugin: `{moved.old_command}` is now "
                 f"`hermes {moved.command}`.{get}")
-    if prog == "hermes auth":
+    if prog == "bear auth":
         feature = next((f for f in table.LEFT_CORE if f.cli and f.cli == value), None)
     elif prog == "hermes":
         feature = next((f for f in table.LEFT_CORE if value and value in (f.cli, f.command, *f.old_cli)), None)
@@ -196,8 +196,8 @@ def moved_command_hint(prog: str, value: str, action: str = "") -> str:
         get = f" Install it with: `{install}`."
     else:
         get = f" Enable it with: `{install.replace(' install ', ' enable ')}`." if prog == "hermes" else ""
-    if prog == "hermes auth":
-        old = " ".join(p for p in ("hermes auth", action, value) if p)
+    if prog == "bear auth":
+        old = " ".join(p for p in ("bear auth", action, value) if p)
         return (f"{feature.label} moved out of core into the '{feature.plugin}' plugin: `{old}` is now "
                 f"`hermes {value} {action or 'login'}`.{get}")
     label = f"`hermes {value}`" if value in feature.old_cli else feature.label

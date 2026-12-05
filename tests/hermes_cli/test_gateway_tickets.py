@@ -1,4 +1,4 @@
-"""`hermes gateway tickets`: HTTP and WebSocket tickets for a client that reaches the gateway over SSH.
+"""`bear gateway tickets`: HTTP and WebSocket tickets for a client that reaches the gateway over SSH.
 
 The real CLI runs as a subprocess, as an SSH exec would run it: `--probe` against nothing, and
 `--serve` against a real control socket with a real ticket store, then against a real gateway

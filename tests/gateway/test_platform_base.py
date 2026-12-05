@@ -649,7 +649,7 @@ class TestMediaDeliveryDefaultMode:
         ],
     )
     def test_denylist_blocks_mcp_oauth_tokens(self, tmp_path, monkeypatch, rel):
-        """Live MCP OAuth tokens/client creds under ~/.hermes/mcp-tokens/ must
+        """Live MCP OAuth tokens/client creds under ~/.bear/mcp-tokens/ must
         never deliver as native media — same exfil class as auth.json/.env.
         Sibling to the pairing/ directory denylist entry.
         """
@@ -675,7 +675,7 @@ class TestMediaDeliveryDefaultMode:
     @pytest.mark.parametrize("rel", ["webapp/session-token", "webapp/native-sign-in-tokens.json"])
     def test_denylist_blocks_the_webapps_sign_in_files(self, tmp_path, monkeypatch, rel):
         """The Webapp's browser credential and its listener's grants to native apps under
-        ``~/.hermes/webapp/`` never deliver as native media, as the agent's file tools never read them."""
+        ``~/.bear/webapp/`` never deliver as native media, as the agent's file tools never read them."""
         self._patch_roots(monkeypatch)
 
         fake_home = tmp_path / "home"
@@ -716,7 +716,7 @@ class TestMediaDeliveryDefaultMode:
 
 
     def test_denylist_blocks_non_cache_file_under_hermes_home(self, tmp_path, monkeypatch):
-        """A non-credential file the agent wrote directly under ~/.hermes
+        """A non-credential file the agent wrote directly under ~/.bear
         (not in a cache subdir) is still deliverable via recency trust — we
         did NOT blanket-deny the tree (per #32090/#34425). This guards against
         accidentally re-introducing the rejected whole-tree deny.
@@ -739,7 +739,7 @@ class TestMediaDeliveryDefaultMode:
     def test_denylist_blocks_session_stores_but_not_neighbouring_artifacts(self, tmp_path, monkeypatch):
         """The SQLite session/kanban stores (and WAL/SHM sidecars, whose mtime is always fresh),
         legacy ``sessions/`` transcripts and the copied browser cookie store hold every secret ever
-        pasted into a chat; ``MEDIA:~/.hermes/state.db`` must not exfiltrate them (#41071). Named
+        pasted into a chat; ``MEDIA:~/.bear/state.db`` must not exfiltrate them (#41071). Named
         boards keep their DB beside the ATTACHMENTS the gateway already allowlists, so the board
         attachment stays deliverable while ``kanban.db`` next to it does not."""
         self._patch_roots(monkeypatch)
@@ -1551,7 +1551,7 @@ class _CapturingAdapter(BasePlatformAdapter):
 
     The four media-send fallbacks (send_voice, send_video, send_document,
     send_image_file) historically forwarded their *_path argument into the
-    chat text. That argument is a host filesystem path inside the Hermes
+    chat text. That argument is a host filesystem path inside the Bear
     cache, so any subclass that fell back to super() — like the Telegram
     adapter on a rejected video — would leak the host's directory layout
     into the user's chat.

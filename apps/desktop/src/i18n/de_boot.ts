@@ -7,9 +7,9 @@ export const deBoot = {
     desktopBootFailedWithMessage: message => `Desktop-Start fehlgeschlagen: ${message}`,
     steps: {
       connectingGateway: 'Live-Desktop-Gateway wird verbunden',
-      loadingSettings: 'Hermes-Einstellungen werden geladen',
+      loadingSettings: 'Bear-Einstellungen werden geladen',
       loadingSessions: 'Letzte Sessions werden geladen',
-      retryingRemoteBackend: 'Wird mit dem Remote-Hermes-Backend neu verbunden…',
+      retryingRemoteBackend: 'Wird mit dem Remote-Bear-Backend neu verbunden…',
       startingDesktopConnection: 'Desktop-Verbindung wird gestartet',
       startingHermesDesktop: 'Bear Desktop wird gestartet…'
     },
@@ -22,8 +22,8 @@ export const deBoot = {
       }
     },
     errors: {
-      backgroundExited: 'Der Hermes-Hintergrundprozess wurde beendet.',
-      backgroundExitedDuringStartup: 'Der Hermes-Hintergrundprozess wurde während des Starts beendet.',
+      backgroundExited: 'Der Bear-Hintergrundprozess wurde beendet.',
+      backgroundExitedDuringStartup: 'Der Bear-Hintergrundprozess wurde während des Starts beendet.',
       backendStopped: 'Backend gestoppt',
       restartHermes: 'Bear neu starten',
       openLogs: 'Logs öffnen',
@@ -46,7 +46,7 @@ export const deBoot = {
       diskFull: 'Die Festplatte ist voll, deshalb konnte Bear nicht starten.',
       portInUse: 'Ein anderes Programm verwendet den Netzwerkport, den Bear braucht.',
       installMissing:
-        'Ein Teil der Hermes-Installation fehlt. Wählen Sie „Installation reparieren“, um sie wiederherzustellen.'
+        'Ein Teil der Bear-Installation fehlt. Wählen Sie „Installation reparieren“, um sie wiederherzustellen.'
     },
     failure: {
       title: 'Bear konnte nicht gestartet werden',
@@ -93,11 +93,11 @@ export const deBoot = {
       description:
         'Bear startet noch nicht, damit es keine Dateien lädt, die ein Update womöglich noch ändert. Sobald die Sperre endet, startet Bear von selbst.',
       heldByProcess: pid =>
-        `Das Update (Prozess ${pid}) wurde beendet, aber ein von ihm gestarteter Prozess hält die Hermes-Installation noch fest.`,
+        `Das Update (Prozess ${pid}) wurde beendet, aber ein von ihm gestarteter Prozess hält die Bear-Installation noch fest.`,
       heldUnknown:
-        'Ein Update wurde beendet, aber ein von ihm gestarteter Prozess hält die Hermes-Installation noch fest.',
+        'Ein Update wurde beendet, aber ein von ihm gestarteter Prozess hält die Bear-Installation noch fest.',
       unverified:
-        'Der Update-Helfer konnte gerade nicht prüfen, wem die Hermes-Installation gehört. Bear prüft weiter.',
+        'Der Update-Helfer konnte gerade nicht prüfen, wem die Bear-Installation gehört. Bear prüft weiter.',
       since: time => `Wartet seit ${time}`,
       lastChecked: time => `Zuletzt geprüft ${time}`,
       recoveryHint:

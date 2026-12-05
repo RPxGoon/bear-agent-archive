@@ -392,7 +392,7 @@ class TestStatusEndpointTopology:
 
     def test_profile_scoped_status_folds_default_flat_adapters_on_default_root(self, monkeypatch, tmp_path):
         # ?profile=default resolves the DEFAULT ROOT directory itself — the shipped root is
-        # ``~/.hermes``, so the directory's basename (".hermes") is not the profile id. The
+        # ``~/.bear``, so the directory's basename (".hermes") is not the profile id. The
         # re-key used to fold on that basename: the multiplexer rung's flat keys never matched
         # (the ``gateway_platforms: {}`` symptom of #123088, one call site over from the fix
         # bare /api/status got), and the basename read as a NAMED profile, so the mirror arm
@@ -532,7 +532,7 @@ class TestStatusEndpointTopology:
         assert data["gateway_shared_with"] is None
 
     def test_unscoped_status_on_a_served_profiles_own_backend_uses_multiplexer_record(self, monkeypatch, tmp_path):
-        # `hermes -p coder serve` answers plain /api/status (no ?profile=) for its own home. That
+        # `bear -p coder serve` answers plain /api/status (no ?profile=) for its own home. That
         # home's gateway.lock is the multiplexer's too, so the same live record applies.
         import hermes_cli.web_routers.status as status_router
 

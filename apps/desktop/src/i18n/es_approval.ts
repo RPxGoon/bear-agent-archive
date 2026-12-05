@@ -17,7 +17,7 @@ export const esApproval: Partial<ApprovalCopy> = {
   reject: 'Rechazar',
   alwaysTitle: '¿Permitir siempre este comando?',
   alwaysDescription: pattern =>
-    `Esto añade el patrón “${pattern}” a tu allowlist permanente (~/.hermes/config.yaml). Bear no volverá a preguntar por comandos como este, ni en esta sesión ni en futuras.`,
+    `Esto añade el patrón “${pattern}” a tu allowlist permanente (~/.bear/config.yaml). Bear no volverá a preguntar por comandos como este, ni en esta sesión ni en futuras.`,
   alwaysAllow: 'Permitir siempre',
   deny: 'Denegar',
   allow: 'Permitir',

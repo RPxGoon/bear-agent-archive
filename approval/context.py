@@ -27,7 +27,7 @@ def _ctx(name: str, default: str | None = "") -> contextvars.ContextVar:
 _approval_session_key: contextvars.ContextVar[str] = _ctx("approval_session_key")
 _approval_turn_id: contextvars.ContextVar[str] = _ctx("approval_turn_id")
 _approval_tool_call_id: contextvars.ContextVar[str] = _ctx("approval_tool_call_id")
-# Hermes session id (observability identity, distinct from the gateway routing session_key), forwarded to approval
+# Bear session id (observability identity, distinct from the gateway routing session_key), forwarded to approval
 # hooks so observer plugins attach marks to the REAL session scope — otherwise they fall back to a synthetic "default"
 # session whose scope never closes, so close-time exporters never ship them.
 _approval_session_id: contextvars.ContextVar[str] = _ctx("approval_session_id")
@@ -211,7 +211,7 @@ def _is_unattended_platform_approval_context() -> bool:
 _NOTIFIER_BLIND_APPROVAL_PLATFORMS = frozenset({"webhook", "msgraph_webhook"})
 
 
-# ``MessageEvent.turn_origin`` values: turns Hermes starts by itself, with no person's input and
+# ``MessageEvent.turn_origin`` values: turns Bear starts by itself, with no person's input and
 # nobody known to be waiting (#60056): a Kanban card's terminal event waking its subscriber, a
 # background process's notification, an async delegation's result. A prompt in that chat may have
 # no one to answer it, so the turn resolves from ``approvals.unattended_mode`` like a webhook turn.
@@ -223,22 +223,22 @@ _UNATTENDED_TURN_STARTERS = {"kanban_wake": "a Kanban notification",
 
 
 def _unattended_turn_starter() -> str | None:
-    """What started the running gateway turn when Hermes started it by itself, else None."""
+    """What started the running gateway turn when Bear started it by itself, else None."""
     return _UNATTENDED_TURN_STARTERS.get(bound_turn_origin())
 
 
 def _is_unattended_turn_approval_context() -> bool:
-    """True inside a gateway turn Hermes started by itself (a Kanban wake, a process or delegation result)."""
+    """True inside a gateway turn Bear started by itself (a Kanban wake, a process or delegation result)."""
     return _unattended_turn_starter() is not None
 
 
 def _is_single_query_approval_context() -> bool:
-    """True for a single-query (-q) session: ``hermes chat -q`` exports
+    """True for a single-query (-q) session: ``bear chat -q`` exports
     ``HERMES_INTERACTIVE=1`` (so sudo password prompts work) but nobody is waiting
     to answer approvals; without this marker the gate would wait the full timeout,
     fail closed and push the agent toward workarounds (e.g. execute_code).
     ``approvals.single_query_mode`` makes the path deterministic. A gateway-admitted turn
-    carries the same fact as the submission's ``finite`` flag (``hermes -z`` / ``chat -q``
+    carries the same fact as the submission's ``finite`` flag (``bear -z`` / ``chat -q``
     over the daemon): the viewer detaches on the first prompt, so nobody answers there either."""
     try:
         from gateway.session_finite import finite_turn_required
@@ -251,7 +251,7 @@ def _is_single_query_approval_context() -> bool:
 
 
 def _is_hermes_launched_single_query() -> bool:
-    """True when a Hermes turn, not a person, started this single-query run: its ``hermes chat -q`` ran
+    """True when a Bear turn, not a person, started this single-query run: its ``bear chat -q`` ran
     under the terminal tool (a Kanban wake's command, a background process, a delegate) or it is a
     Kanban worker. A gateway-admitted turn reads the admission (``hermes_launched``, which the CLI sends
     from :mod:`agent.turn_lineage`); an in-process ``-q`` reads that lineage directly."""
@@ -261,7 +261,7 @@ def _is_hermes_launched_single_query() -> bool:
 
 
 def _no_user_can_answer() -> bool:
-    """True in single-query (-q), cron and unattended-platform sessions. `hermes chat -q` still registers the
+    """True in single-query (-q), cron and unattended-platform sessions. `bear chat -q` still registers the
     CLI panel callback, so a prompt that only checks for a callback would wait the full timeout for nobody."""
     return (_is_single_query_approval_context() or _is_cron_approval_context()
             or _is_unattended_platform_approval_context())
@@ -395,7 +395,7 @@ def format_approval_window(seconds: int) -> str:
 
 def approval_timeout_notice_kwargs() -> dict:
     """``{waited, suggested}`` for the ``approval.timeout`` copy: how long we waited (``5 minutes`` /
-    ``90 seconds``) and a tripled ``approvals.timeout`` value the user can paste into ``hermes config set``."""
+    ``90 seconds``) and a tripled ``approvals.timeout`` value the user can paste into ``bear config set``."""
     seconds = _get_approval_timeout()
     return {"waited": format_approval_window(seconds), "suggested": seconds * 3}
 

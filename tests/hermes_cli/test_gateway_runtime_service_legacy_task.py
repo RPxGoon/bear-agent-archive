@@ -174,7 +174,7 @@ def test_discovery_still_refuses_a_task_running_another_script(tmp_path, monkeyp
 def test_ensure_starts_a_stopped_gateway_beside_the_pre_wscript_task(tmp_path, monkeypatch):
     """The reported boot: Desktop's ensure met the old registration and refused with
     ``service_identity_unverified`` on every launch. It now takes the detached direct spawn manual
-    ``hermes gateway start`` uses, and never runs or rewrites the task."""
+    ``bear gateway start`` uses, and never runs or rewrites the task."""
     from hermes_cli import gateway_runtime as runtime, gateway_runtime_service as service, gateway_runtime_start as start
 
     home = tmp_path / "profile"

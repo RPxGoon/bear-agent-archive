@@ -11,43 +11,43 @@ whether or not the plugin's own process is running:
   ``CronScheduler.claim_fire()`` claims nothing, so no in-process cron ticker and no provider's
   inbound fire runs its jobs;
 - CLI commands that run a turn (chat, ``acp``, ``cron run``/``tick``, ...) exit 1 and
-  ``hermes serve``/``dashboard`` exit 78 before they start, and the gateway process exits 78;
+  ``bear serve``/``dashboard`` exit 78 before they start, and the gateway process exits 78;
 - ``profiles_to_serve()`` leaves it out, so the host gateway (platforms, cron, Kanban watchers,
   ``/p/<profile>/`` routes), the Desktop cron ticker and the Kanban dispatcher skip it;
-- ``hermes gateway ensure`` refuses it (``profile_runs_elsewhere``), the dashboard's cron,
+- ``bear gateway ensure`` refuses it (``profile_runs_elsewhere``), the dashboard's cron,
   session, file and Webapp requests for it answer 409, and a dashboard session's deferred agent
   build refuses before the profile's MCP servers are started.
 
 While a profile is marked, its home is written by the backend the plugin runs, so host processes
 load no env file and no secret source from it: ``load_hermes_dotenv`` (run at the import of every
-``hermes`` start, before any command can refuse) reads no ``.env`` or ``.op.env`` there, takes no
+``bear`` start, before any command can refuse) reads no ``.env`` or ``.op.env`` there, takes no
 config-backend selector from them and resolves none of its ``secrets:`` sources, and a host that
 serves the profile resolves none of them either (``hydrate_profile_secret_sources``). Code that
 asks for one value later gets none from the home either: the ``.env`` tokenizer
 (``agent.secret_scope.load_env_file``, behind ``hermes_cli.config.load_env`` / ``get_env_value``,
 the credential pool's seeding and the secret scope a host builds for a profile) reads an env file
-in a marked home as empty and does not open it. Hermes's own ``.env`` writers still write there, so
+in a marked home as empty and does not open it. Bear's own ``.env`` writers still write there, so
 a key the user saves through the marking plugin's host process lands in the file. The marking
 plugin supplies what its own host process needs.
 
 Nor does a host process start a command the profile's own files name: the host features that do
 (``tools.context.RUNS_PROFILE_COMMANDS``: shell hooks, MCP stdio servers, cron scripts,
-inline skill shell) are off for a marked home, so ``hermes hooks test`` runs no hook, and the MCP
-probe behind ``hermes mcp test`` / ``mcp add`` refuses before it starts or calls a server. A
+inline skill shell) are off for a marked home, so ``bear hooks test`` runs no hook, and the MCP
+probe behind ``bear mcp test`` / ``mcp add`` refuses before it starts or calls a server. A
 ``quick_commands`` entry of ``type: exec`` is such a command too: the classic CLI, the gateway and
 the TUI / dashboard backend ask :func:`run_elsewhere_refusal` before they start one, because a
 process that was already running when the profile was marked still answers slash commands, and a
 backend on another profile's home takes the profile with the request.
-``config.yaml`` itself is still read (``hermes status`` and ``hermes config`` show it).
+``config.yaml`` itself is still read (``bear status`` and ``bear config`` show it).
 
 Nor does a host process maintain the home. The maintenance a start runs once per installed
 revision (``hermes_cli.boot_bootstrap``: the config migration, which first copies ``config.yaml``
 and ``.env`` beside themselves, among other steps) runs before any command can refuse, for every
-``hermes`` command and the gateway process. For a marked home it runs no step and records nothing,
+``bear`` command and the gateway process. For a marked home it runs no step and records nothing,
 so it stays owed and the first start after the marker is gone does it.
 
-The marker is the file ``<hermes root>/profiles_run_elsewhere/<profile>.json``. It lives under the
-Hermes root and never inside a profile home, so the profile's backend cannot remove it. The file's
+The marker is the file ``<bear root>/profiles_run_elsewhere/<profile>.json``. It lives under the
+Bear root and never inside a profile home, so the profile's backend cannot remove it. The file's
 presence is the marker; its contents (``{"plugin": ..., "since": ...}``) only name the owner in
 messages, so a marker that cannot be read still marks the profile.
 
@@ -55,8 +55,8 @@ Every refusal above asks by home (:func:`run_elsewhere_for_home`, or :func:`home
 where it is asked at every value read), and a marker covers the directory its profile's home is,
 whatever path or name leads there: a link to the home from anywhere, a second name among the
 profiles that is a link to it, and the directory's own name when the marked name is itself the
-link. A marker does not follow a home that a profile command renames or copies (``hermes profile
-rename``, ``create --clone-from``), nor a link that leads out of the Hermes root to a directory a
+link. A marker does not follow a home that a profile command renames or copies (``bear profile
+rename``, ``create --clone-from``), nor a link that leads out of the Bear root to a directory a
 process is then started in by hand: that process's root is the directory itself.
 
 The plugin keeps this folder from the backend it runs elsewhere. A process that is denied the
@@ -101,39 +101,39 @@ class RunElsewhere:
 
     def message(self) -> str:
         if self.folder_error is not None:
-            return (f"Hermes cannot read {self.path.parent} ({self.folder_error}), so it cannot tell "
+            return (f"Bear cannot read {self.path.parent} ({self.folder_error}), so it cannot tell "
                     f"whether a plugin runs profile '{self.profile}' elsewhere. It does not run the "
                     "profile on this host until it can read that folder.")
         if self.plugin is None:
             return (f"Profile '{self.profile}' runs elsewhere: a plugin runs its backend (its marker "
-                    f"{self.path} could not be read), so Hermes does not run it on this host. Use the "
-                    "profile from the Hermes desktop app, or turn this off in the plugin (or delete the "
+                    f"{self.path} could not be read), so Bear does not run it on this host. Use the "
+                    "profile from the Bear desktop app, or turn this off in the plugin (or delete the "
                     "marker) to run it here.")
         return (f"Profile '{self.profile}' runs elsewhere: the '{self.plugin}' plugin runs its backend, "
-                "so Hermes does not run it on this host. Use the profile from the Hermes desktop app, "
+                "so Bear does not run it on this host. Use the profile from the Bear desktop app, "
                 f"or turn this off in the '{self.plugin}' plugin to run it here. If that plugin is no "
-                f"longer installed or no longer loads, deleting {self.path} lets Hermes run the profile "
+                f"longer installed or no longer loads, deleting {self.path} lets Bear run the profile "
                 "on this host again; do not delete it while the plugin still runs the profile.")
 
     def keys_note(self) -> str:
-        """One line for the commands that list keys (``hermes status``, ``hermes config``): values
+        """One line for the commands that list keys (``bear status``, ``bear config``): values
         in this home's ``.env`` are not read on this host, so they show as not set."""
         if self.folder_error is not None:
-            return (f"Hermes cannot read {self.path.parent}, so it reads no profile's .env keys on this "
+            return (f"Bear cannot read {self.path.parent}, so it reads no profile's .env keys on this "
                     "host: they show as not set here.")
         owner = f"the '{self.plugin}' plugin runs" if self.plugin is not None else "a plugin runs"
-        return (f"Profile '{self.profile}' runs elsewhere ({owner} its backend): Hermes does not read "
+        return (f"Profile '{self.profile}' runs elsewhere ({owner} its backend): Bear does not read "
                 "its .env keys on this host, so they show as not set here.")
 
     def backend_note(self) -> str:
-        """One line for the lists of ``hermes serve`` / ``hermes dashboard`` backends (the backend
+        """One line for the lists of ``bear serve`` / ``bear dashboard`` backends (the backend
         migration's report, the dashboard's rows): a backend of this home is not one to move."""
         if self.folder_error is not None:
-            return (f"Hermes cannot read {self.path.parent}, so it cannot tell whether a plugin runs "
+            return (f"Bear cannot read {self.path.parent}, so it cannot tell whether a plugin runs "
                     f"profile '{self.profile}' elsewhere: it does not move this backend to the gateway "
                     "on this host.")
         owner = f"the '{self.plugin}' plugin runs" if self.plugin is not None else "a plugin runs"
-        return (f"Profile '{self.profile}' runs elsewhere ({owner} its backend): Hermes does not move "
+        return (f"Profile '{self.profile}' runs elsewhere ({owner} its backend): Bear does not move "
                 "this backend to the gateway on this host.")
 
 
@@ -146,7 +146,7 @@ class ProfileRunsElsewhere(RuntimeError):
 
 
 def run_elsewhere_dir(root: str | Path | None = None) -> Path:
-    """The marker folder under *root* (default: this process's Hermes root)."""
+    """The marker folder under *root* (default: this process's Bear root)."""
     if root is None:
         from hermes_constants import get_default_hermes_root
         root = get_default_hermes_root()
@@ -399,7 +399,7 @@ def without_profiles_run_elsewhere(profiles: list[tuple[str, Path]]) -> list[tup
 def require_home_runs_here(home: str | Path | None = None) -> None:
     """Raise :class:`ProfileRunsElsewhere` when a plugin runs the profile at *home* elsewhere.
 
-    *home* defaults to this process's Hermes home, which a multi-profile host binds per agent
+    *home* defaults to this process's Bear home, which a multi-profile host binds per agent
     build, so the host still serves the profiles that are not marked.
     """
     if home is None:

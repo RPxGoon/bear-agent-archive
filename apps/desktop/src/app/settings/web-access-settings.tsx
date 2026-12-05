@@ -34,13 +34,13 @@ import { SettingsCard, SettingsGroup, SettingsOverview, SettingsPageDescription 
 
 const RESTART_POLL_MS = 1500
 const RESTART_TIMEOUT_MS = 90_000
-// `hermes config set webapp.*` and a gateway restarted elsewhere change the status behind the pane's
+// `bear config set webapp.*` and a gateway restarted elsewhere change the status behind the pane's
 // back: re-read it when the window regains focus or comes back into view, and on a slow poll while
 // it is visible (react-query pauses the interval in the background).
 const STATUS_POLL_MS = 10_000
 // While a Start builds and registers, the status names its step: read it often enough to follow.
 const START_PROGRESS_POLL_MS = 1000
-// Hermes has one owner: why a sign-in that admits several accounts warrants a warning, and what to do instead.
+// Bear has one owner: why a sign-in that admits several accounts warrants a warning, and what to do instead.
 const ONE_OWNER_DOCS_URL = bearDocsUrl('user-guide/features/web-dashboard.md#one-owner-per-hermes')
 
 /**

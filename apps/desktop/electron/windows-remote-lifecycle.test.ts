@@ -298,7 +298,7 @@ test('Windows relaunch gate uses strict install-wide marker parsing and fail-clo
   assert.doesNotMatch(script, /ErrorAction SilentlyContinue/)
 })
 
-test('Windows probe validates Hermes and Python topology before selection', async () => {
+test('Windows probe validates Bear and Python topology before selection', async () => {
   let script = ''
   await probeWindowsRemote(
     sshWith(async (command, options) => {
@@ -383,7 +383,7 @@ test('Windows probe tolerates CLIXML progress-stream pollution around the probe 
 })
 
 test('Windows probe still rejects output that is not platform JSON', async () => {
-  await assert.rejects(probeWindowsRemote(sshWith(async () => 'hermes is not installed on this host')))
+  await assert.rejects(probeWindowsRemote(sshWith(async () => 'bear is not installed on this host')))
   await assert.rejects(
     probeWindowsRemote(
       sshWith(async () => JSON.stringify({ os: 'Windows' }) + '\n' + JSON.stringify({ unrelated: true }))
@@ -736,7 +736,7 @@ test('platform detection surfaces transport failures as themselves, not unsuppor
           throw new Error('not recognized')
         }
 
-        throw new Error('Hermes is not installed on the remote Windows host.')
+        throw new Error('Bear is not installed on the remote Windows host.')
       })
     ),
     (err: any) => err.kind === 'unsupported-platform' && /Hermes is not installed/.test(err.message)
@@ -750,13 +750,13 @@ test('platform detection surfaces transport failures as themselves, not unsuppor
         }
 
         throw new Error(
-          '#< CLIXML <Objs><S S="progress">module load</S><S S="Error">The remote Hermes Python runtime was not found._x000D__x000A_</S></Objs>'
+          '#< CLIXML <Objs><S S="progress">module load</S><S S="Error">The remote Bear Python runtime was not found._x000D__x000A_</S></Objs>'
         )
       })
     ),
     (err: any) =>
       err.kind === 'unsupported-platform' &&
-      /probe: The remote Hermes Python runtime was not found\./.test(err.message) &&
+      /probe: The remote Bear Python runtime was not found\./.test(err.message) &&
       !/CLIXML|module load/.test(err.message)
   )
 })

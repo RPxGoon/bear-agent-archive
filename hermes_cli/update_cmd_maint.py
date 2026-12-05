@@ -1,4 +1,4 @@
-"""Post-update maintenance for ``hermes update``: pre-update backup snapshot, state-db verify/restore, curator/FTS notices, FHS path guard, completion summary.
+"""Post-update maintenance for ``bear update``: pre-update backup snapshot, state-db verify/restore, curator/FTS notices, FHS path guard, completion summary.
 
 Split out of ``update_cmd.py``, which re-imports every name so ``hermes_cli.update_cmd.<name>``
 still resolves/monkeypatches. Origin helpers are imported lazily per function (no cycle;
@@ -38,8 +38,8 @@ _PRE_UPDATE_SNAPSHOT_MAX_FILE_SIZE = 1 << 30  # 1 GiB
 #: Reinstalling through the official installer swaps in a Python whose SQLite is safe; the
 #: one-liner differs per OS (mirrors ``uninstall._REINSTALL_HINT``). windows -> command
 _REINSTALL_ONE_LINER = {
-    True: "iex (irm https://hermes-agent.nousresearch.com/install.ps1)",
-    False: "curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash",
+    True: "iex (irm https://raw.githubusercontent.com/RPxGoon/bear-agent/main/scripts/install.ps1)",
+    False: "curl -fsSL https://raw.githubusercontent.com/RPxGoon/bear-agent/main/scripts/install.sh | bash",
 }
 
 
@@ -50,9 +50,9 @@ def _sqlite_partial_completion_lines(sqlite_version: str) -> list[str]:
     from hermes_cli.update_cmd import _m
     return [
         f"⚠ Update partially complete — your Python's SQLite ({sqlite_version}) has a known "
-        "corruption bug. Hermes works, but sessions could be damaged.",
+        "corruption bug. Bear works, but sessions could be damaged.",
         f"  Fix: run the installer again ({_REINSTALL_ONE_LINER[bool(_m()._is_windows())]}) "
-        "which installs a safe Python, then run `hermes doctor` to confirm.",
+        "which installs a safe Python, then run `bear doctor` to confirm.",
     ]
 
 
@@ -102,8 +102,8 @@ def _print_curator_first_run_notice() -> None:
         f"~{days}d after installation; only agent-created skills are in "
         f"scope and nothing is ever auto-deleted (archive is recoverable)."
     )
-    print("  Preview now:  hermes curator run --dry-run")
-    print("  Pause it:     hermes curator pause")
+    print("  Preview now:  bear curator run --dry-run")
+    print("  Pause it:     bear curator pause")
     print("  Docs:         https://github.com/RPxGoon/bear-agent/blob/main/website/docs/user-guide/features/curator.md")
 
 
@@ -154,11 +154,11 @@ def _print_fts_optimize_available_notice() -> None:
         print()
         print("◆ Session database optimization incomplete")
         print(
-            "  A previous `hermes sessions optimize-storage` run was "
+            "  A previous `bear sessions optimize-storage` run was "
             "interrupted. Search still works; re-run the command to resume "
             "and finish reclaiming disk:"
         )
-        print("    hermes sessions optimize-storage")
+        print("    bear sessions optimize-storage")
         return
 
     print()
@@ -190,7 +190,7 @@ def _print_fts_optimize_available_notice() -> None:
             "optimization, but a later release changed it. Running the "
             "command again rebuilds it in the current layout."
         )
-    print("  Run when convenient:  hermes sessions optimize-storage")
+    print("  Run when convenient:  bear sessions optimize-storage")
     print(
         "  It runs in the foreground with a progress bar, is safe to "
         "interrupt/re-run, and never changes your conversations."
@@ -221,7 +221,7 @@ def _print_curator_recent_run_notice() -> None:
         print(f"ℹ Skill curator — last run {_format_time_ago(last_run_at)}")
         for line in summary.splitlines():
             print(f"  {line}")
-        print("  (This message shows once per curator run. View anytime: hermes curator status)")
+        print("  (This message shows once per curator run. View anytime: bear curator status)")
 
     with suppress(Exception):
         state["last_run_summary_shown_at"] = last_run_at
@@ -290,7 +290,7 @@ def _refresh_dashboard_after_update(*, already_restarted_units: set[str] | None 
         print()
         print(f"⚠ Could not refresh running dashboard/serve process(es): {exc}")
         print("  If one is still running, restart it so it serves the updated code:")
-        print("    hermes dashboard --port <port>   (or: systemctl --user restart hermes-dashboard)")
+        print("    bear dashboard --port <port>   (or: systemctl --user restart hermes-dashboard)")
         return set()
     unrecovered = {int(pid) for pid in stop_result.get("unrecovered") or ()}
     if not unrecovered:
@@ -299,7 +299,7 @@ def _refresh_dashboard_after_update(*, already_restarted_units: set[str] | None 
     print()
     print("⚠ A web dashboard/serve process was stopped during update and could not be auto-restarted.")
     print("  Re-launch it when you want the web UI back:")
-    print("    hermes dashboard --port <port>")
+    print("    bear dashboard --port <port>")
     return unrecovered
 
 
@@ -370,7 +370,7 @@ def _post_update_sqlite_runtime_status():
 
 
 def _print_verified_update_completion(message: str) -> bool:
-    """Print a success completion only after probing the next Hermes runtime."""
+    """Print a success completion only after probing the next Bear runtime."""
     from hermes_cli.update_cmd import _post_update_sqlite_runtime_status
     if not message.startswith("✓"):
         _print_update_completion(message)
@@ -510,7 +510,7 @@ def _print_restore_refused() -> None:
     print("  ✗ Auto-restore refused or failed; state.db was not restored.")
     print("    Stop the owning runtime and close database handles before retrying.")
     print("    If the canonical runtime epoch is unreadable, do not restore in place:")
-    print("    use `hermes sessions recover --source <snapshot> --output <separate-path>`")
+    print("    use `bear sessions recover --source <snapshot> --output <separate-path>`")
     print("    to salvage transcripts into a separate output.")
 
 
@@ -567,14 +567,14 @@ def _keep_and_restore_state_db(state_path: Path, snap_state: Path) -> bool:
         if kept.exists() and not _state_db_unchanged_since_kept(state_path, kept):
             print("  ✗ Auto-restore failed part-way; state.db may be missing or changed.")
             print(f"    The pre-restore state.db is kept at {kept}")
-            print(f"    Salvage it with `hermes sessions recover --source {kept} --output <new-path> --allow-partial`")
+            print(f"    Salvage it with `bear sessions recover --source {kept} --output <new-path> --allow-partial`")
             return False
         _discard_kept_state_db(kept)
         _print_restore_refused()
         return False
     print(f"  ⚠ Replaced state.db kept at {kept}")
     print(f"    Rows newer than snapshot {snap_state.parent.name} are only there: salvage them with")
-    print(f"    `hermes sessions recover --source {kept} --output <new-path> --allow-partial`")
+    print(f"    `bear sessions recover --source {kept} --output <new-path> --allow-partial`")
     # The restore ran; only SQLite finding bad bytes in the result is a failure (#147938).
     restored = verify_sqlite_integrity(state_path, check_header=True, run_pragma=True)
     # Only a result SQLite read cleanly is compared; a locked one (valid None) stays deferred (#147938).
@@ -592,7 +592,7 @@ def _keep_and_restore_state_db(state_path: Path, snap_state: Path) -> bool:
 def _restore_if_still_damaged(state_path: Path, snap_state: Path, *, label: str, snapshot_id: str) -> None:
     """Re-verify state.db under the maintenance reservation, and restore only if it is still bad.
 
-    The guard's first verdict is read without the reservation: a repair (``hermes sessions
+    The guard's first verdict is read without the reservation: a repair (``bear sessions
     recover``, a manual copy) finishing between that read and the reservation would otherwise be
     overwritten with this update's older snapshot. The reservation nests inside the restore's own.
     """
@@ -710,7 +710,7 @@ def _print_bundled_skills_sync_report() -> None:
         print(f"  ↑ {len(result['updated'])} updated: {', '.join(result['updated'])}")
     if result.get("user_modified"):
         print(f"  ~ {len(result['user_modified'])} user-modified (kept)")
-        print("    → see them: hermes skills list-modified  (diff/reset to resume updates)")
+        print("    → see them: bear skills list-modified  (diff/reset to resume updates)")
     if result.get("cleaned"):
         print(f"  − {len(result['cleaned'])} removed from manifest")
     if result.get("relocated"):
@@ -757,7 +757,7 @@ def _ensure_fhs_path_guard() -> None:
             # already parked the unit in a failed state (transient CHDIR / OOM / filesystem race after our
             # drain + exit-75), a plain `systemctl restart` can wedge against the RestartSec backoff and
             # leave the unit dead. Clearing the failed state first makes the restart idempotent. Mirrors the
-            # recovery path in `hermes gateway restart` (`systemd_restart()`) as of PR #20949.
+            # recovery path in `bear gateway restart` (`systemd_restart()`) as of PR #20949.
             capture_output=True,
             text=True, encoding="utf-8", errors="replace",
             timeout=10,
@@ -769,7 +769,7 @@ def _ensure_fhs_path_guard() -> None:
         return  # already on PATH, nothing to do
 
     path_line = 'export PATH="/usr/local/bin:$PATH"'
-    path_comment = "# Hermes Agent — ensure /usr/local/bin is on PATH (RHEL non-login shells)"
+    path_comment = "# Bear Agent — ensure /usr/local/bin is on PATH (RHEL non-login shells)"
     wrote_any = False
     for candidate in (".bashrc", ".bash_profile"):
         cfg = Path(home) / candidate
@@ -897,7 +897,7 @@ def _run_quick_snapshots() -> Optional[str]:
 
 
 def _run_full_backup() -> None:
-    """Zip HERMES_HOME under ``backups/`` (restorable via ``hermes import``). Never raises."""
+    """Zip HERMES_HOME under ``backups/`` (restorable via ``bear import``). Never raises."""
     try:
         from hermes_cli.backup import create_pre_update_backup
     except Exception as exc:
@@ -932,7 +932,7 @@ def _run_full_backup() -> None:
         size_bytes = 0
 
     from hermes_cli.sizefmt import format_bytes
-    # display_hermes_home so the user sees ~/.hermes/...
+    # display_hermes_home so the user sees ~/.bear/...
     try:
         from hermes_constants import get_hermes_home, display_hermes_home
         display_path = f"{display_hermes_home()}/{out_path.relative_to(get_hermes_home())}"
@@ -940,7 +940,7 @@ def _run_full_backup() -> None:
         display_path = str(out_path)
 
     print(f"  Saved:    {display_path} ({format_bytes(size_bytes)}, {elapsed:.1f}s)")
-    print(f"  Restore:  hermes import {out_path}")
+    print(f"  Restore:  bear import {out_path}")
     print("  Disable:  set updates.pre_update_backup: quick (or off) in config.yaml")
     print()
 
@@ -950,7 +950,7 @@ def _run_pre_update_backup(args) -> Optional[str]:
 
     ``off`` — nothing. ``quick`` (default) — snapshot of critical small files under
     ``state-snapshots/``, files over 1 GiB skipped so a bloated state.db can't stall the update.
-    ``full`` — quick snapshot PLUS a zip of HERMES_HOME under ``backups/`` (``hermes import``).
+    ``full`` — quick snapshot PLUS a zip of HERMES_HOME under ``backups/`` (``bear import``).
 
     Explicit user opt-out is honored fully. See #34600.
     """
@@ -1015,7 +1015,7 @@ def _sweep_bytecode_after_update(branch: str) -> None:
         _m()._refresh_bootstrap_cache_scripts(branch)
     except Exception as exc:  # health: allow BLE001 -- refreshed again by the next update
         record_followup("bootstrap_scripts", str(exc) or type(exc).__name__,
-                        retry="the next `hermes update` refreshes them")
+                        retry="the next `bear update` refreshes them")
 
 
 def _profile_skill_sync_status(r) -> str:
@@ -1071,7 +1071,7 @@ def _refresh_cua_driver_after_update() -> None:
         # The scheduled task targets a versioned binary. Selecting a new pin
         # without re-registering leaves it stale; registration requires UAC.
         print("\n→ Windows cua-driver refresh deferred (autostart registration requires UAC).")
-        print("  Run `hermes computer-use install --upgrade` in an interactive terminal.")
+        print("  Run `bear computer-use install --upgrade` in an interactive terminal.")
         return
     print("\n→ Preparing pinned cua-driver (Computer Use)...")
     if sys.platform == "darwin":
@@ -1088,7 +1088,7 @@ def _install_default_tools_after_update() -> None:
     cua-driver). browser_exec's engine (browser-harness) is a venv dependency.
 
     Runs at the end of both the installers (via the source completion) and
-    ``hermes update``: a source update re-syncs only the venv, so a tool that became
+    ``bear update``: a source update re-syncs only the venv, so a tool that became
     a default after this install was created would never arrive otherwise. Declined
     packages stay declined (pm/defaults.py). A failed download warns and never fails.
     """
@@ -1099,7 +1099,7 @@ def _install_default_tools_after_update() -> None:
     from pm.paths import lockfile_path
 
     # Sealed payloads ship their tools; the lazy-install policy (config or the
-    # Docker/test bridge) means the user asked Hermes not to fetch on its own.
+    # Docker/test bridge) means the user asked Bear not to fetch on its own.
     if sealed() or not lazy_installs_allowed():
         return
     for name in default_packages(Lockfile(lockfile_path()).names()):
@@ -1110,12 +1110,12 @@ def _install_default_tools_after_update() -> None:
             with suppress(pm.InstallError, OSError):
                 pm.ensure(name, explicit=True, verify=False)
             continue
-        print(f"\n→ Installing {name} (default tool; opt out with `hermes pm install --without {name}`)...")
+        print(f"\n→ Installing {name} (default tool; opt out with `bear pm install --without {name}`)...")
         try:
             pm.ensure(name, explicit=True)
         except (pm.InstallError, OSError) as exc:
             print(f"  ⚠ {name} was not installed: {exc}")
-            print(f"    Retry with: hermes pm install {name}")
+            print(f"    Retry with: bear pm install {name}")
 
 
 def _print_checkpoint_footprint_notice() -> None:
@@ -1198,7 +1198,7 @@ def _run_post_update_maintenance(
     if sys.platform == "darwin" and had_desktop_app_before_update:
         print()
         print(
-            "  ℹ macOS: if Hermes re-prompts for permissions you already "
+            "  ℹ macOS: if Bear re-prompts for permissions you already "
             "granted (toggle shows ON), the stored grant is stale — run "
             "`tccutil reset ScreenCapture com.nousresearch.hermes` (repeat "
             "per affected service), toggle it ON in System Settings, then "

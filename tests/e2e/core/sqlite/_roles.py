@@ -122,7 +122,7 @@ def _fd_count() -> int:
 
 
 def _stray_close(db_path: Path) -> None:
-    """What a plugin, a tool read of ~/.hermes or a header probe does: open + close the live files in THIS
+    """What a plugin, a tool read of ~/.bear or a header probe does: open + close the live files in THIS
     process. POSIX drops every lock this process holds on the inode (sqlite.org/howtocorrupt.html §2.2)."""
     for suffix in ("", "-shm", "-wal"):
         try:
@@ -223,7 +223,7 @@ def role_reader(a: dict, out: Out) -> int:
 
 
 def role_churn(a: dict, out: Out) -> int:
-    """`hermes sessions list` / doctor / cron-guard shape: open, read, close — ``iterations`` times in one
+    """`bear sessions list` / doctor / cron-guard shape: open, read, close — ``iterations`` times in one
     process, alternating the production store with a bare sqlite3 opener (sqlite3 shell, backup tool).
     The fd count must not grow with the number of cycles."""
     db_path = Path(a["db"])

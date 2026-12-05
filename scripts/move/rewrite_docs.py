@@ -21,7 +21,7 @@ Text it reads: ``*.md``, ``*.mdx``, ``*.txt`` whole; ``*.yaml``/``*.yml``/``*.ya
    an import statement that parses as Python and starts its line. ``from providers like Daloopa`` is English:
    it does not parse, so it stays. A bare word alone (backticked or not) is never rewritten.
 
-Left alone, and counted as ``skip-*``: a path behind any ``/`` (``~/.hermes/cron/``, ``$HERMES_HOME/...``,
+Left alone, and counted as ``skip-*``: a path behind any ``/`` (``~/.bear/cron/``, ``$HERMES_HOME/...``,
 ``./x``); bare directories that also name HERMES_HOME dirs or other projects' dirs (``tools/``, ``cron/``), and a
 glob that takes every file of one (``cron/*``, ``plugins/**``); a glob that also matches a file that stayed,
 or whose files were renamed or went to different folders (``tools/*.py`` when three files left ``tools/``);

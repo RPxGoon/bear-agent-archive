@@ -1,4 +1,4 @@
-"""``hermes peer`` reads a peer's "no such profile" 404 by its typed code, not by its English sentence.
+"""``bear peer`` reads a peer's "no such profile" 404 by its typed code, not by its English sentence.
 
 The ``/p/<profile>/`` prefix middleware answers a profile the gateway does not have with
 ``{"error": "Unknown or unconfigured profile", "code": "profile_unknown"}`` (that body is pinned in

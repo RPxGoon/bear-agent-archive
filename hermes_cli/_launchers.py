@@ -106,7 +106,7 @@ def sealed_service_launcher(repo_root: Path) -> Path | None:
 
     Publishing a launcher into the app breaks its code signature, and the next app update deletes
     it. The app's own launcher keeps its path across updates and caches bytecode outside the app.
-    The canonical name, never a channel's qualified alias: gateway identity checks match ``hermes``.
+    The canonical name, never a channel's qualified alias: gateway identity checks match ``bear``.
     Only macOS: a Linux bundle is an AppImage that mounts at a new path on every launch.
     """
     root = Path(repo_root).resolve()
@@ -123,7 +123,7 @@ def publishes_service_launcher(repo_root: Path) -> bool:
             and resolve_store_python(repo_root, publication=True) is not None)
 
 
-#: Bear Agent's own name for the ``hermes`` command, published next to it on PATH.
+#: Bear Agent's own name for the ``bear`` command, published next to it on PATH.
 BEAR_COMMAND = "bear"
 
 #: Launcher command names — keep in lockstep with scripts/install.ps1
@@ -458,13 +458,13 @@ def _hermes_closure_repair():
             from hermes_cli import _early_recovery
             restored = _early_recovery.restore_interrupted_pull(root)
     except Exception as exc:
-        said.write('hermes: the checkout cannot start after an interrupted `hermes update`, and it was not '
+        said.write('hermes: the checkout cannot start after an interrupted `bear update`, and it was not '
                    'repaired: %s\\n' % (exc,))
     if restored:
-        sys.stderr.write('hermes: the checkout could not start after an interrupted `hermes update`; '
+        sys.stderr.write('hermes: the checkout could not start after an interrupted `bear update`; '
                          'repaired it with the recovery code saved before the update.\\n' + said.getvalue())
         _early_recovery.relaunch_after_restore()
-    sys.stderr.write(said.getvalue() or 'hermes: the checkout cannot start after an interrupted `hermes update`; '
+    sys.stderr.write(said.getvalue() or 'hermes: the checkout cannot start after an interrupted `bear update`; '
                      'launch again once the update that owns it finishes.\\n')
     raise SystemExit(1)
 """
@@ -590,8 +590,8 @@ def _owns_launcher(target: Path, root: Path) -> bool:
     return False
 
 
-#: User-bin commands that forward to another install launcher. ``bear`` execs ``hermes`` (not its own entry
-#: point) so every running process still carries the ``hermes`` name the gateway/updater identity checks read.
+#: User-bin commands that forward to another install launcher. ``bear`` execs ``bear`` (not its own entry
+#: point) so every running process still carries the ``bear`` name the gateway/updater identity checks read.
 _CONVENIENCE_COMMANDS = {
     "hermes-agent": lambda root: [str(root / ".hermes/bin/hermes"), "--run-module", "run_agent"],
     BEAR_COMMAND: lambda root: [str(root / ".hermes/bin/hermes")],
@@ -652,7 +652,7 @@ def _retire_exe(exe: Path) -> bool:
 
     Windows refuses to delete a mapped image but allows renaming it, and the
     launcher a Python repin has to retire is usually the one running
-    ``hermes update`` (or the launch retrying its owed launcher step), so a
+    ``bear update`` (or the launch retrying its owed launcher step), so a
     plain unlink left every repinned update owing launchers -- and the install
     stamp -- forever. The aside copy goes on the next publication once its
     process has exited."""
@@ -821,7 +821,7 @@ def _kept_shared_launcher(name: str, local: Path, store: Path, own: Path | None)
 
     Checkout launchers are shared by every HERMES_HOME; a launch under one
     data root must never repoint them at another root's interpreter (#123238):
-    once that root is deleted, every hermes breaks. Keep the file when it
+    once that root is deleted, every bear breaks. Keep the file when it
     execs a live interpreter outside *store*. Missing launchers, dead
     interpreters and same-store repins still publish. A launcher whose
     interpreter is gone is never left in front of a kept one: PATHEXT resolves
@@ -1020,7 +1020,7 @@ def _read_environment_block(address: int) -> dict[str, str]:
 
 
 def new_console_hermes_root() -> Path | None:
-    """The Hermes root that a newly opened console resolves, or None when Windows cannot say."""
+    """The Bear root that a newly opened console resolves, or None when Windows cannot say."""
     from hermes_constants import hermes_root_for_environment
 
     environ = _new_console_environment()
@@ -1046,7 +1046,7 @@ def owns_user_path(root: Path) -> bool:
 
     logging.getLogger(__name__).info(
         "User PATH left unchanged: new consoles use %s, not %s",
-        console_root or "an unknown Hermes home", root)
+        console_root or "an unknown Bear home", root)
     return False
 
 
@@ -1099,8 +1099,8 @@ def _broadcast_environment_change() -> None:
 
 
 def _write_windows_bear(directory: Path) -> Path | None:
-    """``bear.cmd`` next to the published ``hermes`` launcher: it runs that launcher, so the agent
-    process is still ``hermes`` to every identity check."""
+    """``bear.cmd`` next to the published ``bear`` launcher: it runs that launcher, so the agent
+    process is still ``bear`` to every identity check."""
     body = '@"%~dp0hermes" %*\r\n'
     target = directory / f"{BEAR_COMMAND}.cmd"
     with suppress(OSError):
@@ -1120,7 +1120,7 @@ def _expose_windows_user_bin(root: Path, *, create: bool) -> dict:
 
     Commands there that start another checkout which still exists stay in
     place unless *root* is the home's own checkout: a review tree or worktree
-    started against the home leaves the installed ``hermes`` alone.
+    started against the home leaves the installed ``bear`` alone.
     """
     from hermes_constants import get_default_hermes_root
 
@@ -1173,7 +1173,7 @@ def _symlink_sealed_launchers(payload_bin) -> dict:
 
     Ownership guard mirrors expose_cli's wrapper logic: an existing
     entry is replaced only when it is ours — a symlink into THIS app
-    bundle's payload — or missing/broken. A user's own `hermes` (pipx,
+    bundle's payload — or missing/broken. A user's own `bear` (pipx,
     another checkout's wrapper) is never touched.
     """
     link_dir = Path.home() / ".local" / "bin"

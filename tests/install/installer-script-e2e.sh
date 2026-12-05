@@ -20,9 +20,9 @@
 # Phases (mirroring the windows driver):
 #   stage      bare-clone this checkout to serve.git, park main at OLD
 #   install    run OLD's scripts/install.sh under the redirect; assert the
-#              install landed on OLD with a working `hermes`
+#              install landed on OLD with a working `bear`
 #   update     advance served main to HEAD, apply ONE update method, assert
-#              the checkout landed on HEAD with a working `hermes`
+#              the checkout landed on HEAD with a working `bear`
 #
 # Usage:
 #   tests/install/installer-script-e2e.sh --update-method hermes-update|installer-script|installer-script+desktop
@@ -32,7 +32,7 @@
 #   --install-method installer-script          the plain one-liner (default)
 #                    installer-script+desktop  the one-liner with its desktop
 #                                              stage opted in (--include-desktop)
-#   --update-method  hermes-update      `hermes update`
+#   --update-method  hermes-update      `bear update`
 #                    installer-script   re-run install.sh (HEAD's copy)
 #                    installer-script+desktop  re-run with --include-desktop
 #                    hermes-desktop-app-update  launch the app via `hermes
@@ -177,8 +177,8 @@ ok "serve.git main = $OLD_SHA ($INSTALL_REF), update target $TARGET_SHA ($TARGET
 
 arm_source_redirect "$REPO_ROOT" "$WORK_ROOT" "$SERVE_REPO"
 
-# Isolated HOME: the runner's real one may carry a preinstalled hermes or a
-# developer config, and old installer scripts hardcode $HOME/.hermes (the
+# Isolated HOME: the runner's real one may carry a preinstalled bear or a
+# developer config, and old installer scripts hardcode $HOME/.bear (the
 # HERMES_HOME env override is newer than tags we sample). GIT_CONFIG_GLOBAL
 # above keeps working -- an explicit path wins over $HOME/.gitconfig.
 export HOME="$WORK_ROOT/home"
@@ -283,7 +283,7 @@ close_running_desktop() {
     "$HERMES_DESKTOP_USER_DATA_DIR/SingletonCookie"
 }
 
-# The redirect must stay at TRANSPORT level. `hermes update` resolves its
+# The redirect must stay at TRANSPORT level. `bear update` resolves its
 # update channel from the release archive and validates the record against
 # `git config --get remote.origin.url`; if the configured URL ever looked like
 # the rehearsal source, channel resolution would fail outright and the leg
@@ -452,7 +452,7 @@ case "$UPDATE_METHOD" in
     assert_desktop_artifact "$TARGET_LABEL"
     ;;
   hermes-desktop-app-update)
-    # The real user surface: `hermes desktop` launches the app, the user
+    # The real user surface: `bear desktop` launches the app, the user
     # clicks Settings -> About -> Update now. Playwright must OWN the spawn
     # (it needs the inspection pipe), so the driver intercepts the product's
     # own launch call - argv/cwd/env captured at the spawn site by

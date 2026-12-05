@@ -78,11 +78,11 @@ def warn_stale_system_unit_left_running(svc_name: str, unit_home: str) -> None:
     # sudo normally drops HERMES_HOME, and the home names the unit (hashed service names): pin it.
     home_arg = f"env HERMES_HOME={shlex.quote(unit_home)} " if unit_home else ""
     print(
-        f"  ⚠ {svc_name} launches a different command than this Hermes install generates, and this\n"
+        f"  ⚠ {svc_name} launches a different command than this Bear install generates, and this\n"
         f"    non-root update cannot rewrite /etc/systemd/system. Restarting it could boot the previous\n"
         f"    interpreter against the new dependencies, so this update did not restart it.\n"
         f"    Refresh and restart it as root:\n"
-        f"      sudo {home_arg}hermes gateway restart --system"
+        f"      sudo {home_arg}bear gateway restart --system"
     )
 
 
@@ -156,7 +156,7 @@ def signal_stale_fleet_survivors(fleet: list, restart, drain_budget: float) -> l
         if isinstance(stopped, set):
             stopped.update(manual)
         print(f"  → Stopped {len(manual)} manual gateway process(es) that had no supervisor to respawn them")
-        print("    Restart manually: hermes gateway run")
+        print("    Restart manually: bear gateway run")
         if len(manual) > 1:
-            print("    (or: hermes -p <profile> gateway run  for each profile)")
+            print("    (or: bear -p <profile> gateway run  for each profile)")
     return signalled

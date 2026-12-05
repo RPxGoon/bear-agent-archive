@@ -1,6 +1,6 @@
 """Lane-private helpers for the upgrade / install-integrity and config round-trip suites.
 
-Every Hermes process these suites spawn runs:
+Every Bear process these suites spawn runs:
 
 * with a HOME/HERMES_HOME under the test's tmp dir and an environment built from an
   allowlist (no inherited ``*_API_KEY`` / ``HERMES_*``), so only the fake provider is
@@ -8,7 +8,7 @@ Every Hermes process these suites spawn runs:
 * inside a ``bwrap`` sandbox when bubblewrap is usable: its own PID namespace (the
   updater's process-table scans cannot see, let alone signal, any real gateway on the
   host), a tmpfs over ``/run/user/<uid>`` (no user systemd bus), the real
-  ``~/.hermes`` bind-mounted read-only, and ``--die-with-parent`` so killing the
+  ``~/.bear`` bind-mounted read-only, and ``--die-with-parent`` so killing the
   sandbox kills every descendant (no orphans);
 * with ``systemctl``/``launchctl``/``sudo``/``loginctl`` shims first on PATH that log
   their argv and fail, so a service-restart attempt is observable and never reaches a
@@ -143,7 +143,7 @@ def isolated_env(
     )
     (root / "run").mkdir(parents=True, exist_ok=True)
     # Reuse the host uv cache (read/write, uv is concurrency-safe) so dependency syncs are
-    # warm; never the real ~/.hermes.
+    # warm; never the real ~/.bear.
     real_uv_cache = Path(os.environ.get("UV_CACHE_DIR") or REAL_HOME / ".cache" / "uv")
     if real_uv_cache.is_dir():
         env["UV_CACHE_DIR"] = str(real_uv_cache)

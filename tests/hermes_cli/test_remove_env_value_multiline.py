@@ -2,7 +2,7 @@
 the loader's parser, reads such a value whole, so the key's whole assignments, as it reads them, are removed,
 and every other byte stays (line endings and the file's mode included). A look-alike line inside another value
 is part of that value. A file the rewrite would re-encode (not UTF-8) is refused when it has an assignment to
-remove. Any other file takes the line-by-line path, unchanged. ``hermes dashboard password`` removes its
+remove. Any other file takes the line-by-line path, unchanged. ``bear dashboard password`` removes its
 overrides through this one API. Follow-up to #157393.
 """
 import os

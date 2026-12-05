@@ -101,7 +101,7 @@ def test_the_url_in_the_launch_environment_starts_one_supervised_watcher(monkeyp
 
 
 def test_a_gateway_started_for_a_named_profile_does_not_report(tmp_path, monkeypatch):
-    """The image starts each profile's gateway as ``hermes -p <name> gateway run``: same container
+    """The image starts each profile's gateway as ``bear -p <name> gateway run``: same container
     environment, so the same stamp, but its home is ``<root>/profiles/<name>``."""
     profile_home = tmp_path / "hermes_test" / "profiles" / "coder"
     profile_home.mkdir(parents=True)

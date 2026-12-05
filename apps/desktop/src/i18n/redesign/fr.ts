@@ -23,7 +23,7 @@ export const frRedesign: RedesignOverlay = {
     },
     guide: {
       upgradeRequired:
-        'Bear sur cette machine doit être mis à jour pour la configuration sans discussion. Sur cette machine, exécutez hermes update, redémarrez Bear, puis réessayez. Vos discussions restent inchangées.'
+        'Bear sur cette machine doit être mis à jour pour la configuration sans discussion. Sur cette machine, exécutez bear update, redémarrez Bear, puis réessayez. Vos discussions restent inchangées.'
     }
   },
   connectors: {
@@ -113,14 +113,14 @@ export const frRedesign: RedesignOverlay = {
     },
     desktopCommands: {
       configFooter:
-        'Modifiez les réglages dans Réglages, ou éditez config.yaml avec `hermes config edit` sur la machine qui exécute Bear.',
+        'Modifiez les réglages dans Réglages, ou éditez config.yaml avec `bear config edit` sur la machine qui exécute Bear.',
       saveLegacyRefused:
         'Non enregistré : Bear sur cette machine ne peut pas exporter de copie expurgée, nommée ou autre que JSON. Mettez à jour Bear, ou lancez /save sans option pour écrire le JSON brut sur cette machine.',
       savedOnHost: (path: string) => `Enregistré sur la machine qui exécute Bear : ${path}`,
       exportRemote:
-        '/export empaquette un agent depuis la machine qui exécute Bear, qui n’est pas cet appareil. Lancez `hermes profile export` sur cette machine.',
+        '/export empaquette un agent depuis la machine qui exécute Bear, qui n’est pas cet appareil. Lancez `bear profile export` sur cette machine.',
       importRemote:
-        '/import installe un agent sur la machine qui exécute Bear, qui n’est pas cet appareil. Lancez `hermes profile import <archive>` sur cette machine.',
+        '/import installe un agent sur la machine qui exécute Bear, qui n’est pas cet appareil. Lancez `bear profile import <archive>` sur cette machine.',
       checkpointsDisabled:
         'Les points de restauration ne sont pas activés pour cette discussion (définissez checkpoints.enabled dans config.yaml).',
       backupUsage: 'utilisation : /backup export [agent] | /backup import — /backup snapshot s’exécute dans le terminal'
@@ -579,7 +579,7 @@ export const frRedesign: RedesignOverlay = {
     failedImport: 'Échec de l’importation de l’agent',
     failedExport: 'Échec de l’exportation de l’agent',
     exportNeedsHost: name =>
-      `Le navigateur ne peut pas enregistrer une archive d’agent. Sur la machine qui exécute Bear, exécutez : hermes profile export ${name}`,
+      `Le navigateur ne peut pas enregistrer une archive d’agent. Sur la machine qui exécute Bear, exécutez : bear profile export ${name}`,
     allProfiles: 'Tous les agents',
     showAllProfiles: 'Afficher tous les agents',
     manageProfiles: 'Gérer les agents…',
@@ -918,7 +918,7 @@ export const frRedesign: RedesignOverlay = {
       timedOutSystemLine:
         'Le délai d’approbation a expiré — la commande n’a pas été exécutée. Demandez à l’agent de réessayer ou augmentez la limite dans Paramètres → Sécurité → Délai d’approbation.',
       alwaysDescription: pattern =>
-        `Cela ajoute le motif « ${pattern} » à votre liste d’autorisation permanente (~/.hermes/config.yaml). L’agent ne redemandera plus pour ce type de commande — que ce soit dans cette discussion ou dans une discussion future.`,
+        `Cela ajoute le motif « ${pattern} » à votre liste d’autorisation permanente (~/.bear/config.yaml). L’agent ne redemandera plus pour ce type de commande — que ce soit dans cette discussion ou dans une discussion future.`,
       allowSession: 'Autoriser pour cette discussion'
     },
     clarify: {

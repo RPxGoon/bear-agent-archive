@@ -5,7 +5,7 @@ Any other failure is not retried: a retry of a deterministic red only doubles th
 Drives tests/install/e2e-assets/leg_retry.py as the workflows do, with a fake phase
 driver standing in for windows-e2e.ps1 / macos-desktop-e2e.sh / installer-script-e2e.sh.
 The fake's update phase is called "upgrade": the live-system guard refuses any child argv
-that pairs a hermes path with an ``update`` word.
+that pairs a bear path with an ``update`` word.
 """
 from __future__ import annotations
 

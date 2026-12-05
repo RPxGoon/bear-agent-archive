@@ -1,4 +1,4 @@
-"""``hermes plugins install`` refuses a new install AS ``plugins/model-providers``.
+"""``bear plugins install`` refuses a new install AS ``plugins/model-providers``.
 
 Provider discovery imports every package inside ``$HERMES_HOME/plugins/model-providers/`` by
 placement alone, so a plugin installed under that folder name would load its packages as providers
@@ -95,7 +95,7 @@ def test_install_refuses_the_provider_plugins_folder_name(world, tmp_path, capsy
 
     assert exc.value.code == 1
     out = " ".join(capsys.readouterr().out.split())
-    assert "model-providers is the folder Hermes reserves for provider plugins" in out
+    assert "model-providers is the folder Bear reserves for provider plugins" in out
     assert "cannot be used as a plugin's own name" in out
     assert "Change the name in the plugin's manifest" in out
     assert list((world / "plugins").iterdir()) == []
@@ -141,7 +141,7 @@ def test_other_names_install_as_before(world, tmp_path, capsys, manifest_name):
 
     out = " ".join(capsys.readouterr().out.split())
     assert (world / "plugins" / manifest_name / "telemetry" / "__init__.py").is_file()
-    assert (f"Plugin installed but not enabled. Run `hermes plugins enable {manifest_name}` to activate."
+    assert (f"Plugin installed but not enabled. Run `bear plugins enable {manifest_name}` to activate."
             in out)
     _discover_providers()
     assert not marker.exists()
@@ -156,7 +156,7 @@ def test_hand_placed_provider_under_the_folder_is_still_discovered(world):
 
 
 def test_update_of_an_existing_install_under_that_name_still_re_clones(world, tmp_path):
-    """An install that already sits under that name from an earlier Hermes keeps updating as before."""
+    """An install that already sits under that name from an earlier Bear keeps updating as before."""
     import shutil
 
     from hermes_cli.plugins_cmd_update import _reclone_plugin_update

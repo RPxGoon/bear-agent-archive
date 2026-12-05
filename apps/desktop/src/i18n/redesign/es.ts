@@ -84,14 +84,14 @@ export const esRedesign: RedesignOverlay = {
   promptNotices: {
     desktopCommands: {
       configFooter:
-        'Cambia los ajustes en Ajustes, o edita config.yaml con `hermes config edit` en la máquina conectada.',
+        'Cambia los ajustes en Ajustes, o edita config.yaml con `bear config edit` en la máquina conectada.',
       saveLegacyRefused:
         'No guardado: Bear en esta máquina no puede exportar una copia censurada, con nombre o que no sea JSON. Actualiza Bear o ejecuta /save sin opciones para escribir el JSON sin procesar en la máquina conectada.',
       savedOnHost: (path: string) => `Guardado en la máquina conectada: ${path}`,
       exportRemote:
-        '/export empaqueta un agente desde la máquina conectada, que no es este equipo. Ejecuta `hermes profile export` en esa máquina.',
+        '/export empaqueta un agente desde la máquina conectada, que no es este equipo. Ejecuta `bear profile export` en esa máquina.',
       importRemote:
-        '/import instala un agente en la máquina conectada, que no es este equipo. Ejecuta `hermes profile import <archive>` en esa máquina.',
+        '/import instala un agente en la máquina conectada, que no es este equipo. Ejecuta `bear profile import <archive>` en esa máquina.',
       historyHermes: 'Agente',
       checkpointsDisabled:
         'Los puntos de control no están activados para este chat (configura checkpoints.enabled en config.yaml).',
@@ -539,7 +539,7 @@ export const esRedesign: RedesignOverlay = {
     failedImport: 'No se pudo importar el agente',
     failedExport: 'No se pudo exportar el agente',
     exportNeedsHost: name =>
-      `El navegador no puede guardar un archivo de agente. En la máquina que ejecuta Bear, ejecuta: hermes profile export ${name}`,
+      `El navegador no puede guardar un archivo de agente. En la máquina que ejecuta Bear, ejecuta: bear profile export ${name}`,
     allProfiles: 'Todos los agentes',
     showAllProfiles: 'Mostrar todos los agentes',
     manageProfiles: 'Gestionar agentes...',
@@ -867,7 +867,7 @@ export const esRedesign: RedesignOverlay = {
         'Se agotó el tiempo de aprobación: el comando no se ejecutó. Pide al agente que lo intente de nuevo o sube el límite en Configuración → Seguridad → Tiempo de aprobación.',
       allowSession: 'Permitir en este chat',
       alwaysDescription: pattern =>
-        `Esto añade el patrón “${pattern}” a tu allowlist permanente (~/.hermes/config.yaml). El agente no volverá a preguntar por comandos como este, ni en este chat ni en futuros.`
+        `Esto añade el patrón “${pattern}” a tu allowlist permanente (~/.bear/config.yaml). El agente no volverá a preguntar por comandos como este, ni en este chat ni en futuros.`
     },
     themePicker: {
       basicDetail: 'Para hablar con tu agente.'
@@ -949,7 +949,7 @@ export const esRedesign: RedesignOverlay = {
   firstRun: {
     guide: {
       upgradeRequired:
-        'Bear en esta máquina necesita una actualización para configurar sin chat. Ejecuta hermes update en esa máquina, reinicia Bear y vuelve a intentarlo. Tus chats no han cambiado.'
+        'Bear en esta máquina necesita una actualización para configurar sin chat. Ejecuta bear update en esa máquina, reinicia Bear y vuelve a intentarlo. Tus chats no han cambiado.'
     },
     intro: {
       greeting: 'Hola, soy tu agente.'

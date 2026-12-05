@@ -98,7 +98,7 @@ export function getMemoryProviderOAuthStatus(
 }
 
 // ---------------------------------------------------------------------------
-// Memory data + curator (parity with `hermes memory` / `hermes curator`).
+// Memory data + curator (parity with `bear memory` / `bear curator`).
 // ---------------------------------------------------------------------------
 
 export function getMemoryStatus(profile?: ProfileScope): Promise<MemoryStatusResponse> {
@@ -266,8 +266,8 @@ export function getElevenLabsVoices(profile?: ProfileScope): Promise<ElevenLabsV
 }
 
 // ---------------------------------------------------------------------------
-// Maintenance operations (parity with `hermes doctor` / `hermes security
-// audit` / `hermes backup` / `hermes debug share` and the dashboard System
+// Maintenance operations (parity with `bear doctor` / `bear security
+// audit` / `bear backup` / `bear debug share` and the dashboard System
 // page). All except debug share are spawn-based background actions tailed via
 // getActionStatus().
 //

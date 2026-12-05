@@ -69,14 +69,14 @@ export const zhRedesign: RedesignOverlay = {
       agentsEmpty: '此对话中没有活跃的子智能体或后台进程。',
       subagentsHeader: (count: string) => `子智能体（${count}）：`,
       subagentFallback: '子智能体',
-      configFooter: '在“设置”中更改，或在运行 Bear 的机器上用 `hermes config edit` 编辑 config.yaml。',
+      configFooter: '在“设置”中更改，或在运行 Bear 的机器上用 `bear config edit` 编辑 config.yaml。',
       saveLegacyRefused:
         '未保存：此机器无法导出脱敏、指定文件名或非 JSON 的副本。请更新 Bear，或不带选项运行 /save，在连接的机器上写入原始 JSON。',
       savedOnHost: (path: string) => `已保存到连接的机器：${path}`,
       exportRemote:
-        '/export 从运行 Bear 的机器打包智能体，而该机器不是这台电脑。请在那台机器上运行 `hermes profile export`。',
+        '/export 从运行 Bear 的机器打包智能体，而该机器不是这台电脑。请在那台机器上运行 `bear profile export`。',
       importRemote:
-        '/import 在运行 Bear 的机器上安装智能体，而该机器不是这台电脑。请在那台机器上运行 `hermes profile import <archive>`。',
+        '/import 在运行 Bear 的机器上安装智能体，而该机器不是这台电脑。请在那台机器上运行 `bear profile import <archive>`。',
       historyHermes: '智能体',
       checkpointsDisabled: '此对话未启用检查点（在 config.yaml 中设置 checkpoints.enabled）。',
       backupUsage: '用法：/backup export [agent] | /backup import — /backup snapshot 需在终端中运行'
@@ -552,7 +552,7 @@ export const zhRedesign: RedesignOverlay = {
     exported: '智能体已导出',
     failedImport: '导入智能体失败',
     failedExport: '导出智能体失败',
-    exportNeedsHost: name => `浏览器无法保存智能体归档。请在运行 Bear 的机器上运行：hermes profile export ${name}`,
+    exportNeedsHost: name => `浏览器无法保存智能体归档。请在运行 Bear 的机器上运行：bear profile export ${name}`,
     allProfiles: '全部智能体',
     showAllProfiles: '显示全部智能体',
     manageProfiles: '管理智能体…',
@@ -888,7 +888,7 @@ export const zhRedesign: RedesignOverlay = {
       gatewayDisconnected: '机器未连接',
       allowSession: '允许本对话',
       alwaysDescription: pattern =>
-        `这会将“${pattern}”模式加入永久允许列表 (~/.hermes/config.yaml)。智能体对类似命令将不再询问，包括当前对话和未来对话。`
+        `这会将“${pattern}”模式加入永久允许列表 (~/.bear/config.yaml)。智能体对类似命令将不再询问，包括当前对话和未来对话。`
     },
     clarify: {
       gatewayDisconnected: '机器未连接',
@@ -941,7 +941,7 @@ export const zhRedesign: RedesignOverlay = {
     poolSlotTimeoutBody:
       '所有本地智能体后端槽位都在使用中。请在“设置”→“高级”中增加智能体后端预热数量，或等待空闲后端被驱逐后重试。',
     handoff: {
-      timedOut: '等待 Bear 超时。`hermes gateway` 是否正在运行？'
+      timedOut: '等待 Bear 超时。`bear gateway` 是否正在运行？'
     },
     sessionUnavailable: '对话不可用',
     createSessionFailed: '无法创建新对话',
@@ -992,7 +992,7 @@ export const zhRedesign: RedesignOverlay = {
   firstRun: {
     guide: {
       upgradeRequired:
-        '此机器上的 Bear 需要更新才能进行无对话设置。请在该机器上运行 hermes update，重启 Bear，然后重试。你的对话保持不变。',
+        '此机器上的 Bear 需要更新才能进行无对话设置。请在该机器上运行 bear update，重启 Bear，然后重试。你的对话保持不变。',
       intro: '完成几项可选偏好设置后，即可正常对话。设置过程不会创建对话。'
     },
     intro: {

@@ -1,8 +1,8 @@
 """The side-environment setup blocks shipped in the document skills, run as written.
 
-Each block picks ``$PY`` for the helper scripts: Hermes's PM environment when ``hermes`` is on
+Each block picks ``$PY`` for the helper scripts: Bear's PM environment when ``bear`` is on
 PATH, otherwise a venv it builds and publishes under ``$HOME/.cache`` (a Docker sandbox has no
-Hermes). Every block is executed by bash against stub interpreters, so these tests need no
+Bear). Every block is executed by bash against stub interpreters, so these tests need no
 network and no real pip.
 """
 from pathlib import Path
@@ -68,7 +68,7 @@ def _sandbox(tmp_path, *, hermes=None, before_stage=""):
     creates its private stage, i.e. after its own import check failed."""
     system_path = _system_path()
     if shutil.which("hermes", path=system_path):
-        pytest.skip("a hermes on the system PATH would take the PM branch")
+        pytest.skip("a bear on the system PATH would take the PM branch")
     home, stubs = tmp_path / "home", tmp_path / "stubs"
     home.mkdir()
     stubs.mkdir()

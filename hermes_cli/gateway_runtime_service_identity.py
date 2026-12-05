@@ -1,6 +1,6 @@
 """Read-only binding checks; unknown supervisor syntax is not profile absence.
 
-These checks recognize the installed Hermes launch formats, not arbitrary shell
+These checks recognize the installed Bear launch formats, not arbitrary shell
 programs. Manager-loaded values take precedence over filenames and disk copies.
 """
 from __future__ import annotations
@@ -49,7 +49,7 @@ class ForeignRoot(ValueError):
 
     def __init__(self, theirs: Path):
         super().__init__("foreign_root")
-        self.check = f"the service runs another Hermes home: {theirs}"
+        self.check = f"the service runs another Bear home: {theirs}"
 
 
 def _install_root(home: Path) -> Path:
@@ -110,9 +110,9 @@ def _launch_module(argv: list[str], *, legacy: bool = True) -> tuple[str, list[s
 
 def verify_gateway_argv(argv: list[str], home: Path, *, wrapped: bool = False) -> None:
     """``wrapped``: a launcher wrapper (the osascript Local Network wrapper) was already stripped, so
-    only this root's installer forms count: no legacy ``python -m``, and a ``hermes`` launcher must be
+    only this root's installer forms count: no legacy ``python -m``, and a ``bear`` launcher must be
     one this root's installer writes (``_own_store_launcher``). The stderr-timestamp wrapper holds its inner
-    ``hermes`` to the same rule. A bare unwrapped ``hermes`` keeps verifying by name, as older
+    ``bear`` to the same rule. A bare unwrapped ``bear`` keeps verifying by name, as older
     systemd/schtasks/launchd definitions persisted it (binding those is a separate change)."""
     from gateway.status import looks_like_gateway_command_line
     from hermes_cli.gateway_windows_store import is_own_alias
@@ -126,7 +126,7 @@ def verify_gateway_argv(argv: list[str], home: Path, *, wrapped: bool = False) -
             _unverified("the stderr-timestamp wrapper's arguments are not the installer's")
         argv, own_launcher_only = args[3:], True
     if not argv or not looks_like_gateway_command_line(subprocess_command(argv)):
-        _unverified("the command is not a Hermes gateway command")
+        _unverified("the command is not a Bear gateway command")
     executable = Path(argv[0]).name.lower()
     if _PYTHON_EXECUTABLE.fullmatch(executable):
         entry = _launch_module(argv, legacy=not wrapped)
@@ -137,7 +137,7 @@ def verify_gateway_argv(argv: list[str], home: Path, *, wrapped: bool = False) -
           or not own_launcher_only and is_own_alias(argv[0])):  # a Store install's sign-in launcher (#154335)
         args = argv[1:]
     else:
-        _unverified(f"{Path(argv[0]).name} is not this install's Python or hermes launcher")
+        _unverified(f"{Path(argv[0]).name} is not this install's Python or bear launcher")
     profiles = []
     filtered = []
     index = 0

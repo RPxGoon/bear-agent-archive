@@ -10,8 +10,8 @@ import { listRemoteHermesProfiles, readRemoteInstallId } from './remote-lifecycl
 import { assertWindowsRemoteInstallUpdateClear, connectWindowsRemote, decodePowerShellCommand, probeWindowsFiles, probeWindowsRemote, windowsHelperOwnsRuntime } from './windows-remote-lifecycle'
 
 const runtime = {
-  os: 'Windows', arch: 'AMD64', hermesHome: 'C:\\Users\\A\\AppData\\Local\\hermes',
-  hermesPath: 'C:\\Users\\A\\AppData\\Local\\hermes\\bin\\hermes.exe',
+  os: 'Windows', arch: 'AMD64', hermesHome: 'C:\\Users\\A\\AppData\\Local\\bear',
+  hermesPath: 'C:\\Users\\A\\AppData\\Local\\bear\\bin\\hermes.exe',
   python: 'C:\\Python\\python.exe'
 }
 
@@ -139,7 +139,7 @@ test('Test and Connect share one verdict on a helper too old for a boot-selected
   assert.equal(windowsHelperOwnsRuntime(runtime, { supported: true }), true)
 })
 
-test.runIf(process.platform === 'win32')('the real Windows probe finds a .cmd-only launcher in the Hermes home off PATH', async () => {
+test.runIf(process.platform === 'win32')('the real Windows probe finds a .cmd-only launcher in the Bear home off PATH', async () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-probe-home-'))
   fs.mkdirSync(path.join(home, 'bin'))
   fs.writeFileSync(path.join(home, 'bin', 'hermes.cmd'), '@echo off\r\n')

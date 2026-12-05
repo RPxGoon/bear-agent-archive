@@ -59,7 +59,7 @@ export function normalizeProfileKey(name: string | null | undefined): string {
 export const DEFAULT_AGENT_DISPLAY_NAME = 'Bear'
 
 /** Presentation-only name for an agent/profile: the default profile reads as
- *  `Hermes`, every other name is returned untouched (including whitespace —
+ *  `Bear`, every other name is returned untouched (including whitespace —
  *  callers that care trim first). Never use the result as an identity. */
 export function defaultAgentDisplayName(name: string): string {
   return name.trim().toLowerCase() === 'default' ? DEFAULT_AGENT_DISPLAY_NAME : name
@@ -67,14 +67,14 @@ export function defaultAgentDisplayName(name: string): string {
 
 // Presentation-only label: the display_name from profile.yaml when set (e.g. a
 // renamed default profile), else the canonical name — with the untouched
-// default profile reading as "Hermes". Never used for comparison or routing —
+// default profile reading as "Bear". Never used for comparison or routing —
 // canonical `name` remains the identity everywhere.
 export function profileLabel(profile: Pick<ProfileInfo, 'display_name' | 'name'>): string {
   return (profile.display_name ?? '').trim() || defaultAgentDisplayName(profile.name)
 }
 
 // The profile the running local backend is actually scoped to (mirrors
-// /api/profiles/active `current`). "default" is the root ~/.hermes. This is the
+// /api/profiles/active `current`). "default" is the root ~/.bear. This is the
 // display source of truth for the statusbar pill; the desktop's *stored*
 // preference (which may be unset) lives in the Electron main process.
 export const $activeProfile = atom<string>('default')
@@ -585,7 +585,7 @@ export function prewarmProfileBackend(name: string, connectionId: null | string 
   }
 
   // SSH sources are connect-on-demand (#89756): dialing one bootstraps the
-  // tunnel and spawns `hermes -p <profile> serve --isolated` on the remote
+  // tunnel and spawns `bear -p <profile> serve --isolated` on the remote
   // box, so a hover sweep across the roster spawned one isolated backend per
   // bot and knocked the primary chat over. Only an explicit open may dial SSH.
   if (connection && registryConnectionKind(connection) === 'ssh') {
@@ -1269,7 +1269,7 @@ function orderedProfileKeys(): string[] {
   return hasDefault ? ['default', ...named] : named
 }
 
-// Switch to the default (root ~/.hermes) profile — bound to ⌘1.
+// Switch to the default (root ~/.bear) profile — bound to ⌘1.
 export function switchToDefaultProfile(): void {
   const def = $profiles.get().find(profile => profile.is_default)
 

@@ -119,7 +119,7 @@ class TestGrepExcludesHiddenDirs:
 class TestGrepSearchesRootsUnderHiddenDirs:
     """Regression for #18473: grep applies ``--exclude-dir='.*'`` to the command-line
     root as well (GNU grep: to every component of it), so a search rooted anywhere
-    under a dot-directory such as ``~/.hermes`` returned nothing on the fallback."""
+    under a dot-directory such as ``~/.bear`` returned nothing on the fallback."""
 
     @staticmethod
     def _hidden_tree(tmp_path):

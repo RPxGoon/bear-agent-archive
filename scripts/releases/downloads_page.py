@@ -100,7 +100,7 @@ def table_rows(
 ) -> list[tuple[str, list[tuple[str, str, str, str]]]]:
     """[(section title, [(os label, arch label, kind label, object key), ...]), ...]."""
     sections: list[tuple[str, list[tuple[str, str, str, str]]]] = []
-    for app, title in (("HermesBundled", "Hermes Desktop"), ("HermesLight", "Hermes Light (remote-only client)")):
+    for app, title in (("HermesBundled", "Bear Desktop"), ("HermesLight", "Bear Light (remote-only client)")):
         rows = []
         for key in _ROW_ORDER:
             entry = assets_by_app.get(app, {}).get(key)
@@ -215,7 +215,7 @@ def render_page(tag: str, assets_by_app: dict, base_url: str,
             raise ValueError("A commit build page needs its exact source commit")
         commit_url = f"https://github.com/{quote(repo, safe='/')}/commit/{commit}"
         body = [
-            "<h1>Hermes Desktop commit build</h1>",
+            "<h1>Bear Desktop commit build</h1>",
             f"<p>Commit build <code>{html.escape(tag)}</code> of {_link(commit_url)}<code>{commit}</code></a>. "
             "It updates nothing: no release, channel, feed or Store listing. Only objects this build "
             "actually staged in the bucket are listed.</p>",
@@ -225,7 +225,7 @@ def render_page(tag: str, assets_by_app: dict, base_url: str,
             raise ValueError("Only a commit build page lists bundle defaults")
         tag_url = f"https://github.com/{quote(repo, safe='/')}/releases/tag/{quote(tag, safe='')}"
         body = [
-            f"<h1>Hermes Desktop {r2.channel_for_tag(tag)} builds</h1>",
+            f"<h1>Bear Desktop {r2.channel_for_tag(tag)} builds</h1>",
             f"<p>Release {_link(tag_url)}<code>{html.escape(tag)}</code></a>. Only objects this release "
             "actually staged in the bucket are listed.</p>",
         ]
@@ -273,7 +273,7 @@ def render_page(tag: str, assets_by_app: dict, base_url: str,
         ))
     body.extend(smoke_html(smoke_results))
     body.extend(_bundle_env_html(bundle_env))
-    title = "Hermes Desktop commit build" if commit_page else f"Hermes Desktop {r2.channel_for_tag(tag)} builds"
+    title = "Bear Desktop commit build" if commit_page else f"Bear Desktop {r2.channel_for_tag(tag)} builds"
     return _page(title, tag, body)
 
 

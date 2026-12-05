@@ -1,6 +1,6 @@
 """A launcher can name the folder a process keeps its install state in (``HERMES_INSTALL_STATE_DIR``).
 
-It does so when it starts Hermes on an interpreter it prepared, somewhere the install's own state cannot be
+It does so when it starts Bear on an interpreter it prepared, somewhere the install's own state cannot be
 used: a sandbox that may read the selected environment and nothing else of ``installs/<key>``. There the state
 folder is still seen, cannot be read or locked, and start-up ends on it.
 """
@@ -242,7 +242,7 @@ def test_a_worker_for_another_profile_keeps_the_folder_an_env_file_also_names(tm
 
 @pytest.mark.parametrize("request_", [{"extras": ["voice"], "explicit": True}, {"repair": True}])
 def test_a_dependency_change_is_refused_before_anything_is_built(tmp_path, monkeypatch, request_):
-    """`hermes pm install --extra` in such a process would build an environment in the named folder, report it
+    """`bear pm install --extra` in such a process would build an environment in the named folder, report it
     installed, and no process would ever select it. The command says so instead, before it builds."""
     import pm.client
     import pm.install
@@ -264,7 +264,7 @@ def test_a_dependency_change_is_refused_before_anything_is_built(tmp_path, monke
 
 
 def test_a_repair_command_is_refused_and_leaves_the_installs_markers_alone(tmp_path, monkeypatch):
-    """`hermes pm repair` counts a failed attempt in the marker an update left; three of them stop the install's
+    """`bear pm repair` counts a failed attempt in the marker an update left; three of them stop the install's
     own repair at start. A process with a named state folder refuses the command without touching the marker."""
     from hermes_cli import _early_recovery
     from pm.package import InstallError

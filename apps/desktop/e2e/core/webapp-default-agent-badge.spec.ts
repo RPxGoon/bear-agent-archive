@@ -18,7 +18,7 @@ test('Agents sidebar DEFAULT chip and header role follow the saved default agent
       const page = await context.newPage()
       await page.goto(webappLaunchLink(sandbox))
 
-      const nav = page.getByRole('navigation', { name: 'Hermes', exact: true })
+      const nav = page.getByRole('navigation', { name: 'Bear', exact: true })
       const agentsButton = nav.getByRole('button', { name: 'Agents', exact: true })
       await expect(agentsButton).toBeVisible({ timeout: 120_000 })
       await agentsButton.click()

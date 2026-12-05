@@ -249,7 +249,7 @@ def test_session_list_reconciles_once_only_when_unowned(own_store_client, missin
     assert response.status_code == 503
     assert "gateway owns it" in response.json()["detail"]
     # A failed read is a retryable failed load naming the drift, never an empty list.
-    assert "behind this Hermes version" in sidebar["errors"][0]["error"]
+    assert "behind this Bear version" in sidebar["errors"][0]["error"]
     assert "sessions" not in sidebar["recents"] and sidebar["recents"]["failed"] is True
     assert path.read_bytes() == before
     assert missing_column not in _session_columns(path)
@@ -261,7 +261,7 @@ def test_session_list_reconciles_once_only_when_unowned(own_store_client, missin
 
 
 def test_startup_eager_reconcile_heals_only_an_unowned_stale_store(own_store_client):
-    """After `hermes update` an old-schema store must not fail every poll (#79531/#80037); the
+    """After `bear update` an old-schema store must not fail every poll (#79531/#80037); the
     dashboard is never a second writer while a gateway owns it (#107688)."""
     from hermes_cli import web_server_lifecycle
 
@@ -618,7 +618,7 @@ def test_slow_browse_reconcile_gives_up_inside_its_budget_and_boot_waits_it_out(
     assert float(elapsed) < budget_s + 2, out
     detail = " ".join(detail)
     assert "nothing was changed" in detail
-    assert "`hermes -p scribe sessions repair`" in detail and "gateway" not in detail.lower()
+    assert "`bear -p scribe sessions repair`" in detail and "gateway" not in detail.lower()
     assert _file_state(path) == before
     assert "last_read_at" not in _session_columns(path)
 

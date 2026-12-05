@@ -1,4 +1,4 @@
-"""First-run ``hermes setup`` after an agent import: a model the import brought is offered first and
+"""First-run ``bear setup`` after an agent import: a model the import brought is offered first and
 kept by default, instead of being replaced by a sign-in step."""
 
 from argparse import Namespace
@@ -55,7 +55,7 @@ def test_first_run_keeps_imported_model_unless_user_picks_another(pick_portal, n
     assert {k: model.get(k) for k in expected_model} == expected_model
     assert get_env_value("OPENROUTER_API_KEY") == "sk-or-demo-not-a-real-key"
     # One question: the first row keeps the import; no terminal or messaging screens follow.
-    assert len(menus) == 1 and menus[0][0] == "How do you want to power Hermes?"
+    assert len(menus) == 1 and menus[0][0] == "How do you want to power Bear?"
     assert menus[0][1][0] == "Keep my imported model (OpenRouter · anthropic/claude-sonnet-4.5)"
     terminal.assert_not_called()
     gateway.assert_not_called()

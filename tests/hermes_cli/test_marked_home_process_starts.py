@@ -22,7 +22,7 @@ PLUGIN = "sandbox-plugin"
 
 @pytest.fixture
 def home(tmp_path, monkeypatch):
-    """A Hermes root with the named profile ``ops`` as this process's home (not marked yet)."""
+    """A Bear root with the named profile ``ops`` as this process's home (not marked yet)."""
     root = tmp_path / ".hermes"
     ops = root / "profiles" / "ops"
     ops.mkdir(parents=True)
@@ -72,7 +72,7 @@ def _hermes(monkeypatch, *argv: str) -> int:
 
 def test_a_marked_profiles_container_mode_file_is_not_used(home, tmp_path, monkeypatch, capsys):
     """``<home>/.container-mode`` names the container runtime (``backend=``, a name or a path) that every
-    ``hermes`` command is handed to before it is parsed. In a marked home the file is the backend's own, so the
+    ``bear`` command is handed to before it is parsed. In a marked home the file is the backend's own, so the
     command stays a host command: no program is started for it and it runs to its normal end."""
     import hermes_constants
     from hermes_cli import main_container

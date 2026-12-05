@@ -3,8 +3,8 @@ card's later review handoff (#119070 — the stale ``last_failure_error`` stamp
 used to park the review spawn as ``blocker_auth``; the guard now judges the
 latest run's own ``error``).
 
-Real processes end to end: every tick is a real ``hermes kanban dispatch`` process, every worker a
-real ``hermes chat -q`` process spawned by it, talking to the recording fake provider (the only
+Real processes end to end: every tick is a real ``bear kanban dispatch`` process, every worker a
+real ``bear chat -q`` process spawned by it, talking to the recording fake provider (the only
 fake — it stands in for the vendor HTTP API). The fake plays two roles, told apart structurally:
 the scratch home carries its own ``sdlc-review`` skill whose body holds a unique marker, and the
 review lane preloads that skill into the worker it spawns, so only a reviewer's prompt carries it.

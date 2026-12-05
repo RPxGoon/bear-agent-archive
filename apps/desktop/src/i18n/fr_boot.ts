@@ -100,7 +100,7 @@ export const frBoot = {
       since: time => `En attente depuis ${time}`,
       lastChecked: time => `Dernière vérification ${time}`,
       recoveryHint:
-        "Cela se règle généralement en quelques minutes. Sinon : quittez Bear, arrêtez les processus git ou hermes restants (ou redémarrez l'ordinateur), puis rouvrez Bear.",
+        "Cela se règle généralement en quelques minutes. Sinon : quittez Bear, arrêtez les processus git ou bear restants (ou redémarrez l'ordinateur), puis rouvrez Bear.",
       checkAgain: 'Vérifier à nouveau',
       quit: 'Quitter Bear',
       openLogs: 'Ouvrir les journaux',

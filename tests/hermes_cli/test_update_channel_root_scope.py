@@ -46,7 +46,7 @@ def _write_yaml(path: Path, data: dict) -> None:
 
 @pytest.fixture
 def isolated_profile_env(tmp_path, monkeypatch):
-    """Isolated <tmp>/.hermes root + profiles/worker, never resolving to the real ~/.hermes."""
+    """Isolated <tmp>/.hermes root + profiles/worker, never resolving to the real ~/.bear."""
     import hermes_constants
 
     fake_user_home = tmp_path / "userhome"
@@ -422,7 +422,7 @@ def test_root_config_outage_only_drops_the_channel_from_display_reads(official_c
 
 
 def test_banner_reads_no_channel_while_user_config_is_ignored(official_checkout, monkeypatch):
-    """--ignore-user-config / --safe-mode read no config.yaml, and refuse `hermes update`, so the
+    """--ignore-user-config / --safe-mode read no config.yaml, and refuse `bear update`, so the
     banner names no track rather than reading the root or guessing the default."""
     from hermes_cli import banner, update_channel
 
@@ -438,7 +438,7 @@ def test_banner_reads_no_channel_while_user_config_is_ignored(official_checkout,
 
 
 def test_root_config_outage_leaves_update_status_reports_unknown(official_checkout, monkeypatch, capsys):
-    """`hermes --version` / `/version` and the REST check report no status on a root outage:
+    """`bear --version` / `/version` and the REST check report no status on a root outage:
     the version lines still print, and REST answers its normal `behind: null` payload."""
     from hermes_cli import _startup_fast, update_channel
     from hermes_cli.config_backend import ConfigBackendUnavailable
@@ -549,7 +549,7 @@ def test_doctor_checks_root_records_and_warns_on_ignored_profile_installs(offici
     assert "Stale channel record: deadbeefdeadbeef" in out
     # Warns on ignored profile-local update.installs with remediation + clear instructions, read-only
     assert "ignored" in out.lower()
-    assert "hermes update --set-channel stable" in out
+    assert "bear update --set-channel stable" in out
     assert "update.installs" in out or "update:" in out
     assert worker_cfg.read_bytes() == worker_before
 
@@ -573,8 +573,8 @@ def test_doctor_offers_set_channel_only_for_the_running_checkout(official_checko
     _check_channel_record_hygiene()
     out = capsys.readouterr().out
 
-    assert "`hermes update --set-channel stable`" in out
-    assert "`hermes update --set-channel main`" not in out
+    assert "`bear update --set-channel stable`" in out
+    assert "`bear update --set-channel main`" not in out
     other_line = next(line for line in out.splitlines() if update_channel.install_id(other) in line)
     assert str(other) in other_line and "that checkout" in other_line
 

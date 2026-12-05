@@ -634,7 +634,7 @@ def test_execute_code_script_imports_a_deferred_tool_its_bridge_reaches(tmp_path
 
 
 class TestNamesARunningReleaseImports:
-    """A process that started on a release up to v0.23.5 keeps its loaded modules after `hermes update`
+    """A process that started on a release up to v0.23.5 keeps its loaded modules after `bear update`
     and reads this file from the new tree. Its code imports these names from it inside functions."""
 
     def test_the_registry_of_a_release_can_bridge_an_async_handler(self):

@@ -53,11 +53,11 @@ def source_build_env(base_env: dict | None = None, *, explicit: bool = False, ve
     if npmrc == hermes_npmrc() or twins:
         # npm reads the last non-empty twin in environ order; pnpm reads the lowercase name when
         # set, even empty (as unset: ~/.npmrc), else the uppercase one, and never a mixed-case one.
-        # So twins split the installers and an empty one hides the Hermes file. One variable naming
+        # So twins split the installers and an empty one hides the Bear file. One variable naming
         # the file user_npmrc picked (a non-empty lowercase one first) replaces them.
         env = {name: value for name, value in env.items() if name.upper() != "NPM_CONFIG_USERCONFIG"}
         env["NPM_CONFIG_USERCONFIG"] = str(npmrc)
-    # pnpm reads the npmrc that user_npmrc selects (an explicit userconfig, else Hermes's, else
+    # pnpm reads the npmrc that user_npmrc selects (an explicit userconfig, else Bear's, else
     # ~/.npmrc) only for its registry and auth. npm also handed every other key to the processes it
     # spawned as npm_config_<key>; keep doing that, since it is how node-pre-gyp (run by
     # stage-native-deps.mjs) finds a binary mirror (node_get_windows_binary_host_mirror).
@@ -263,7 +263,7 @@ def build_update_products(project_root: Path, *, desktop: bool, after_dependenci
             after_dependencies()
         desktop_reason = failures[-1][0] if failures else ""
         if desktop and (desktop_skipped or _headless_linux()):
-            print("  ⓘ If this host never runs the desktop app, `hermes uninstall --gui` removes it "
+            print("  ⓘ If this host never runs the desktop app, `bear uninstall --gui` removes it "
                   "and future updates stop building it.")
         if prepared:
             # An update that changed no TUI/web input reuses the receipted output, as the
@@ -317,9 +317,9 @@ def build_update_products(project_root: Path, *, desktop: bool, after_dependenci
 def _rebuild_served_webapp(project_root: Path, publish_stage) -> None:
     """The Webapp bundle (``apps/desktop/dist-webapp``), when a home sharing this install serves it
     (``webapp.enabled``): its gateway serves the bundle as built, so one older than the updated
-    backend would talk to it with an outdated contract. Built with the function ``hermes webapp``
+    backend would talk to it with an outdated contract. Built with the function ``bear webapp``
     uses, which reuses a current bundle. A failed build leaves the previous bundle on disk, marked
-    out of date: its gateways report the Webapp unavailable until ``hermes webapp`` rebuilds it."""
+    out of date: its gateways report the Webapp unavailable until ``bear webapp`` rebuilds it."""
     from gateway.webapp_listener import webapp_settings
     from hermes_cli.webapp import mark_webapp_stale, prepare_webapp_renderer
     from pm.plugins_state import dependency_homes
@@ -332,7 +332,7 @@ def _rebuild_served_webapp(project_root: Path, publish_stage) -> None:
     except BaseException:
         try:
             if mark_webapp_stale(project_root):
-                print("  ⓘ The Webapp stays unavailable until `hermes webapp` rebuilds it.")
+                print("  ⓘ The Webapp stays unavailable until `bear webapp` rebuilds it.")
         except OSError as exc:
             print(f"  ⚠ Could not mark the Webapp out of date: {exc}")
         raise
@@ -352,7 +352,7 @@ def _build_desktop_product(project_root: Path, env: dict, publish_stage) -> None
         publish_stage("Building the desktop app")
         # The desktop build mutates checkout-scoped node_modules and
         # apps/desktop/release; serialize it against a concurrent manual
-        # `hermes desktop` (#93940). The update path waits rather than exits:
+        # `bear desktop` (#93940). The update path waits rather than exits:
         # the in-flight build it queues behind produces the same fresh tree
         # this update needs.
         from hermes_cli.desktop_build_lock import DesktopBuildLock

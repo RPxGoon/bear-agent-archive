@@ -1,4 +1,4 @@
-"""`hermes checkpoints clear` acts on the active profile's checkpoint folder.
+"""`bear checkpoints clear` acts on the active profile's checkpoint folder.
 
 One process can serve several profiles. A checkpoint folder that belongs to the profile
 `agent.checkpoints.manager` was loaded under must not decide what `clear` does for a profile

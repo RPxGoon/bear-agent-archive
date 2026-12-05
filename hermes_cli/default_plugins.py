@@ -8,10 +8,10 @@ recorded without reinstalling; one left on disk but never enabled (a refused ena
 is enabled on the next attempt.
 
 When it runs:
-- At the end of every source install and ``hermes update`` (``update_cmd_maint``'s maintenance tail,
+- At the end of every source install and ``bear update`` (``update_cmd_maint``'s maintenance tail,
   in the foreground, for every profile home).
 - As a bounded foreground preflight (:func:`ensure_defaults` / ``python -m hermes_cli.default_plugins
-  ensure``) before the first backend/gateway start in Docker, Desktop, and ``hermes profile create``
+  ensure``) before the first backend/gateway start in Docker, Desktop, and ``bear profile create``
   (the install runs in a detached child that survives a timeout so a deadline never cuts an install
   short). The preflight holds only for the defaults a start needs (:func:`start_waits_for`); gateway
   platform defaults install after them in the same child while the start goes on.
@@ -100,7 +100,7 @@ def _filter_defaults(entries: list) -> list:
 
 
 def default_entries() -> list:
-    """Catalog entries marked default that this OS and this Hermes can run (live catalog, else in-tree).
+    """Catalog entries marked default that this OS and this Bear can run (live catalog, else in-tree).
     The tier is checked here too: the live/in-tree merge can carry ``default`` onto a community entry."""
     from hermes_cli.plugin_catalog import load_catalog_live
     return _filter_defaults(load_catalog_live())
@@ -376,8 +376,8 @@ def install_defaults(home: Path, *, say: Callable[[str], None] = logger.info,
             _placed(home, entry).touch()
         _installing(home, entry).unlink(missing_ok=True)  # a handled failure: the stamp above now governs
         say(f"  ⚠ Default plugin '{entry.name}' could not be installed for {_home_label(home)}: "
-            f"{_first_cause(str(outcome.get('error') or ''))}. Hermes retries at a later start; "
-            f"`hermes plugins install {entry.name}` installs it now.")
+            f"{_first_cause(str(outcome.get('error') or ''))}. Bear retries at a later start; "
+            f"`bear plugins install {entry.name}` installs it now.")
     if have:
         _record(home, have)
     return result

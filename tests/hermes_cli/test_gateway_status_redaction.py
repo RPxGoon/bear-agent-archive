@@ -1,4 +1,4 @@
-"""`hermes gateway status` must not print child-process argv credentials (#143938).
+"""`bear gateway status` must not print child-process argv credentials (#143938).
 
 systemctl's own CGroup tree lists every child's full command line, so the status path runs a
 real stand-in ``systemctl`` process and asserts on what reaches the terminal.
@@ -17,7 +17,7 @@ pytestmark = pytest.mark.platforms("linux")
 _FAKE_SYSTEMCTL = """\
 import os, sys
 if "status" in sys.argv[1:]:
-    print("● hermes-gateway.service - Hermes Agent Gateway")
+    print("● hermes-gateway.service - Bear Agent Gateway")
     print("     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/hermes-gateway.service")
     print(os.environ["FAKE_TREE_LINE"])
     print(os.environ["FAKE_TREE_LINE"], file=sys.stderr)

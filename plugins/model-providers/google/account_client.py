@@ -51,7 +51,7 @@ def single_request(request: dict[str, Any], cap: int) -> dict[str, Any]:
 class SolsticeClient(GeminiNativeClient):
     """One stateless Interactions request per call, on ``interactions:createPerUserQuota``."""
 
-    MISSING_KEY_ERROR = "Solstice needs a signed-in account. Run `hermes auth add solstice`."
+    MISSING_KEY_ERROR = "Solstice needs a signed-in account. Run `bear auth add solstice`."
 
     def __init__(self, *, base_url: Any = None, timeout: Any = None, **kwargs: Any) -> None:
         # No base means this endpoint, never the generic Gemini default (a different API surface).

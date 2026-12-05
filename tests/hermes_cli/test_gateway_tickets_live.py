@@ -1,4 +1,4 @@
-"""Live multiplexing-daemon HTTP and WebSocket ticket tests for ``hermes gateway tickets``."""
+"""Live multiplexing-daemon HTTP and WebSocket ticket tests for ``bear gateway tickets``."""
 import asyncio
 import json
 

@@ -49,7 +49,7 @@ def harness(tmp_path, monkeypatch):
         adapter._refresh_dm_cache = AsyncMock()
         adapter._sync_loop = AsyncMock()
         adapter._handle_text_message = AsyncMock()
-        if inbound:  # the gateway wires its handler before connect(); cron/`hermes send` adapters have none
+        if inbound:  # the gateway wires its handler before connect(); cron/`bear send` adapters have none
             adapter.set_message_handler(AsyncMock())
         original_init = Client.__init__
 
@@ -123,7 +123,7 @@ async def test_catch_up_window_answers_offline_messages_once(harness):
 
 @pytest.mark.asyncio
 async def test_send_only_connect_leaves_the_offline_backlog_to_the_gateway(harness):
-    """A send-only adapter (cron delivery or `hermes send` while the gateway is stopped) neither syncs from nor
+    """A send-only adapter (cron delivery or `bear send` while the gateway is stopped) neither syncs from nor
     advances the gateway's saved cursor, so the gateway's next start still answers the offline message."""
     make, clients = harness
     sender, store, home = make(3600, [batch([event(0)])], check_checkpoint=False, inbound=False)

@@ -1,6 +1,6 @@
 """The dashboard's manual cron Run now / Stop while the session relay is on (``dashboard.sessions: gateway``).
 
-With the relay on, a standalone ``hermes serve`` / ``hermes dashboard`` hands its chats to the gateway, the
+With the relay on, a standalone ``bear serve`` / ``bear dashboard`` hands its chats to the gateway, the
 home's one session owner. Run now must then be executed by that gateway too (its ``cron-run-now``
 control-socket verb, beside the hosted ``cron-fire`` hand-off), never in the serve process; with no gateway
 answering, the route says so with the relay's own reason instead of running the job here. Where the relay

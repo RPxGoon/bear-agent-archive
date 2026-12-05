@@ -1,4 +1,4 @@
-"""``hermes plugins validate`` warns (never fails) on imports of private Hermes core modules."""
+"""``bear plugins validate`` warns (never fails) on imports of private Bear core modules."""
 
 from __future__ import annotations
 
@@ -167,7 +167,7 @@ def test_documented_session_helper_and_own_install_path_fallback_are_not_flagged
 
 def test_plugin_guide_session_identity_example_validates_clean(tmp_path):
     """Regression for #148311: the plugin guide's ``get_session_env`` example uses the import spelling
-    ``hermes plugins validate`` accepts, so a plugin that copies it gets no private-import warning."""
+    ``bear plugins validate`` accepts, so a plugin that copies it gets no private-import warning."""
     import ast
     import re
 
@@ -201,7 +201,7 @@ def test_plugin_guide_file_safety_and_yaml_example_validates_clean(tmp_path):
 
 
 def test_retry_after_parser_is_public_but_the_rest_of_retry_utils_is_not(tmp_path):
-    """A plugin that honours a rate limit's Retry-After header with Hermes's parser gets no
+    """A plugin that honours a rate limit's Retry-After header with Bear's parser gets no
     private-import warning; another name from the same module still warns."""
     clean = _plugin(tmp_path / "graph", {"client.py": (
         "from agent.retry_utils import parse_retry_after_seconds\n"
@@ -216,7 +216,7 @@ def test_retry_after_parser_is_public_but_the_rest_of_retry_utils_is_not(tmp_pat
 
 
 def test_silence_helpers_are_public_text_checks_and_the_rest_of_response_filters_is_not(tmp_path):
-    """A plugin that imports Hermes's silence-marker text helpers gets no private-import warning;
+    """A plugin that imports Bear's silence-marker text helpers gets no private-import warning;
     delivery-policy helpers from the same module (such as ``silence_allowed``) still warn. The
     helpers answer what the docs row says."""
     clean = _plugin(tmp_path / "notifier", {"markers.py": (

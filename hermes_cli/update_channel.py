@@ -9,7 +9,7 @@ Channel storage — per install, never home-global::
           channel: canary
 
 One config.yaml serves many installs (host + docker gateway + desktop all
-bind-mount one ``~/.hermes``), so a home-global ``update.channel`` key is
+bind-mount one ``~/.bear``), so a home-global ``update.channel`` key is
 UNSAFE and does not exist: setting canary for a dev checkout must not
 flip the desktop app's feed. The id is sha16 of the canonical
 install-root PATH — the same key that names the ``installs/<sha16>/``
@@ -18,9 +18,9 @@ inlined below until that module lands). Path-derived on purpose: an
 electron-updater update replaces the artifact (new stamp bytes) at the
 same path, and the channel opt-in must survive that.
 
-* Written by ``hermes update --set-channel <x>`` from inside an install
+* Written by ``bear update --set-channel <x>`` from inside an install
   (it knows its own id — the user never types a sha).
-* Shown by ``hermes update --install-id`` and the desktop About page.
+* Shown by ``bear update --install-id`` and the desktop About page.
 * Source installs select an R2 channel name, or use an explicit branch override.
   Unconfigured official checkouts track ``stable``; forks and mirrors keep ``main``.
   Bundles derive their channel from their baked identity, never these records.
@@ -194,7 +194,7 @@ def install_id(project_root: Optional[Path] = None) -> str:
 
 
 def channel_config_path(home: Optional[Path] = None) -> Path:
-    """Root ``config.yaml`` owning ``update.installs`` records for *home*'s Hermes root.
+    """Root ``config.yaml`` owning ``update.installs`` records for *home*'s Bear root.
 
     Always forwards an explicit *home* into ``get_default_hermes_root`` so task-local
     ``_hermes_home_override`` scopes (multiplex gateway / REST) and isolated custom
@@ -419,7 +419,7 @@ def _write_channel_record_locked(sha16: str, path: str, channel: str,
 
     Persists through the shared comment-preserving atomic writer
     (:func:`utils.atomic_roundtrip_yaml_update` — the same ruamel round-trip
-    path ``hermes config set`` uses), fail-closed via
+    path ``bear config set`` uses), fail-closed via
     :func:`hermes_cli.config.require_readable_config_before_write`. Malformed
     ``update`` / ``update.installs`` values are refused, never replaced —
     the dotted writer would otherwise turn a scalar into a mapping and

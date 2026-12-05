@@ -59,7 +59,7 @@ def test_second_pool_instance_adopts_the_peer_rotation_instead_of_replaying(tmp_
 
 def test_a_failed_save_does_not_make_the_sync_replay_the_spent_token(tmp_path, monkeypatch):
     """A borrowed row whose write-through failed keeps its rotated pair; the older disk row is not a peer's."""
-    root = tmp_path / "hermes-root"  # not $HOME/.hermes: the pytest seat-belt blocks root writes there
+    root = tmp_path / "hermes-root"  # not $HOME/.bear: the pytest seat-belt blocks root writes there
     profile = root / "profiles" / "coder"
     profile.mkdir(parents=True)
     (tmp_path / "fakehome").mkdir()

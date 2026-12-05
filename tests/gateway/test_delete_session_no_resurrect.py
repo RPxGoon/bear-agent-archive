@@ -101,7 +101,7 @@ class TestOutOfProcessDeleteSelfHeals:
         db = store._persistence_for_key(key)
         assert session_row(db, entry.session_id) is not None
 
-        # Out-of-process hard delete (CLI `hermes sessions delete`, TUI): only the
+        # Out-of-process hard delete (CLI `bear sessions delete`, TUI): only the
         # durable row goes; the gateway's in-memory index is untouched.
         removed = db.sessions.delete(entry.session_id, media_root=str(native_inputs_root()))
         after_sessions_removed(db, db.scope.profile_dir, removed, reason="delete", primary=entry.session_id,

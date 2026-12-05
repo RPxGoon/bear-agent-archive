@@ -271,7 +271,7 @@ def test_old_process_new_git_tree_completes_in_fresh_python(transition, tmp_path
 
 
 def _run_cmd_update(monkeypatch, request, capsys):
-    """``hermes update --gateway`` whose impl hands this request to the real post-commit completion."""
+    """``bear update --gateway`` whose impl hands this request to the real post-commit completion."""
     from types import SimpleNamespace
     from hermes_cli import main, update_cmd, update_receipt
 
@@ -540,7 +540,7 @@ def test_failed_build_after_commit_is_a_followup_and_later_steps_still_run(trans
     assert result["receipt"]["outcome"] == "success"
     # The failure is not silent: it is a named receipt follow-up.
     assert [f["step"] for f in result["receipt"]["followups"]] == ["build"]
-    # The tail obligation stays armed so the next launch / `hermes update` rebuilds.
+    # The tail obligation stays armed so the next launch / `bear update` rebuilds.
     assert (Path(request["home"]) / "completion-pending").read_text() == "owed"
     events = [json.loads(line)["name"] for line in (root / "events.jsonl").read_text().splitlines()]
     # Was "not in": the failed build no longer skips maintenance (config migration) ...
@@ -694,7 +694,7 @@ def test_interactive_configuration_keeps_terminal_input(transition):
 
 @pytest.mark.platforms("windows")
 def test_windows_completion_child_gets_a_non_interactive_stdin(transition):
-    """#125437: `hermes update` from a terminal runs the completion tail in a CREATE_NO_WINDOW
+    """#125437: `bear update` from a terminal runs the completion tail in a CREATE_NO_WINDOW
     child whose own windowless console supplies the stdin an inherited one points at -- isatty()
     there reports a TTY while no keystroke can ever arrive, so a tail prompt (memory-provider
     dependency consent, config migration) is displayed but never answerable and the update
@@ -755,7 +755,7 @@ def test_windows_completion_child_gets_a_non_interactive_stdin(transition):
     startup.wShowWindow = 0  # SW_HIDE: a real console, standing in for the user's terminal
     try:
         # No stdio redirection: with all three streams left to their defaults the driver adopts
-        # the new console's, like the terminal that ran `hermes update`.
+        # the new console's, like the terminal that ran `bear update`.
         driver_proc = subprocess.Popen(
             [sys.executable, "-c", driver, str(Path(update_completion.__file__).resolve()),
              str(request_path), str(exit_file)],

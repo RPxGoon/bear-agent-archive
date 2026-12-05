@@ -232,7 +232,7 @@ def test_remote_ssh_manual_callback_url_paste_completes_pkce_exchange_and_prints
 
 
 def test_cli_auth_parser_wires_disconnect_sub_and_force_consent(monkeypatch, tmp_path):
-    """`hermes auth disconnect`, `--sub`, and `--force-consent` parse and dispatch cleanly."""
+    """`bear auth disconnect`, `--sub`, and `--force-consent` parse and dispatch cleanly."""
     import argparse
 
     from hermes_cli.auth_commands import auth_command
@@ -478,7 +478,7 @@ def test_refreshable_oauth_session_counts_as_configured_and_default_model_fallba
 
 
 def test_targeted_pkce_logout_preserves_other_accounts_and_rejects_unknown_sub(monkeypatch, tmp_path):
-    """Targeted `hermes auth logout <provider> --sub <id>` removes only the matching row
+    """Targeted `bear auth logout <provider> --sub <id>` removes only the matching row
     and fails cleanly without deleting unrelated accounts when --sub is unknown."""
     from agent.credential_pool import AUTH_TYPE_OAUTH, PooledCredential, load_pool
 
@@ -605,7 +605,7 @@ def test_manual_pkce_submit_stays_pending_during_exchange_and_honors_cancellatio
 
 
 def test_builtin_logout_rejects_targeted_sub_before_clearing_credentials(monkeypatch, tmp_path):
-    """`hermes auth logout <built-in> --sub X` must fail without reaching the clear-everything path."""
+    """`bear auth logout <built-in> --sub X` must fail without reaching the clear-everything path."""
     import argparse
 
     from hermes_cli.auth_commands import auth_command

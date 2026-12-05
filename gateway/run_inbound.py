@@ -287,7 +287,7 @@ class GatewayInboundMixin(
     def _hm_estop_gate(
         self, event: MessageEvent, source: SessionSource, is_internal: bool
     ) -> Optional[str]:
-        """Global emergency-stop (`hermes pause`) notice when this turn must be blocked, else None.
+        """Global emergency-stop (`bear pause`) notice when this turn must be blocked, else None.
         Placed after auth so unauthorized senders can't probe pause state. A synthetic heartbeat that
         slipped past the poller's pause check gets "" (blocked, nothing sent): nobody typed it, and
         settle_heartbeat_attempt leaves its tick due for after resume."""
@@ -1223,7 +1223,7 @@ class GatewayInboundMixin(
     ) -> tuple[bool, Optional[str]]:
         """``(True, reply)`` when a person's message ends here, before every turn path (authority
         FIFO, busy steer/interrupt, idle): a pending-reply intercept answered it, or ``/mute``
-        drops it (``reply`` None). Answers to a prompt Hermes is waiting on (clarify, confirm, a
+        drops it (``reply`` None). Answers to a prompt Bear is waiting on (clarify, confirm, a
         bare yes/no to a blocking approval) pierce the mute, so the running turn never hangs on
         them; commands pierce it too. Internal events skip both, so completions are never lost."""
         if is_internal:

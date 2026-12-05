@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 _MEMORY_PLUGINS_DIR = Path(__file__).parent
 ENTRY_POINTS_GROUP = "hermes_agent.memory_providers"
-# Per Hermes home (plugin managers are per home too): pruning under one multiplexed profile must
+# Per Bear home (plugin managers are per home too): pruning under one multiplexed profile must
 # only retract that profile's provider skills, never a sibling profile's.
 _REGISTERED_MEMORY_PROVIDER_SKILLS: dict[str, dict[str, Path]] = {}
 # Native extensions whose first import must not race another thread (#58083 warm-up).
@@ -233,7 +233,7 @@ def load_memory_provider(name: str, *, register_skills: Optional[bool] = None,
         logger.debug("Memory provider '%s' not found in bundled, user plugins, or entry points", name)
         return None
     if provider_dir is not None and _explicitly_disabled(name, provider_dir):
-        # The Plugins hub / `hermes plugins disable` (or an update that could not install it) park a
+        # The Plugins hub / `bear plugins disable` (or an update that could not install it) park a
         # user-installed provider in ``plugins.disabled``; the loader must honour it or "disabled" is a lie.
         logger.warning("%s", parked_provider_notice(name))
         return None
@@ -254,7 +254,7 @@ def load_memory_provider(name: str, *, register_skills: Optional[bool] = None,
 def import_memory_provider_module(name: Optional[str] = None) -> bool:
     """Import the provider's module (default: the configured ``memory.provider``) WITHOUT
     constructing a provider — the later ``load_memory_provider`` then hits ``sys.modules``
-    instead of a fresh native extension load. Exists so ``hermes acp`` can pay the heavy
+    instead of a fresh native extension load. Exists so ``bear acp`` can pay the heavy
     import (numpy / ML stack) on the main thread before any other thread starts: on Windows
     a first-time native import racing another thread's import chain deadlocked
     ``session/new`` (#58083). False when no provider is configured, the provider is
@@ -602,9 +602,9 @@ def parked_provider_notice(name: str) -> Optional[str]:
 
 def missing_dependencies_notice(name: str) -> str:
     """How to restore a provider in the user plugins dir whose declared Python dependencies the
-    environment Hermes runs in cannot import (an update or repair rebuilt it without them, #134469),
+    environment Bear runs in cannot import (an update or repair rebuilt it without them, #134469),
     or "". Only those are PM members (``pm.plugins_state.enabled_selection`` adds the active
-    provider of the home's plugins dir), so only for them does ``hermes pm repair`` restore the
+    provider of the home's plugins dir), so only for them does ``bear pm repair`` restore the
     packages; bundled, project-local and pip providers keep the generic notice."""
     from hermes_cli.plugins_loader import installed_in_selected_environment, missing_dependencies_in
     provider_dir, user_dir = find_provider_dir(name), _get_user_plugins_dir()
@@ -617,12 +617,12 @@ def missing_dependencies_notice(name: str) -> str:
     deps = ", ".join(missing)
     if unfit := _hermes_fit_error(provider_dir):  # PM's build leaves it out; no repair installs them
         return (f"Its Python dependencies ({deps}) are left out of the environment because it does not support "
-                f"this Hermes ({unfit}): update Hermes, or install a version of the provider that supports this one.")
+                f"this Bear ({unfit}): update Bear, or install a version of the provider that supports this one.")
     if installed_in_selected_environment(missing):  # activation is a boot decision
         return (f"Its Python dependencies ({deps}) were installed after this process started, and a running "
-                "process never switches dependency environments: restart Hermes to load them.")
-    return (f"Its Python dependencies are missing from the environment Hermes runs in ({deps}): "
-            "run `hermes pm repair`, then restart Hermes.")
+                "process never switches dependency environments: restart Bear to load them.")
+    return (f"Its Python dependencies are missing from the environment Bear runs in ({deps}): "
+            "run `bear pm repair`, then restart Bear.")
 
 
 def _hermes_fit_error(provider_dir: Path) -> Optional[str]:

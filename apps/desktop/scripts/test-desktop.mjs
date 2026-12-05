@@ -20,7 +20,7 @@ const APP = (() => {
     const appPath = path.join(RELEASE_ROOT, `mac-${ARCH}`, 'Hermes.app')
     return {
       appPath,
-      binary: path.join(appPath, 'Contents', 'MacOS', 'Hermes'),
+      binary: path.join(appPath, 'Contents', 'MacOS', 'Bear'),
       resourcesPath: path.join(appPath, 'Contents', 'Resources'),
       asarPath: path.join(appPath, 'Contents', 'Resources', 'app.asar'),
       unpackedDistIndex: path.join(appPath, 'Contents', 'Resources', 'app.asar.unpacked', 'dist', 'index.html')
@@ -47,7 +47,7 @@ const APP = (() => {
   const unpacked = path.join(RELEASE_ROOT, 'linux-unpacked')
   return {
     appPath: unpacked,
-    binary: path.join(unpacked, 'Hermes'),
+    binary: path.join(unpacked, 'Bear'),
     resourcesPath: path.join(unpacked, 'resources'),
     asarPath: path.join(unpacked, 'resources', 'app.asar'),
     unpackedDistIndex: path.join(unpacked, 'resources', 'app.asar.unpacked', 'dist', 'index.html')
@@ -303,7 +303,7 @@ function lifecycleEnv(sandbox) {
   env.HERMES_DESKTOP_SKIP_QUIT_CONFIRM = '1'
   // Window-title label only — NOT package identity; package identity is build-
   // time. Identity isolation here is the sandboxed userData (single-instance
-  // lock is scoped to it), so a live Hermes instance can never be contacted.
+  // lock is scoped to it), so a live Bear instance can never be contacted.
   env.HERMES_DESKTOP_APP_NAME = 'HermesLifecycleProbe'
   // REQUIRED: with a thin (external-payload) build there is no sealed runtime,
   // and an unresolved backend would fall through to first-run bootstrap —
@@ -440,7 +440,7 @@ function validateBundle() {
   }
 
   // The payload may be the real pm bundle (staged by scripts/bundles/desktop.py /
-  // `hermes pm bundle --out build/agent-payload`) or the external stub
+  // `bear pm bundle --out build/agent-payload`) or the external stub
   // (plain `pnpm run pack` in the PR/JS lane — the app fetches the runtime at
   // first launch via the stage protocol). Validate the payload only when a
   // real one is present; the stub is the thin-installer contract.
@@ -551,7 +551,7 @@ function printArtifacts(options = {}) {
 
 function help() {
   console.log(`Usage:
-  pnpm run test:desktop:existing # build packaged app, launch with normal PATH/existing Hermes
+  pnpm run test:desktop:existing # build packaged app, launch with normal PATH/existing Bear
   pnpm run test:desktop:fresh    # build packaged app, launch with temp userData + HERMES_HOME
   pnpm run test:desktop:dmg      # (macOS only) build DMG and open it
   pnpm run test:desktop:msix     # (win32 only) build MSIX package
@@ -565,7 +565,7 @@ Automated packaged lifecycle (no host side effects; isolated userData + HERMES_H
   # start packaged app → real serve backend ready (/api/health 200) → graceful
   # quit → relaunch → preserved-home check → full teardown of our own processes.
   # Requires a backend root the packaged app may use (backend-resolution rung 1):
-  #   HERMES_DESKTOP_LIFECYCLE_BACKEND_ROOT=<hermes checkout with .venv|venv>
+  #   HERMES_DESKTOP_LIFECYCLE_BACKEND_ROOT=<bear checkout with .venv|venv>
   # Knobs: HERMES_DESKTOP_LIFECYCLE_TIMEOUT_MS and
   # HERMES_DESKTOP_LIFECYCLE_KEEP=1 to keep the sandbox for inspection.
 `)

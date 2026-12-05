@@ -65,7 +65,7 @@ def db(store):
 
 
 def _export(store, sid):
-    """The export dict the CLI writes (``hermes sessions export``) and ``import_sessions`` reads back."""
+    """The export dict the CLI writes (``bear sessions export``) and ``import_sessions`` reads back."""
     return to_legacy_export_dict(store.maintenance.export_session(sid))
 
 

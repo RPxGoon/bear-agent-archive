@@ -75,7 +75,7 @@ def _codex_device_code_start_error(resp: Any) -> str:
     if "device" in lower and ("authori" in lower or "enable" in lower):
         message = (
             "OpenAI rejected the device-code login request. Your OpenAI "
-            "account may need device-code authorization enabled before Hermes "
+            "account may need device-code authorization enabled before Bear "
             "can start this dashboard login. Enable device-code authorization "
             "in OpenAI, then return here and click Login again."
         )
@@ -617,14 +617,14 @@ def _oauth_provider_disconnect_command(
 
 def _oauth_provider_disconnect_hint(provider: dict[str, Any], status: dict[str, Any]) -> Optional[str]:
     """Return the manual disconnect path when the API cannot clear this provider."""
-    # "anthropic" is flow == "external" (no in-dashboard login) but Hermes still
-    # OWNS its credential (the PKCE file ~/.hermes/.anthropic_oauth.json and its
-    # credential-pool entry, written by `hermes auth add anthropic`), so it is
+    # "anthropic" is flow == "external" (no in-dashboard login) but Bear still
+    # OWNS its credential (the PKCE file ~/.bear/.anthropic_oauth.json and its
+    # credential-pool entry, written by `bear auth add anthropic`), so it is
     # excluded from the "external providers can't be auto-disconnected" rule.
     if provider.get("flow") == "external" and provider.get("id") != "anthropic":
         if _oauth_provider_disconnect_command(provider):
             # Fallback wording for surfaces without the one-click "run in terminal" path.
-            return "Managed outside Hermes — run the disconnect command to remove it."
+            return "Managed outside Bear — run the disconnect command to remove it."
         return "Managed by that provider's CLI; remove it there."
     if status.get("source") == "env_var":
         return "Remove the API key from Settings → Keys instead."
@@ -632,14 +632,14 @@ def _oauth_provider_disconnect_hint(provider: dict[str, Any], status: dict[str, 
         # Root owns that login: deleting it from here would sign out every profile, and rewriting
         # the rest of root's rows into this profile would shadow root from then on.
         return ("Signed in through the default profile; disconnect it there. "
-                f"`hermes -p <profile> auth add {provider.get('id')}` gives this profile a login of its own.")
+                f"`bear -p <profile> auth add {provider.get('id')}` gives this profile a login of its own.")
     return None
 
 
 def _build_oauth_catalog() -> list[dict[str, Any]]:
     """Accounts-tab provider list: ``_OAUTH_PROVIDER_CATALOG`` cards first (curated
     order, win on metadata), then every other accounts-tab ``provider_catalog()`` entry
-    in ``hermes model`` order, so plugin-added OAuth/external providers appear automatically."""
+    in ``bear model`` order, so plugin-added OAuth/external providers appear automatically."""
     rows: list[dict[str, Any]] = []
     seen: set[str] = set()
     for entry in _OAUTH_PROVIDER_CATALOG:
@@ -674,7 +674,7 @@ def _profile_account_row(d) -> Optional[dict[str, Any]]:
     return {
         "id": d.slug, "name": card.get("name") or d.label,
         "flow": "device_code" if device else ("pkce" if pkce else card.get("flow") or "external"),
-        "cli_command": card.get("cli_command") or f"hermes auth add {d.slug}",
+        "cli_command": card.get("cli_command") or f"bear auth add {d.slug}",
         "docs_url": card.get("docs_url") or d.signup_url or "",
         "status_fn": getattr(prof, "account_status", None), "card_extras": oauth_pkce.account_card_extras(card),
     }
@@ -710,9 +710,9 @@ def _reject_if_not_disconnectable(provider: dict[str, Any], status: dict[str, An
 
 
 def _clear_anthropic_auth() -> bool:
-    """Clear the Hermes-managed PKCE file and the pool's Hermes-minted OAuth rows (never ~/.claude/*).
+    """Clear the Bear-managed PKCE file and the pool's Bear-minted OAuth rows (never ~/.claude/*).
 
-    The card names one sign-in, so its delete removes that sign-in: API-key rows (``hermes auth add
+    The card names one sign-in, so its delete removes that sign-in: API-key rows (``bear auth add
     anthropic --type api-key``), ``claude_code`` and env-seeded rows stay. Only when nothing is left
     in the Anthropic pool does the whole auth-store entry go, as before. Only THIS profile's store:
     a pool read through the default profile's fallback is root's, never rewritten here."""

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # repro.sh -- reproduce desktop-update paths against a sandboxed HERMES_HOME.
 #
-# Nothing here touches your real ~/.hermes or checkout. Each mode builds (or
+# Nothing here touches your real ~/.bear or checkout. Each mode builds (or
 # reuses) a disposable install under $TMPDIR and drives the REAL code path --
-# the actual installer, the actual orchestrator, the actual `hermes update`.
+# the actual installer, the actual orchestrator, the actual `bear update`.
 #
 #   repro.sh shim          shim UI only: success event after 6s
 #   repro.sh shim-fail     shim UI only: error event after 6s
@@ -134,7 +134,7 @@ case "$MODE" in
   launch)
     # Terminal-lifecycle matrix (gille round 2): launch acceptance is part
     # of the outcome. Each case runs the REAL orchestrator (--no-ui) against
-    # a fake install whose `hermes` stub exits 0 instantly, so the flow
+    # a fake install whose `bear` stub exits 0 instantly, so the flow
     # reaches finish() with FINAL_CODE=0 and exercises the launch leg.
     L="$(mktemp -d -t hermes-launch-test.XXXXXX)"
     fails=0

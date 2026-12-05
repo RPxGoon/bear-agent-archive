@@ -50,7 +50,7 @@ def test_finish_still_restarts_real_crashes_when_enabled():
     ids=["configuration-refusal-parks", "retryable-refusal-restarts"],
 )
 def test_standalone_dashboard_refusal_exit_reaches_the_s6_slot(monkeypatch, capsys, gaps, status, finish_rc):
-    """`hermes dashboard`'s auth-gate refusal leaves with EX_CONFIG (78) when the configuration
+    """`bear dashboard`'s auth-gate refusal leaves with EX_CONFIG (78) when the configuration
     decided it, so the shipped finish script parks the slot; a refusal a restart may clear keeps 1
     and stays restartable. A plain SystemExit(<message>) exited 1 either way (#49567)."""
     from hermes_cli import web_server

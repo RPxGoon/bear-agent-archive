@@ -12,7 +12,7 @@ export const jaApproval: Partial<ApprovalCopy> = {
   reject: '拒否',
   alwaysTitle: 'このコマンドを常に許可しますか？',
   alwaysDescription: pattern =>
-    `これにより "${pattern}" パターンが永続的な許可リスト (~/.hermes/config.yaml) に追加されます。Bear はこのセッションや将来のセッションで、このようなコマンドについて再度尋ねません。`,
+    `これにより "${pattern}" パターンが永続的な許可リスト (~/.bear/config.yaml) に追加されます。Bear はこのセッションや将来のセッションで、このようなコマンドについて再度尋ねません。`,
   alwaysAllow: '常に許可',
   deny: '拒否',
   allow: '許可',

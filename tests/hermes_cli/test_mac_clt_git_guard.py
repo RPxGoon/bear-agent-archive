@@ -272,7 +272,7 @@ def test_clt_stub_doctor_reports_honest_warning_and_install_hint(tmp_path, monke
 
 @pytest.mark.platforms("posix")
 def test_clt_stub_never_spawns_version_info_probes(tmp_path, clt_stub_env):
-    """The startup banner, dashboard and ``hermes dump`` read an unstamped checkout's version from git."""
+    """The startup banner, dashboard and ``bear dump`` read an unstamped checkout's version from git."""
     from hermes_cli import version_info
 
     checkout = tmp_path / "checkout"

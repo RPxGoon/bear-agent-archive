@@ -1,12 +1,12 @@
 """Where third-party Python plugin code is allowed to run (``plugins.isolation``).
 
-``in_process`` (default) imports every plugin into the Hermes process, as always. ``host`` keeps
+``in_process`` (default) imports every plugin into the Bear process, as always. ``host`` keeps
 third-party plugin code OUT of it: general plugins load in one plugin-host process per profile
-(:mod:`hermes_cli.plugin_host`) and talk to Hermes only through ``ctx``; every other path that would
+(:mod:`hermes_cli.plugin_host`) and talk to Bear only through ``ctx``; every other path that would
 import a user-supplied module in-process (category providers, model-provider profiles, dashboard
-plugin APIs) refuses with a stated reason. Bundled plugins ship with Hermes and stay in-process.
+plugin APIs) refuses with a stated reason. Bundled plugins ship with Bear and stay in-process.
 
-That second half is the property a pooled deployment needs: one Hermes process serving many
+That second half is the property a pooled deployment needs: one Bear process serving many
 profiles must never share an interpreter with a profile's plugin code. The same boundary gives a
 single-user install crash isolation (a plugin that segfaults or hangs takes down its host, not the
 gateway), which is why it is a plain config value and not a cloud-only switch.
@@ -40,7 +40,7 @@ _ISOLATION_MODES = frozenset({ISOLATION_IN_PROCESS, ISOLATION_HOST})
 # launch-scope dashboard auth registry. A plugin calling one of these runs only in-process.
 HOST_UNSUPPORTED_CTX_METHODS: dict[str, str] = {
     "register_login_backend": "browser-vault fills hold a server-local context manager",
-    "register_browser_page_backend": "browser-vault fill scripts carry credentials that stay in the Hermes process",
+    "register_browser_page_backend": "browser-vault fill scripts carry credentials that stay in the Bear process",
     "register_platform": "platform adapters run on the gateway's event loop with native SDK clients",
     "register_platform_handler": "the handler factory receives the platform's native SDK client",
     "register_telegram_handler": "the handler factory receives the native Telegram Application",
@@ -49,7 +49,7 @@ HOST_UNSUPPORTED_CTX_METHODS: dict[str, str] = {
     "register_approval_transport": "approval transports hold the live approval request/response channel",
     "post_message": "the returned handle is bound to the gateway's event loop and live adapter",
     "apost_message": "the returned handle is bound to the gateway's event loop and live adapter",
-    "fork_session": "the returned handle tracks a fork thread of the live session agent in the Hermes process",
+    "fork_session": "the returned handle tracks a fork thread of the live session agent in the Bear process",
     "post_card": "the card is admitted on the gateway's event loop into a session it owns",
     "apost_card": "the card is admitted on the gateway's event loop into a session it owns",
 }
@@ -97,7 +97,7 @@ def _plugins_config(config: Optional[Mapping[str, Any]] = None) -> Mapping[str, 
     return section if isinstance(section, Mapping) else {}
 
 
-# Set in the plugin host's environment: inside the host, plugin code is already out of Hermes, so
+# Set in the plugin host's environment: inside the host, plugin code is already out of Bear, so
 # every loader there imports directly (a host must never spawn a host of its own).
 HOST_PROCESS_ENV = "HERMES_PLUGIN_HOST_PROCESS"
 
@@ -164,7 +164,7 @@ def home_moved_refusal(home: Path) -> Optional[str]:
     from hermes_constants import hermes_home_key
     if os.path.normcase(os.path.realpath(home)) == hermes_home_key(home):
         return None
-    return f"{home} leads to another directory than the one this process opened it as: restart Hermes"
+    return f"{home} leads to another directory than the one this process opened it as: restart Bear"
 
 
 def launcher_for(home: Path, own: bool) -> tuple[list, Optional[dict[str, str]]]:
@@ -248,13 +248,13 @@ def in_process_import_refusal(what: str, *, source: str = "user",
                               config: Optional[Mapping[str, Any]] = None) -> Optional[str]:
     """Reason an in-process import of third-party code must not happen, or ``None`` when allowed.
 
-    Every loader that imports a user-supplied module into the Hermes process asks this first;
+    Every loader that imports a user-supplied module into the Bear process asks this first;
     bundled code always passes.
     """
     if source == "bundled" or isolation_mode(config) != ISOLATION_HOST:
         return None
     return (f"{what} runs only in-process, and plugins.isolation is 'host' (third-party plugin code "
-            f"never runs inside the Hermes process); set plugins.isolation: in_process to load it")
+            f"never runs inside the Bear process); set plugins.isolation: in_process to load it")
 
 
 def import_user_code(path: Any, module_name: str) -> Optional[ModuleType]:
@@ -312,7 +312,7 @@ def refuse_moved_home(home: Path) -> None:
 def refuse_moved_plugin_dir(dashboard_dir: str | Path) -> None:
     """``PluginHomeMoved`` when the home name a dashboard plugin's directory was read through has moved
     (:func:`refuse_moved_home`). Discovery builds that directory as ``<home>/plugins/<plugin>/dashboard`` from the
-    name it scanned, so a plugin found in the Hermes root or the bundled tree is judged by that tree, not by a
+    name it scanned, so a plugin found in the Bear root or the bundled tree is judged by that tree, not by a
     profile name its path never went through."""
     refuse_moved_home(Path(dashboard_dir).parents[2])
 

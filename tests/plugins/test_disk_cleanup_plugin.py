@@ -361,7 +361,7 @@ class TestGitWorktreeFilesNeverCleaned:
         """HERMES_HOME itself is a git checkout: a file git TRACKS is Git-owned, so a
         ``test_*``/``tmp_*`` name must not classify it as disposable.
 
-        Observed live: ``~/.hermes`` is the userfiles repo, so ``~/.hermes/scripts/`` sits
+        Observed live: ``~/.bear`` is the userfiles repo, so ``~/.bear/scripts/`` sits
         inside a worktree but is not *below* HERMES_HOME — the parent-chain probe found no
         ``.git`` and the bundled disk-cleanup plugin deleted two committed regression tests
         (``scripts/test_analyze_upstream_opportunities.py``,

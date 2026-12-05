@@ -578,8 +578,8 @@ def _init_prompt_cache_config(agent):
         # Config values and traceback frames may contain credentials.
         logger.warning(
             "Agent configuration for prompt_caching.cache_ttl could not be loaded (%s); "
-            "using default prompt caching settings. Check the active Hermes Python "
-            "environment and dependencies; run 'hermes config check' after "
+            "using default prompt caching settings. Check the active Bear Python "
+            "environment and dependencies; run 'bear config check' after "
             "configuration imports work again.",
             type(exc).__name__,
         )
@@ -827,8 +827,8 @@ def _routed_client_kwargs(agent, fallback_model, _provider_timeout) -> Optional[
         raise ProviderNotConfiguredError(missing_provider_credentials_message(_explicit))
     from agent.auxiliary_unavailable import ProviderNotConfiguredError, no_provider_message_for_profile
     raise ProviderNotConfiguredError(no_provider_message_for_profile() or (
-        "No LLM provider configured. Run `hermes model` to "
-        "select a provider, or run `hermes setup` for first-time "
+        "No LLM provider configured. Run `bear model` to "
+        "select a provider, or run `bear setup` for first-time "
         "configuration."))
 
 
@@ -1044,7 +1044,7 @@ def _init_session_state(agent, session_id, session_db, parent_session_id, reason
     agent.session_id = session_id or new_session_id(agent.session_start)
     _publish_session_id(agent.session_id)
 
-    # ~/.hermes/sessions/ — kept unconditionally for request_dump_*.json debug breadcrumbs.
+    # ~/.bear/sessions/ — kept unconditionally for request_dump_*.json debug breadcrumbs.
     agent.logs_dir = get_hermes_home() / "sessions"
     agent.logs_dir.mkdir(parents=True, exist_ok=True)
     _set_defaults(agent, _SESSION_STATE)
@@ -1064,7 +1064,7 @@ def _init_session_state(agent, session_id, session_db, parent_session_id, reason
         "reasoning_config": reasoning_config,
         "max_tokens": max_tokens,
     }
-    # Process-scoped --yolo is persisted so `hermes --resume` restores the bypass
+    # Process-scoped --yolo is persisted so `bear --resume` restores the bypass
     # (SessionDB.session_yolo_enabled); session-scoped /yolo toggles persist separately.
     with suppress(Exception):
         from approval.gate import _YOLO_MODE_FROZEN
@@ -1902,7 +1902,7 @@ def _enforce_minimum_context(agent):
         raise ValueError(
             f"Model {agent.model} has a context window of {_ctx:,} tokens, "
             f"which is below the minimum {MINIMUM_CONTEXT_LENGTH:,} required "
-            f"by Hermes Agent.  {remedy}"
+            f"by Bear Agent.  {remedy}"
         )
 
 
@@ -2148,7 +2148,7 @@ def init_agent(
         logger.warning(
             "Agent configuration could not be loaded (%s); using defaults for "
             "memory, skills, compression and related settings. Check the active "
-            "Hermes Python environment and dependencies; run 'hermes config check' "
+            "Bear Python environment and dependencies; run 'bear config check' "
             "after configuration imports work again.",
             type(exc).__name__,
         )

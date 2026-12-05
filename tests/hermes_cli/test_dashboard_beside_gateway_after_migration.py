@@ -1,6 +1,6 @@
 """After a backend migration, the old command never starts beside the gateway on the gateway's port.
 
-macOS lets ``hermes dashboard --port P`` bind ``127.0.0.1:P`` while the gateway listens on ``*:P`` (the more
+macOS lets ``bear dashboard --port P`` bind ``127.0.0.1:P`` while the gateway listens on ``*:P`` (the more
 specific address wins for loopback clients), so the bind probe alone let the retired backend come back as a
 second session owner. Another address of the same port shows the same thing on Linux: the gateway's Webapp
 on ``127.0.0.1:P`` and the old command asked for ``127.0.0.2:P``. With the migration's manifest saying the
@@ -45,7 +45,7 @@ def test_the_old_command_on_another_address_of_the_gateways_port_stops_after_a_m
     out = result.stdout
     assert result.returncode == 78, out
     assert f"BACKEND_PORT_IN_USE port={gateway.port}" in out
-    assert "held by this profile's Hermes gateway" in out
+    assert "held by this profile's Bear gateway" in out
     assert "HERMES_DASHBOARD_READY" not in out
 
 

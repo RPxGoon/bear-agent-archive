@@ -4,7 +4,7 @@ On a usage-window plan every listed model is included, so the picker shows how m
 is used instead of per-token prices. Each priced model row carries the gateway's cost multiplier
 against one base model (``usage_multiplier`` on ``/v1/models``, already rounded), shown as ``3×`` /
 ``0.4×`` (``<0.1×`` below 0.1); $0 rows say ``Free``. The base model is named beside ``data``
-(``usage_basis``, shown as ``1× = <name> price``). Hermes
+(``usage_basis``, shown as ``1× = <name> price``). Bear
 only formats what the gateway sends: it never derives a multiplier or a tier from prices.
 
 Every other account (credit-grant, pay-as-you-go, free tier) gets nothing from here.
@@ -29,7 +29,7 @@ _YELLOW_BELOW = 0.5
 _RED_BELOW = 0.2
 
 # Words and limit lines come from ``plan_usage.*`` in locales/ (``usage_chip_label``, ``basis_line``,
-# ``_t``); the `hermes model` setup picker passes ``lang="en"`` (its own text is English, as on main).
+# ``_t``); the `bear model` setup picker passes ``lang="en"`` (its own text is English, as on main).
 # The multiplier sign the chips use (a real multiplication sign, not the letter x).
 MULTIPLIER_SIGN = "\u00d7"
 # Window pickers split the list here; messaging pickers just order recommended first.
@@ -38,7 +38,7 @@ SECTION_OTHER = "Other models"
 
 _BP_FULL = 10_000
 
-# The server's allowance ids Hermes has its own words for (agent/usage_gauges.py); any other id
+# The server's allowance ids Bear has its own words for (agent/usage_gauges.py); any other id
 # renders with the server's label.
 GAUGE_TODAY = "day"
 GAUGE_WEEK = "week"
@@ -152,7 +152,7 @@ class PickerUsage:
         plan is paused."""
         if self.paused_reason:
             return "included usage paused"
-        # Only the `hermes model` setup picker shows this, and its own text is English.
+        # Only the `bear model` setup picker shows this, and its own text is English.
         return self.limit_line(lang="en") or "every model below is included"
 
     def gauges_for_model(self, model_id: str) -> tuple[UsageGauge, ...]:
@@ -483,7 +483,7 @@ def plan_gauge_lines(usage: PickerUsage) -> list[str]:
     stays readable at a normal terminal width."""
     from agent.usage_gauges import paused_for_payment
     paused = (" (paused: renewal unpaid)" if paused_for_payment(usage.paused_reason) else " (paused)") if usage.paused_reason else ""
-    head = (usage.plan or "Hermes plan") + paused
+    head = (usage.plan or "Bear plan") + paused
     label_w = max((len(_gauge_name(g)) for g in usage.gauges), default=4)
     return [head, *(
         f"{_gauge_name(g):<{label_w}}  {g.bar}  {g.percent_used + ' used':<9}  {format_resets_in(g.resets_at_ms)}"

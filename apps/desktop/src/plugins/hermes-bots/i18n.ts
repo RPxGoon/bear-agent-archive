@@ -100,7 +100,7 @@ const en: BotsMessages = {
     emptySkillsHint: '“Create empty” is checked — no bundled skills will be installed.',
     defaultToolsHint: 'Leaving all (or none) checked keeps the default toolset behavior.',
     mcpHint:
-      'Configured servers copy from the main profile. Add another server from Connections or with `hermes mcp add`.',
+      'Configured servers copy from the main profile. Add another server from Connections or with `bear mcp add`.',
     creating: 'Creating…',
     createBot: 'Create bot',
     auto: 'Auto',
@@ -215,7 +215,7 @@ const en: BotsMessages = {
     attentionFallback: 'Needs attention',
     attentionProviderAuth: 'Sign in again for this profile',
     attentionQuota: 'Quota or balance exhausted',
-    attentionMissingConfig: 'Provider not configured — run hermes model',
+    attentionMissingConfig: 'Provider not configured — run bear model',
     attentionBlocked: 'Bot is blocked — see its last message',
     duplicate: 'Duplicate',
     duplicateFailed: 'Duplicate failed',
@@ -341,7 +341,7 @@ const en: BotsMessages = {
   },
   tools: {
     filterSkills: 'Filter skills…',
-    noMcpServers: 'No MCP servers configured. Add one from Connections or with `hermes mcp add`.'
+    noMcpServers: 'No MCP servers configured. Add one from Connections or with `bear mcp add`.'
   },
   screen: {
     title: 'Screen',
@@ -529,7 +529,7 @@ const ja: BotsMessages = {
     emptySkillsHint: '「空のプロファイルを作成」が選択されているため、同梱スキルはインストールされません。',
     defaultToolsHint: 'すべて選択するか、何も選択しない場合は、既定のツールセット動作を維持します。',
     mcpHint:
-      '設定済みサーバーはメインプロファイルからコピーされます。別のサーバーは「接続」または `hermes mcp add` から追加できます。',
+      '設定済みサーバーはメインプロファイルからコピーされます。別のサーバーは「接続」または `bear mcp add` から追加できます。',
     creating: '作成中…',
     createBot: 'ボットを作成',
     auto: '自動',
@@ -643,7 +643,7 @@ const ja: BotsMessages = {
     attentionFallback: '要対応',
     attentionProviderAuth: 'このプロファイルで再度サインインしてください',
     attentionQuota: 'クォータまたは残高が不足しています',
-    attentionMissingConfig: 'プロバイダーが未設定です — hermes model を実行してください',
+    attentionMissingConfig: 'プロバイダーが未設定です — bear model を実行してください',
     attentionBlocked: 'ボットがブロックされています — 最後のメッセージを確認してください',
     duplicate: '複製',
     duplicateFailed: '複製に失敗しました',
@@ -769,7 +769,7 @@ const ja: BotsMessages = {
   },
   tools: {
     filterSkills: 'スキルを絞り込み…',
-    noMcpServers: '設定済みの MCP サーバーはありません。「接続」または `hermes mcp add` から追加してください。'
+    noMcpServers: '設定済みの MCP サーバーはありません。「接続」または `bear mcp add` から追加してください。'
   },
   screen: {
     title: '画面',
@@ -956,7 +956,7 @@ const zh: BotsMessages = {
     emptySkillsHint: '已勾选“创建空配置”，不会安装内置技能。',
     defaultToolsHint: '全部勾选或全部不选将保留默认工具集行为。',
     mcpHint:
-      '已配置的服务器从主配置档案复制。可在“连接”页面或通过 `hermes mcp add` 添加其他服务器。',
+      '已配置的服务器从主配置档案复制。可在“连接”页面或通过 `bear mcp add` 添加其他服务器。',
     creating: '正在创建…',
     createBot: '创建机器人',
     auto: '自动',
@@ -1064,7 +1064,7 @@ const zh: BotsMessages = {
     attentionFallback: '需要处理',
     attentionProviderAuth: '请为此配置档案重新登录',
     attentionQuota: '配额或余额已用尽',
-    attentionMissingConfig: '未配置提供商 — 请运行 hermes model',
+    attentionMissingConfig: '未配置提供商 — 请运行 bear model',
     attentionBlocked: '机器人已被阻止 — 请查看其最后一条消息',
     duplicate: '复制',
     duplicateFailed: '复制失败',
@@ -1187,7 +1187,7 @@ const zh: BotsMessages = {
   },
   tools: {
     filterSkills: '筛选技能…',
-    noMcpServers: '未配置 MCP 服务器。请在“连接”页面或通过 `hermes mcp add` 添加。'
+    noMcpServers: '未配置 MCP 服务器。请在“连接”页面或通过 `bear mcp add` 添加。'
   },
   screen: {
     title: '屏幕',
@@ -1370,7 +1370,7 @@ const zhHant: BotsMessages = {
     emptySkillsHint: '已勾選「建立空白設定」，不會安裝內建技能。',
     defaultToolsHint: '全部勾選或全部不選將保留預設工具集行為。',
     mcpHint:
-      '已設定的伺服器從主要設定檔複製。可在「連線」頁面或透過 `hermes mcp add` 新增其他伺服器。',
+      '已設定的伺服器從主要設定檔複製。可在「連線」頁面或透過 `bear mcp add` 新增其他伺服器。',
     creating: '正在建立…',
     createBot: '建立機器人',
     auto: '自動',
@@ -1478,7 +1478,7 @@ const zhHant: BotsMessages = {
     attentionFallback: '需要處理',
     attentionProviderAuth: '請為此設定檔重新登入',
     attentionQuota: '配額或餘額已用盡',
-    attentionMissingConfig: '未設定供應商 — 請執行 hermes model',
+    attentionMissingConfig: '未設定供應商 — 請執行 bear model',
     attentionBlocked: '機器人已被封鎖 — 請查看其最後一則訊息',
     duplicate: '複製',
     duplicateFailed: '複製失敗',
@@ -1601,7 +1601,7 @@ const zhHant: BotsMessages = {
   },
   tools: {
     filterSkills: '篩選技能…',
-    noMcpServers: '未設定 MCP 伺服器。請在「連線」頁面或透過 `hermes mcp add` 新增。'
+    noMcpServers: '未設定 MCP 伺服器。請在「連線」頁面或透過 `bear mcp add` 新增。'
   },
   screen: {
     title: '螢幕',

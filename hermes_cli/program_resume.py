@@ -1,8 +1,8 @@
 """OSC 7577 Program Resume reporting for the interactive CLI surfaces.
 
-``terminal_notify`` encodes the sequences. This module decides which command brings Hermes back and
+``terminal_notify`` encodes the sequences. This module decides which command brings Bear back and
 keeps one pane's record in step with it: report when the command changes, clear when the user ends
-Hermes, keep the record when the terminal goes away.
+Bear, keep the record when the terminal goes away.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ _ENCODE_ERRORS = (TypeError, ValueError, UnicodeError)
 def _entrypoint() -> list[str]:
     """The command that runs this install: the launcher this process came from, else this install's
     own command for ``python -m`` and source runs (``resolve_hermes_bin`` would otherwise fall back to
-    whichever ``hermes`` is on PATH), which needs no PYTHONPATH from the old shell."""
+    whichever ``bear`` is on PATH), which needs no PYTHONPATH from the old shell."""
     if not sys.argv[0].lower().endswith((".py", ".pyc")):
         from hermes_cli.relaunch import resolve_hermes_bin
 
@@ -45,7 +45,7 @@ def _profile_args() -> list[str] | None:
     """``-p NAME`` for this process's home, default included: the resumed command starts in a fresh
     environment, where a sticky profile or HERMES_HOME may differ. None for a home no ``-p`` value
     names there: a HERMES_HOME outside the profiles root, or a custom root (Docker's /opt/data, a
-    HERMES_DATA_DIR_SUFFIX build), whose ``-p default`` means ``~/.hermes`` in a fresh environment."""
+    HERMES_DATA_DIR_SUFFIX build), whose ``-p default`` means ``~/.bear`` in a fresh environment."""
     import os
 
     from hermes_cli.profiles import get_active_profile_name, profile_matches_home
@@ -87,7 +87,7 @@ def _cached_prefix(surface: str, flags: tuple[str, ...], home: str) -> tuple[str
 
 
 def resume_argv_prefix(surface: str = "cli", *flags: str) -> tuple[str, ...] | None:
-    """``hermes -p NAME --cli|--tui [flags] [bypass flag]``, resolved once per home; None when no command
+    """``bear -p NAME --cli|--tui [flags] [bypass flag]``, resolved once per home; None when no command
     can bring this session back (report nothing)."""
     import os
 
@@ -127,7 +127,7 @@ class ProgramResumeReporter:
 
     ``sync`` reports the command when it changed; no command (None) or one that cannot be encoded
     sends a clear for a reported record so it is not resumed in its place (best effort: a failed write
-    is dropped). ``clear`` is for the user ending Hermes; ``keep`` closes
+    is dropped). ``clear`` is for the user ending Bear; ``keep`` closes
     the reporter without clearing (signal, terminal loss, relaunch handoff). A lock orders the writes: a SIGCONT
     re-report runs on its own thread and must not land after the user's clear.
     """

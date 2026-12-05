@@ -1,5 +1,5 @@
 """The rename and delete warnings name the error the store raised underneath: the SQLite error for a store failure,
-``ValueError`` for an identity collision, the classes ``hermes profile rename`` and ``delete`` print."""
+``ValueError`` for an identity collision, the classes ``bear profile rename`` and ``delete`` print."""
 import json
 import sqlite3
 from pathlib import Path

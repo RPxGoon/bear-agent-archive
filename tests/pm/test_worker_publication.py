@@ -370,7 +370,7 @@ def test_published_plugin_takes_the_plugins_dir_permissions_not_the_staging_fold
     private, protected DACL on Windows (SYSTEM, Administrators, OWNER RIGHTS), and os.replace keeps it.
     The published plugin then lacks every entry of plugins/: the user's own, the sandbox groups'. A
     gateway run as a Windows service is elevated, so the __pycache__ it writes there is owned by
-    Administrators and the same user's non-elevated hermes can neither read nor delete it."""
+    Administrators and the same user's non-elevated bear can neither read nor delete it."""
     import tempfile
 
     from pm.store import tree_digest

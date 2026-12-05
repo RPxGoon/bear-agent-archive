@@ -15,7 +15,7 @@ import type { ConversationStatus } from '../hooks/use-voice-conversation'
 import { PORTAL_TIP_DELAY } from './tip'
 import type { PortalConversation } from './types'
 
-/** Agent display name: the profile's own label when it has one, else "Hermes". */
+/** Agent display name: the profile's own label when it has one, else "Bear". */
 export function useAgentName(profile?: null | string): string {
   const profiles = useStore($profiles)
   const activeProfile = useStore($activeProfile)
@@ -44,7 +44,7 @@ export function PortalVoiceGlow({
   const level = useStore(levelStore)
   const live = active && !muted
   const speaking = status === 'speaking'
-  // The meter follows the INPUT, so it rests at zero while Hermes speaks. Give the glow a gentle
+  // The meter follows the INPUT, so it rests at zero while Bear speaks. Give the glow a gentle
   // floor then (the CSS pulse carries the motion) instead of pinning it at the minimum.
   const normalized = live ? Math.min(1, Math.max(speaking ? 0.3 : 0, level)) : 0
 
@@ -69,7 +69,7 @@ interface PortalVoiceStripProps {
   profile?: null | string
 }
 
-/** Talk to Hermes while it runs: avatar, spoken state, Mute, End. */
+/** Talk to Bear while it runs: avatar, spoken state, Mute, End. */
 export function PortalVoiceStrip({ conversation, disabled, profile }: PortalVoiceStripProps) {
   const { t } = useI18n()
   const c = t.composer

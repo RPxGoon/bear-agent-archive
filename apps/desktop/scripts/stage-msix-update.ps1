@@ -1,4 +1,4 @@
-# Stage a Windows MSIX/MSIXBundle update while Hermes stays running.
+# Stage a Windows MSIX/MSIXBundle update while Bear stays running.
 # Emits line-delimited JSON status records to stdout so the caller can drive
 # progress UI without stopping the bundled backend until the swap is ready.
 # It only stages: the relaunch waiter later registers the installed family at the descriptor's

@@ -123,7 +123,7 @@ describe('Classic Bear is an explicit Desktop pick, never inferred from stock co
     expect(paintedSkin()).toBe('nous')
   })
 
-  it('/skin gold and /skin hermes select Classic; /skin default stays the Desktop default (Nous)', async () => {
+  it('/skin gold and /skin bear select Classic; /skin default stays the Desktop default (Nous)', async () => {
     const run = await launch(stockDefaultSkin)
 
     act(() => void run.api.skin?.('gold'))

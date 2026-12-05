@@ -111,7 +111,7 @@ _sandbox_dir_name = sanitize_task_id_for_path
 
 
 def _get_active_profile_name() -> str:
-    """Active Hermes profile name (the container key's own lookup), or ``"default"`` on error. Resolved
+    """Active Bear profile name (the container key's own lookup), or ``"default"`` on error. Resolved
     at container-create time so a container stays tagged with its creator even if the process switches
     profiles."""
     return home_profile_name()
@@ -506,7 +506,7 @@ def _ensure_docker_available() -> None:
             "or known install locations. Install Docker Desktop and ensure the CLI is available.",
             error="Docker executable not found in PATH or known install locations. "
                   "Install Docker and ensure the 'docker' command is available.",
-            hint="Install Docker (or fix PATH) and retry, or run `hermes setup terminal` to switch to Local.")
+            hint="Install Docker (or fix PATH) and retry, or run `bear setup terminal` to switch to Local.")
     try:
         result = run_capture([docker_exe, "version"], timeout=5)
     except FileNotFoundError:
@@ -521,7 +521,7 @@ def _ensure_docker_available() -> None:
             docker_exe, exc_info=True,
             error="Docker daemon is not responding. Ensure Docker is running and try again.",
             hint="Start Docker (e.g. `systemctl start docker` or launch Docker Desktop), then retry — "
-                 "or run `hermes setup terminal` to switch to Local.")
+                 "or run `bear setup terminal` to switch to Local.")
     except Exception:
         logger.error("Unexpected error while checking Docker availability.", exc_info=True)
         raise
@@ -531,7 +531,7 @@ def _ensure_docker_available() -> None:
             docker_exe, result.returncode, result.stderr.strip(),
             error="Docker command is available but 'docker version' failed. Check your Docker installation.",
             hint="Start Docker, or add your user to the docker group, then retry — "
-                 "or run `hermes setup terminal` to switch to Local.")
+                 "or run `bear setup terminal` to switch to Local.")
 
 
 def _name_only_env_args(names) -> list[str]:
@@ -690,7 +690,7 @@ class DockerEnvironment(BaseEnvironment):
         self._init_env_values: dict[str, str] = {}
         self._workspace_dir: Optional[str] = None
         self._home_dir: Optional[str] = None
-        # (host_dir, container_path) of the Hermes-created sandbox bind mounts; owner handback targets.
+        # (host_dir, container_path) of the Bear-created sandbox bind mounts; owner handback targets.
         self._sandbox_mounts: list[tuple[str, str]] = []
         logger.info("DockerEnvironment volumes: %s", volumes)
         if volumes is not None and not isinstance(volumes, list):
@@ -742,7 +742,7 @@ class DockerEnvironment(BaseEnvironment):
             + egress_host_args + volume_args + env_args + validated_extra)
         logger.info("Docker run_args: %s", all_run_args)
 
-        # Labels identify hermes containers to the orphan reaper (hermes-agent=1),
+        # Labels identify bear containers to the orphan reaper (hermes-agent=1),
         # cross-process reuse (task-id/profile) and operators. The reuse identity
         # is captured at start and never changes for the container's lifetime.
         # Egress posture gets its own label: env/CA mounts are immutable after
@@ -848,7 +848,7 @@ class DockerEnvironment(BaseEnvironment):
     def _mount_args(self, volumes, host_cwd, auto_mount_cwd, task_id) -> tuple[list[str], list[str]]:
         """``(volume_args, writable_args)`` for user volumes, host cwd and /workspace,/root.
 
-        Persistent mode bind-mounts from TERMINAL_SANDBOX_DIR (default ~/.hermes/sandboxes/).
+        Persistent mode bind-mounts from TERMINAL_SANDBOX_DIR (default ~/.bear/sandboxes/).
         A configured host working directory is bound even when another volume already
         claims ``/workspace``: at ``/workspace`` when that path is free, otherwise at
         a second mount. ``host_cwd`` / ``host_cwd_mount`` tell tools which container
@@ -944,7 +944,7 @@ class DockerEnvironment(BaseEnvironment):
             if not self._image_pinned:
                 logger.warning(
                     "Existing container %s runs image %s; the default docker_image is now %s. Keeping "
-                    "the existing sandbox — approve the switch with `hermes config set "
+                    "the existing sandbox — approve the switch with `bear config set "
                     "terminal.docker_image %s` (files in /root and /workspace carry over) or pin the "
                     "current image to stop this notice (task=%s, profile=%s).",
                     container_id[:12], actual_image, self._image, self._image, task_label, profile_name)
@@ -1247,7 +1247,7 @@ class DockerEnvironment(BaseEnvironment):
         egress posture and immutable environment, or ``None`` on miss or any failure.
         Explicit shared keys opt out of the environment filter. The egress posture is a label
         FILTER for every posture, "off" included: a container built with egress on must not be
-        reused after ``hermes egress disable`` (baked-in proxy env and CA mounts), and every
+        reused after ``bear egress disable`` (baked-in proxy env and CA mounts), and every
         container this class creates carries the label. The ``{{.Label "key"}}`` template
         function is Docker-only — podman ps exits 125 on it — so the probe never uses it (#99213)."""
         filters = [

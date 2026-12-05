@@ -62,7 +62,7 @@ async function createBuilderFixture({
     projectDir: root,
     config: {
       appId: 'ai.hermes.fixture',
-      productName: 'Hermes Fixture',
+      productName: 'Bear Fixture',
       directories: { output: outDir },
       mac: {
         publish: [{ provider: 'generic', url: 'https://updates.example/releases/darwin/stable/', channel: 'stable' }]
@@ -109,7 +109,7 @@ async function createBuilderFixture({
 
 /** Sign the fixture's app through createMacSigner, as electron-builder does before afterSign and the DMG hook. */
 async function signAppWith(f, identity = IDENTITY_HASH) {
-  const appPath = path.join(f.outDir, 'Hermes Fixture.app')
+  const appPath = path.join(f.outDir, 'Bear Fixture.app')
   fs.mkdirSync(path.join(appPath, 'Contents', 'Resources', 'agent-payload'), { recursive: true })
   const signer = createMacSigner(
     { hardenedRuntime: true, entitlements: 'ent.plist', entitlementsInherit: 'ent.plist', ignore: () => false },
@@ -297,7 +297,7 @@ test('unsigned local builds skip outer DMG signing even when valid Developer ID 
 
 test('DMG reuses the exact identity and keychain recorded by createMacSigner when multiple certificates exist', async () => {
   const f = await createBuilderFixture()
-  const appPath = path.join(f.outDir, 'Hermes Fixture.app')
+  const appPath = path.join(f.outDir, 'Bear Fixture.app')
   fs.mkdirSync(path.join(appPath, 'Contents', 'Resources', 'agent-payload'), { recursive: true })
   const signer = createMacSigner(
     { hardenedRuntime: true, entitlements: 'ent.plist', entitlementsInherit: 'ent.plist', ignore: () => false },

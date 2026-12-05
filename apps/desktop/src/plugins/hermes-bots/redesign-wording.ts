@@ -122,7 +122,7 @@ const en: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `Runs on ${local ? 'this device' : owner}, including when this Desktop is closed. Only text is sent to agents on other computers.`,
     ownerCannotSeatPeers: place =>
-      `Bear on ${place} can’t seat agents from other computers yet. Update Bear there and run its gateway (hermes gateway run), then retry.`,
+      `Bear on ${place} can’t seat agents from other computers yet. Update Bear there and run its gateway (bear gateway run), then retry.`,
     peerGatewayChanged: place =>
       `${place} now runs a different Bear installation than this agent came from. Reconnect it, then retry.`,
     peerRouteMissing: 'A selected agent’s computer isn’t connected. Reconnect it, then retry.',
@@ -142,7 +142,7 @@ const en: BotsWording = {
     inheritLaunch: 'Inherit (launch agent)',
     inheritedModel: 'inherited from launch agent',
     mcpHint:
-      'Configured servers copy from the main agent. Add another server from Connections or with `hermes mcp add`.',
+      'Configured servers copy from the main agent. Add another server from Connections or with `bear mcp add`.',
     nameFirstHint: 'Name the agent first — a draft agent is created when you open this tab (discarded if you cancel).',
     newerGateway: 'Capability catalog needs a newer Bear version (update Bear, then restart it).',
     noImageModel:
@@ -349,7 +349,7 @@ const ja: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `このデスクトップを閉じていても ${local ? 'このデバイス' : owner} で動作します。ほかのコンピューターのエージェントはテキストのみを受け取ります。`,
     ownerCannotSeatPeers: place =>
-      `${place} の Bear は、まだほかのコンピューターのエージェントを参加させられません。そこで Bear を更新し、ゲートウェイ（hermes gateway run）を実行してから、再試行してください。`,
+      `${place} の Bear は、まだほかのコンピューターのエージェントを参加させられません。そこで Bear を更新し、ゲートウェイ（bear gateway run）を実行してから、再試行してください。`,
     peerGatewayChanged: place =>
       `${place} は、このエージェントとは別の Bear インストールで動作しています。再接続してから、再試行してください。`,
     peerRouteMissing: '選択したエージェントのコンピューターが接続されていません。再接続してから、再試行してください。',
@@ -372,7 +372,7 @@ const ja: BotsWording = {
     inheritLaunch: '継承（起動エージェント）',
     inheritedModel: '起動時のエージェントから継承',
     mcpHint:
-      '設定済みサーバーはメインエージェントからコピーされます。別のサーバーは「接続」または `hermes mcp add` から追加できます。',
+      '設定済みサーバーはメインエージェントからコピーされます。別のサーバーは「接続」または `bear mcp add` から追加できます。',
     nameFirstHint:
       '先にエージェントに名前を付けてください。このタブを開くと下書きエージェントが作成されます（キャンセルすると破棄されます）。',
     newerGateway: '機能カタログには新しいバージョンの Bear が必要です（Bear を更新して再起動してください）。',
@@ -573,7 +573,7 @@ const zh: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `在 ${local ? '此设备' : owner} 上运行，即使此桌面端已关闭。其他电脑上的智能体仅接收文本。`,
     ownerCannotSeatPeers: place =>
-      `${place} 上的 Bear 暂时无法让其他电脑上的智能体加入。请在那里更新 Bear 并运行其网关（hermes gateway run），然后重试。`,
+      `${place} 上的 Bear 暂时无法让其他电脑上的智能体加入。请在那里更新 Bear 并运行其网关（bear gateway run），然后重试。`,
     peerGatewayChanged: place => `${place} 现在运行的 Bear 安装与此智能体来源的不同。请重新连接，然后重试。`,
     peerRouteMissing: '所选智能体的电脑未连接。请重新连接，然后重试。',
     pickBots: max => `选择 2–${max} 个智能体。`,
@@ -592,7 +592,7 @@ const zh: BotsWording = {
     inheritLaunch: '继承（启动智能体）',
     inheritedModel: '继承启动时的智能体',
     mcpHint:
-      '已配置的服务器从主智能体复制。可在“连接”页面或通过 `hermes mcp add` 添加其他服务器。',
+      '已配置的服务器从主智能体复制。可在“连接”页面或通过 `bear mcp add` 添加其他服务器。',
     nameFirstHint: '请先为智能体命名，打开此标签页时将创建草稿智能体（取消时会丢弃）。',
     newerGateway: '能力目录需要更新版本的 Bear（请更新 Bear，然后重启 Bear）。',
     noImageModel: '没有可用的图像模型。如果刚启用模型或更新了 Bear，请重启 Bear：Ctrl+K →“重启 Bear”。',
@@ -775,7 +775,7 @@ const zhHant: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `在 ${local ? '此裝置' : owner} 上執行，即使此桌面端已關閉。其他電腦上的智慧體僅接收文字。`,
     ownerCannotSeatPeers: place =>
-      `${place} 上的 Bear 暫時無法讓其他電腦上的智慧體加入。請在那裡更新 Bear 並執行其閘道（hermes gateway run），然後再試一次。`,
+      `${place} 上的 Bear 暫時無法讓其他電腦上的智慧體加入。請在那裡更新 Bear 並執行其閘道（bear gateway run），然後再試一次。`,
     peerGatewayChanged: place => `${place} 現在執行的 Bear 安裝與此智慧體來源的不同。請重新連線，然後再試一次。`,
     peerRouteMissing: '所選智慧體的電腦未連線。請重新連線，然後再試一次。',
     pickBots: max => `選擇 2–${max} 個智慧體。`,
@@ -795,7 +795,7 @@ const zhHant: BotsWording = {
     inheritLaunch: '繼承（啟動智慧體）',
     inheritedModel: '繼承啟動時的智慧體',
     mcpHint:
-      '已設定的伺服器從主要智慧體複製。可在「連線」頁面或透過 `hermes mcp add` 新增其他伺服器。',
+      '已設定的伺服器從主要智慧體複製。可在「連線」頁面或透過 `bear mcp add` 新增其他伺服器。',
     nameFirstHint: '請先為智慧體命名，開啟此分頁時將建立草稿智慧體（取消時會捨棄）。',
     nameTaken: name => `名為「${name}」的智慧體已存在。`,
     nameTakenOn: (name, target) => `${target} 上已存在名為「${name}」的智慧體。`,
@@ -961,7 +961,7 @@ const ar: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `تعمل على ${local ? 'هذا الجهاز' : owner} حتى عند إغلاق سطح المكتب هذا. تقبل الوكلاء على الأجهزة الأخرى النص فقط.`,
     ownerCannotSeatPeers: place =>
-      `لا يستطيع Bear على ${place} بعدُ ضمّ وكلاء من أجهزة أخرى. حدّث Bear هناك وشغّل بوابته (hermes gateway run)، ثم أعد المحاولة.`,
+      `لا يستطيع Bear على ${place} بعدُ ضمّ وكلاء من أجهزة أخرى. حدّث Bear هناك وشغّل بوابته (bear gateway run)، ثم أعد المحاولة.`,
     peerGatewayChanged: place =>
       `يعمل ${place} الآن بتثبيت Bear مختلف عن الذي جاء منه هذا الوكيل. أعد الاتصال به، ثم أعد المحاولة.`,
     peerRouteMissing: 'جهاز أحد الوكلاء المحددة غير متصل. أعد الاتصال به، ثم أعد المحاولة.',
@@ -1116,7 +1116,7 @@ const ru: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `Работает на ${local ? 'этом устройстве' : owner}, даже когда этот Desktop закрыт. На других компьютерах агенты принимают только текст.`,
     ownerCannotSeatPeers: place =>
-      `Bear на ${place} пока не может принимать агентов с других компьютеров. Обновите там Bear, запустите его шлюз (hermes gateway run) и повторите.`,
+      `Bear на ${place} пока не может принимать агентов с других компьютеров. Обновите там Bear, запустите его шлюз (bear gateway run) и повторите.`,
     peerGatewayChanged: place =>
       `На ${place} теперь работает другая установка Bear, не та, из которой этот агент. Переподключите его и повторите.`,
     peerRouteMissing: 'Компьютер одного из выбранных агентов не подключён. Переподключите его и повторите.',
@@ -1272,7 +1272,7 @@ const fr: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `Fonctionne sur ${local ? 'cet appareil' : owner}, même lorsque ce Desktop est fermé. Les agents des autres ordinateurs acceptent uniquement du texte.`,
     ownerCannotSeatPeers: place =>
-      `Bear sur ${place} ne peut pas encore accueillir de agents d’autres ordinateurs. Mettez-y Bear à jour et lancez sa passerelle (hermes gateway run), puis réessayez.`,
+      `Bear sur ${place} ne peut pas encore accueillir de agents d’autres ordinateurs. Mettez-y Bear à jour et lancez sa passerelle (bear gateway run), puis réessayez.`,
     peerGatewayChanged: place =>
       `${place} exécute maintenant une autre installation de Bear que celle de cet agent. Reconnectez-le, puis réessayez.`,
     peerRouteMissing: 'L’ordinateur d’un agent sélectionné n’est pas connecté. Reconnectez-le, puis réessayez.',
@@ -1430,7 +1430,7 @@ const de: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `Läuft auf ${local ? 'diesem Gerät' : owner}, auch wenn dieser Desktop geschlossen ist. Auf anderen Computern empfangen Agenten nur Text.`,
     ownerCannotSeatPeers: place =>
-      `Bear auf ${place} kann noch keine Agenten anderer Computer aufnehmen. Aktualisieren Sie Bear dort, starten Sie sein Gateway (hermes gateway run) und versuchen Sie es erneut.`,
+      `Bear auf ${place} kann noch keine Agenten anderer Computer aufnehmen. Aktualisieren Sie Bear dort, starten Sie sein Gateway (bear gateway run) und versuchen Sie es erneut.`,
     peerGatewayChanged: place =>
       `Auf ${place} läuft jetzt eine andere Hermes-Installation als die, von der dieser Agent stammt. Verbinden Sie ihn neu und versuchen Sie es erneut.`,
     peerRouteMissing:
@@ -1586,7 +1586,7 @@ const es: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `Funciona en ${local ? 'este dispositivo' : owner}, incluso cuando este Desktop está cerrado. Los agentes de otros equipos solo reciben texto.`,
     ownerCannotSeatPeers: place =>
-      `Bear en ${place} todavía no puede incorporar agentes de otros equipos. Actualiza Bear allí, ejecuta su pasarela (hermes gateway run) y vuelve a intentarlo.`,
+      `Bear en ${place} todavía no puede incorporar agentes de otros equipos. Actualiza Bear allí, ejecuta su pasarela (bear gateway run) y vuelve a intentarlo.`,
     peerGatewayChanged: place =>
       `${place} ejecuta ahora otra instalación de Bear distinta de la de este agente. Vuelve a conectarlo y vuelve a intentarlo.`,
     peerRouteMissing:

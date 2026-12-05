@@ -1,8 +1,8 @@
 """Config writers keep credentials in ``.env`` and put only a reference into ``config.yaml``.
 
 ``config.yaml`` is settings; ``.env`` is secrets (#77471). A writer that receives a credential for a
-config field (``hermes config set model.api_key``, the dashboard model / auxiliary pickers, the
-``hermes model`` custom-endpoint and auxiliary flows) saves the value to the profile's ``.env`` under
+config field (``bear config set model.api_key``, the dashboard model / auxiliary pickers, the
+``bear model`` custom-endpoint and auxiliary flows) saves the value to the profile's ``.env`` under
 a deterministic name and stores ``${NAME}`` in the field. ``load_config`` expands the reference, so
 resolution is unchanged, and ``save_config`` keeps the template (``_preserve_env_ref_templates``).
 Inline values a user already has keep working; nothing is migrated.
@@ -15,7 +15,7 @@ Names follow the conventions already in the tree:
 - ``delegation.api_key`` -> ``HERMES_DELEGATION_API_KEY``
 - ``providers.<name>.api_key`` -> ``provider_name_key_env(name)``
 - ``custom_providers[N].api_key`` -> ``endpoint_api_key_env(row base_url)`` (by name for a row with no URL)
-- a custom endpoint the dashboard or ``hermes model`` saves -> ``endpoint_api_key_env(base_url)``
+- a custom endpoint the dashboard or ``bear model`` saves -> ``endpoint_api_key_env(base_url)``
 
 The derived names carry a hash of the exact endpoint / name: a readable slug alone folds ``-``, ``.``,
 ``/``, ``:`` and ``_`` together, so ``my-host.com`` and ``my.host.com`` would share one variable and
@@ -163,7 +163,7 @@ def _refuse_cross_endpoint_overwrite(env_name: str, value: str, base_url: str, o
 
 
 def _endpoint_key_envs(cfg: dict, base_url: str):
-    """``(name, shared)`` for each Hermes-written ``key_env`` of a block registered for ``base_url``;
+    """``(name, shared)`` for each Bear-written ``key_env`` of a block registered for ``base_url``;
     ``shared`` when another endpoint also reads the name (an older release keyed rows by host:port)."""
     wanted = _canonical_endpoint(base_url)
     for block in _credential_blocks(cfg):
@@ -174,7 +174,7 @@ def _endpoint_key_envs(cfg: dict, base_url: str):
 
 
 def known_endpoint_key_env(cfg: dict, base_url: str) -> str:
-    """The Hermes-written ``key_env`` of a ``providers`` / ``custom_providers`` row already registered
+    """The Bear-written ``key_env`` of a ``providers`` / ``custom_providers`` row already registered
     for ``base_url``, so a save for that endpoint updates the row's variable instead of forking a
     second one. User-chosen names (``OPENAI_API_KEY``) are never reused: they may serve elsewhere, and
     neither is a name another endpoint also reads (:func:`shared_endpoint_key_envs`)."""
@@ -200,7 +200,7 @@ def repoint_endpoint_key_env(cfg: dict, base_url: str, old_env: str, new_env: st
 
 
 def dashboard_endpoint_key_env(entry: dict, endpoint_id: str) -> str:
-    """The ``.env`` name for a dashboard ``providers.<id>`` endpoint's key: the Hermes-written
+    """The ``.env`` name for a dashboard ``providers.<id>`` endpoint's key: the Bear-written
     ``key_env`` the row already has (an older release's ``HERMES_CUSTOM_<ID>_API_KEY`` keeps
     working), else :func:`provider_name_key_env`, whose hash keeps ``my-host`` / ``my_host`` apart.
     A user-chosen ``key_env`` (``OPENAI_API_KEY``) is never written over: it may serve elsewhere."""
@@ -293,7 +293,7 @@ def _custom_provider_entry_key_env(entry: dict, index: str) -> str:
 
 
 def config_path_api_key_env(parts: list[str], user_config: dict) -> Optional[str]:
-    """The ``.env`` name for a credential config path ``hermes config set`` stores by reference, or
+    """The ``.env`` name for a credential config path ``bear config set`` stores by reference, or
     None for paths it writes as given."""
     if not parts or parts[-1] != "api_key":
         return None
@@ -313,7 +313,7 @@ def config_path_api_key_env(parts: list[str], user_config: dict) -> Optional[str
 
 
 def config_set_secret_value(key: str, value: Any, user_config: dict) -> Any:
-    """``hermes config set``'s credential routing: the value to write at ``key``. A literal secret
+    """``bear config set``'s credential routing: the value to write at ``key``. A literal secret
     for a path in :func:`config_path_api_key_env` is saved to ``.env`` (a note names the variable)
     and its ``${VAR}`` reference returned; a refused ``.env`` write exits without writing."""
     from hermes_cli.config import _exit_invalid, _split_key_path
@@ -331,7 +331,7 @@ def config_set_secret_value(key: str, value: Any, user_config: dict) -> Any:
 
 
 def masked_display_value(key: str, value: Any) -> Any:
-    """The value ``hermes config set`` echoes: masked when the (possibly nested) key is
+    """The value ``bear config set`` echoes: masked when the (possibly nested) key is
     credential-shaped, e.g. ``model.api_key`` (lowercase, so it misses the .env routing). A
     ``${VAR}`` reference is not a secret and is shown as is. A mapping or list value gets its nested
     credential keys masked, as ``config get`` does."""

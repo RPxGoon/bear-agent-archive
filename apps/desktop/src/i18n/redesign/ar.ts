@@ -58,14 +58,14 @@ export const arRedesign: RedesignOverlay = {
   promptNotices: {
     desktopCommands: {
       configFooter:
-        'غيّر الإعدادات من الإعدادات، أو حرّر config.yaml باستخدام `hermes config edit` على الجهاز الذي يشغّل Bear.',
+        'غيّر الإعدادات من الإعدادات، أو حرّر config.yaml باستخدام `bear config edit` على الجهاز الذي يشغّل Bear.',
       saveLegacyRefused:
         'لم يتم الحفظ: لا يستطيع Bear على هذا الجهاز تصدير نسخة منقّحة أو باسم محدد أو بغير JSON. حدّث Bear، أو شغّل /save دون خيارات لكتابة JSON خام على ذلك الجهاز.',
       savedOnHost: (path: string) => `تم الحفظ على الجهاز الذي يشغّل Bear: ${path}`,
       exportRemote:
-        'يحزم /export وكيلاً من الجهاز الذي يشغّل Bear، وهو ليس هذا الجهاز. شغّل `hermes profile export` على ذلك الجهاز.',
+        'يحزم /export وكيلاً من الجهاز الذي يشغّل Bear، وهو ليس هذا الجهاز. شغّل `bear profile export` على ذلك الجهاز.',
       importRemote:
-        'يثبّت /import وكيلاً على الجهاز الذي يشغّل Bear، وهو ليس هذا الجهاز. شغّل `hermes profile import <archive>` على ذلك الجهاز.',
+        'يثبّت /import وكيلاً على الجهاز الذي يشغّل Bear، وهو ليس هذا الجهاز. شغّل `bear profile import <archive>` على ذلك الجهاز.',
       historyHermes: 'الوكيل',
       checkpointsDisabled: 'نقاط الاستعادة غير مفعّلة لهذه المحادثة (اضبط checkpoints.enabled في config.yaml).',
       backupUsage: 'الاستخدام: /backup export [agent] | /backup import — يعمل /backup snapshot في الطرفية'
@@ -398,7 +398,7 @@ export const arRedesign: RedesignOverlay = {
     failedImport: 'فشل استيراد الوكيل',
     failedExport: 'فشل تصدير الوكيل',
     exportNeedsHost: name =>
-      `لا يمكن للمتصفح حفظ أرشيف الوكيل. على الجهاز الذي يشغّل Bear، شغّل: hermes profile export ${name}`,
+      `لا يمكن للمتصفح حفظ أرشيف الوكيل. على الجهاز الذي يشغّل Bear، شغّل: bear profile export ${name}`,
     allProfiles: 'كل الوكلاء',
     showAllProfiles: 'إظهار كل الوكلاء',
     manageProfiles: 'إدارة الوكلاء',
@@ -630,7 +630,7 @@ export const arRedesign: RedesignOverlay = {
       gatewayDisconnected: 'الجهاز غير متصل',
       allowSession: 'السماح لهذه المحادثة',
       alwaysDescription: pattern =>
-        `يضيف هذا النمط «${pattern}» إلى قائمة السماح الدائمة (~/.hermes/config.yaml). لن يسأل الوكيل مجددًا عن أوامر كهذه — في هذه المحادثة أو في أي محادثة مستقبلية.`
+        `يضيف هذا النمط «${pattern}» إلى قائمة السماح الدائمة (~/.bear/config.yaml). لن يسأل الوكيل مجددًا عن أوامر كهذه — في هذه المحادثة أو في أي محادثة مستقبلية.`
     },
     clarify: {
       gatewayDisconnected: 'الجهاز غير متصل'
@@ -681,7 +681,7 @@ export const arRedesign: RedesignOverlay = {
     poolSlotTimeoutBody:
       'يعمل عدد كبير جدًا من الوكلاء في وقت واحد بالنسبة إلى حد هذا الحاسوب. ارفع الحد من الإعدادات ← متقدم، أو انتظر حتى ينتهي أحدهم ثم أعد المحاولة.',
     handoff: {
-      timedOut: 'انتهت المهلة في انتظار Bear. هل `hermes gateway` قيد التشغيل؟'
+      timedOut: 'انتهت المهلة في انتظار Bear. هل `bear gateway` قيد التشغيل؟'
     },
     sessionUnavailable: 'المحادثة غير متاحة',
     createSessionFailed: 'فشل إنشاء محادثة جديدة',
@@ -720,7 +720,7 @@ export const arRedesign: RedesignOverlay = {
   firstRun: {
     guide: {
       upgradeRequired:
-        'يحتاج Bear على هذا الجهاز إلى تحديث للإعداد دون محادثة. شغّل hermes update على ذلك الجهاز، وأعد تشغيل Bear، ثم أعد المحاولة. محادثاتك لم تتغير.'
+        'يحتاج Bear على هذا الجهاز إلى تحديث للإعداد دون محادثة. شغّل bear update على ذلك الجهاز، وأعد تشغيل Bear، ثم أعد المحاولة. محادثاتك لم تتغير.'
     },
     intro: {
       greeting: 'مرحبًا، أنا وكيلك.'

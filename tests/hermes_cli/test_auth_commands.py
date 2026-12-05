@@ -340,7 +340,7 @@ def test_auth_list_shows_the_model_cooldowns_that_refuse_a_credential(tmp_path, 
     # Days-scale, not a fixed figure: the time shown is whatever the pool holds after loading, and
     # pending work bounds entitlement cooldowns (#119652 brings this one down to 2d on a sole credential).
     assert re.search(r"cooling down for gpt-5\.6-sol \(\d+d \d+h left\)", out), out
-    assert "`hermes auth reset openai-codex` clears them now" in out
+    assert "`bear auth reset openai-codex` clears them now" in out
 
     pool = load_pool("openai-codex")
     assert [pool.select(model=model) for model in shown] == [None, None]
@@ -358,7 +358,7 @@ def test_auth_list_is_unchanged_without_an_active_model_cooldown(tmp_path, monke
     out = capsys.readouterr().out
 
     assert "cooling down" not in out
-    assert "hermes auth reset" not in out
+    assert "bear auth reset" not in out
     assert "#1  work" in out
 
 
@@ -473,10 +473,10 @@ def test_auth_add_nous_oauth_persists_pool_entry(tmp_path, monkeypatch):
     assert entry["agent_key"] == token
     assert entry["portal_base_url"] == "https://portal.example.com"
 
-    # `hermes auth add nous` must also populate providers.nous so the
+    # `bear auth add nous` must also populate providers.nous so the
     # 401-recovery path (resolve_nous_runtime_credentials) can refresh an
     # invoke JWT when the token expires. If this mirror is missing, recovery
-    # raises "Hermes is not logged into Nous Portal" and the agent dies.
+    # raises "Bear is not logged into Nous Portal" and the agent dies.
     singleton = payload["providers"]["nous"]
     assert singleton["access_token"] == token
     assert singleton["refresh_token"] == "refresh-token"
@@ -486,7 +486,7 @@ def test_auth_add_nous_oauth_persists_pool_entry(tmp_path, monkeypatch):
 
 
 def test_auth_add_nous_oauth_honors_custom_label(tmp_path, monkeypatch):
-    """`hermes auth add nous --type oauth --label <name>` must preserve the
+    """`bear auth add nous --type oauth --label <name>` must preserve the
     custom label end-to-end — it was silently dropped in the first cut of the
     persist_nous_credentials helper because `--label` wasn't threaded through.
     """
@@ -547,13 +547,13 @@ def test_auth_add_nous_oauth_honors_custom_label(tmp_path, monkeypatch):
 
 
 def test_auth_add_codex_oauth_keeps_distinct_pool_accounts(tmp_path, monkeypatch):
-    """Two ``hermes auth add openai-codex`` runs for different ChatGPT
+    """Two ``bear auth add openai-codex`` runs for different ChatGPT
     accounts must produce two independent pool entries with distinct tokens.
 
     Regression for #39236: the add path used to route through the singleton
     ``_save_codex_tokens`` save, so the second login overwrote the first
     account's singleton-mirrored ``device_code`` entry instead of adding a
-    second independent one. ``hermes auth list`` showed two labels sharing
+    second independent one. ``bear auth list`` showed two labels sharing
     one token pair, and rotation silently always used the latest account.
     """
     monkeypatch.setenv("HERMES_HOME", str(tmp_path / "hermes"))
@@ -649,7 +649,7 @@ def _add_codex_twice(tmp_path, monkeypatch, capsys, second_token: str) -> str:
 
 
 def test_auth_add_codex_warns_when_login_is_same_account_as_pooled_entry(tmp_path, monkeypatch, capsys):
-    """A second ``hermes auth add openai-codex`` for the SAME OpenAI account must tell the user
+    """A second ``bear auth add openai-codex`` for the SAME OpenAI account must tell the user
     which existing credential it duplicates (#47096): the two logins share one token family and
     the provider revokes the older one, so the extra entry buys no quota. Different accounts
     get no warning — they rotate independently.
@@ -688,7 +688,7 @@ def test_codex_runtime_pool_only_rate_limit_is_not_missing_auth(tmp_path, monkey
 
 
 def test_auth_add_xai_oauth_keeps_distinct_pool_accounts(tmp_path, monkeypatch):
-    """Two ``hermes auth add xai-oauth`` runs must produce independent pool entries.
+    """Two ``bear auth add xai-oauth`` runs must produce independent pool entries.
 
     Regression for the same collapse class as #39236 / #42316 for Codex: the
     add path used to route through the singleton ``_save_xai_oauth_tokens``
@@ -1010,7 +1010,7 @@ def test_auth_refresh_alias_oauth_pool_names_the_provider_that_renews_it(tmp_pat
     with pytest.raises(SystemExit) as refused:
         auth_refresh_command(type("Args", (), {"provider": "codex", "target": "1"})())
     message = str(refused.value)
-    assert "(a1)" in message and "hermes auth add openai-codex --type oauth" in message
+    assert "(a1)" in message and "bear auth add openai-codex --type oauth" in message
     assert "not a refreshable" not in message
 
 
@@ -1175,7 +1175,7 @@ def test_clear_provider_auth_removes_provider_pool_entries(tmp_path, monkeypatch
 
 
 def test_logout_resets_codex_config_when_auth_state_already_cleared(tmp_path, monkeypatch, capsys):
-    """`hermes logout --provider openai-codex` must still clear model.provider.
+    """`bear logout --provider openai-codex` must still clear model.provider.
 
     Users can end up with auth.json already cleared but config.yaml still set to
     openai-codex.  Previously logout reported no auth state and left the agent
@@ -1207,7 +1207,7 @@ def test_logout_resets_codex_config_when_auth_state_already_cleared(tmp_path, mo
     ("anthropic", "anthropic", "Anthropic"), ("openai-codex", "openai-codex", "OpenAI Codex")])
 def test_auth_logout_clears_the_provider_auth_add_accepts_under_that_name(
         tmp_path, monkeypatch, capsys, typed, provider, custom_name):
-    """`hermes auth logout` takes the same spellings as `auth add`/`status` and clears the login it names."""
+    """`bear auth logout` takes the same spellings as `auth add`/`status` and clears the login it names."""
     hermes_home = tmp_path / "hermes"
     monkeypatch.setenv("HERMES_HOME", str(hermes_home))
     _write_auth_store(tmp_path, {
@@ -1267,7 +1267,7 @@ def test_unsuppress_credential_source_preserves_other_markers(tmp_path, monkeypa
 
 
 # =============================================================================
-# Unified credential-source stickiness — every source Hermes reads from has a
+# Unified credential-source stickiness — every source Bear reads from has a
 # registered RemovalStep in agent.credential_sources, and every seeding path
 # gates on is_source_suppressed.  Below: one test per source proving remove
 # sticks across a fresh load_pool() call.
@@ -1275,7 +1275,7 @@ def test_unsuppress_credential_source_preserves_other_markers(tmp_path, monkeypa
 
 
 def test_seed_from_singletons_respects_hermes_pkce_suppression(tmp_path, monkeypatch):
-    """anthropic hermes_pkce must not re-seed from ~/.hermes/.anthropic_oauth.json when suppressed."""
+    """anthropic hermes_pkce must not re-seed from ~/.bear/.anthropic_oauth.json when suppressed."""
     hermes_home = tmp_path / "hermes"
     hermes_home.mkdir(parents=True, exist_ok=True)
     monkeypatch.setenv("HERMES_HOME", str(hermes_home))
@@ -1347,7 +1347,7 @@ def test_auth_remove_env_seeded_dotenv_with_bom_no_shell_hint(tmp_path, monkeypa
 
 
 def test_auth_add_openrouter_oauth_persists_pkce_key_without_touching_api_key_default(tmp_path, monkeypatch):
-    """`hermes auth add openrouter --type oauth` stores the PKCE-minted key as an ``api_key`` pool row
+    """`bear auth add openrouter --type oauth` stores the PKCE-minted key as an ``api_key`` pool row
     (OpenRouter returns a plain key, no refresh pair) that ``resolve_provider("auto")`` picks up with no
     env var — same as a pasted key; the bare `--api-key` path keeps its API-key default."""
     monkeypatch.setenv("HERMES_HOME", str(tmp_path / "hermes"))

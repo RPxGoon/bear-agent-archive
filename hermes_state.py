@@ -27,7 +27,7 @@ if _typing.TYPE_CHECKING:
 
 _REMOVAL_RELEASE = "v0.27.0"
 _MIGRATION_GUIDE = (
-    "https://hermes-agent.nousresearch.com/docs/developer-guide/plugins#hermes_state-deprecated-use-the-storage-interface"
+    "https://github.com/RPxGoon/bear-agent/blob/main/website/docs/developer-guide/plugins/index.md#hermes_state-deprecated-use-the-storage-interface"
 )
 
 _logger = _logging.getLogger("hermes_state")
@@ -620,7 +620,7 @@ def _first_warning() -> "bool":
 
 
 def _engine_session_db(engine: "Any", db_path: "Path", read_only: "bool") -> "_SessionDB":
-    """The ``SessionDB`` Hermes hands a plugin context engine as ``session_db``. The stand-in's one warning goes to an
+    """The ``SessionDB`` Bear hands a plugin context engine as ``session_db``. The stand-in's one warning goes to an
     engine with a session hook that cannot take ``persistence``, naming its class."""
     from agent.context_compressor_summary import accepts_keyword_argument
 
@@ -631,7 +631,7 @@ def _engine_session_db(engine: "Any", db_path: "Path", read_only: "bool") -> "_S
             f"context engine {type(engine).__module__}.{type(engine).__qualname__} gets session_db, a "
             f"hermes_state.SessionDB, which is deprecated and is removed in {_REMOVAL_RELEASE}; accept the "
             "persistence= keyword in its bind_session_state and on_session_start to read through the agent's store "
-            "handle instead (https://hermes-agent.nousresearch.com/docs/developer-guide/context-engine-plugin"
+            "handle instead (https://github.com/RPxGoon/bear-agent/blob/main/website/docs/developer-guide/context-engine-plugin.md"
             "#session-storage).", DeprecationWarning, stacklevel=3)
     return db
 

@@ -1,9 +1,9 @@
 """The backend report finds a dashboard started through the install launcher.
 
-The install's ``hermes`` launcher execs ``python -I -c <multi-line bootstrap> dashboard ...``. ``ps``
+The install's ``bear`` launcher execs ``python -I -c <multi-line bootstrap> dashboard ...``. ``ps``
 joins that argv with spaces (macOS also spells the newlines ``\\012``), so the subcommand matcher
 cannot tell where the inline source ends. These tests run a real process with exactly that argv shape
-(its source sleeps; it never reaches Hermes) and read it back through the real process table.
+(its source sleeps; it never reaches Bear) and read it back through the real process table.
 """
 
 from __future__ import annotations

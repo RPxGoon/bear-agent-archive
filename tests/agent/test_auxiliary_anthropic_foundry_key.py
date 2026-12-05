@@ -86,7 +86,7 @@ def test_other_providers_inline_key_never_goes_to_an_explicit_foundry_url(built,
 
 
 def test_foundry_bound_pool_key_serves_foundry_even_behind_the_oauth_row(built):
-    """``hermes auth add anthropic --api-key <azure key>`` recorded for the Foundry URL; an OAuth row ranks first."""
+    """``bear auth add anthropic --api-key <azure key>`` recorded for the Foundry URL; an OAuth row ranks first."""
     _home(provider="anthropic", base_url=FOUNDRY_URL, rows=[
         {"access_token": OAUTH_TOKEN, "auth_type": "oauth", "source": "manual:hermes_pkce"},
         {"access_token": "KAZ-POOL", "base_url": FOUNDRY_URL}])

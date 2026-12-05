@@ -225,7 +225,7 @@ function RailButton({
   )
 }
 
-/** Blue Hermes wing badge (HADESK-265 §2: 16×28 vertical badge centred on the 16px icon column). */
+/** Blue Bear wing badge (HADESK-265 §2: 16×28 vertical badge centred on the 16px icon column). */
 function GlobalNavWingBadge() {
   return (
     <span aria-hidden className="portal-nav-wing-badge" data-slot="global-nav-badge">

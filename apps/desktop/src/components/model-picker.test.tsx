@@ -176,7 +176,7 @@ const WINDOW_USAGE = {
   ]
 }
 
-// The gateway's multipliers and basis, passed through by the backend (Hermes never computes them).
+// The gateway's multipliers and basis, passed through by the backend (Bear never computes them).
 const WINDOW_CHIPS = {
   usage_basis: 'example/model-d',
   usage_basis_name: 'Model D',

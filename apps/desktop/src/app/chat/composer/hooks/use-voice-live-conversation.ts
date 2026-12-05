@@ -28,11 +28,11 @@ interface VoiceLiveConversationOptions {
   busy: boolean
   enabled: boolean
   onFatalError?: () => void
-  /** Interrupt the in-flight Hermes turn (Stop-button seam). Fired when a new
+  /** Interrupt the in-flight Bear turn (Stop-button seam). Fired when a new
    *  delegation supersedes one still running. */
   onInterrupt?: () => Promise<void> | void
   onStopWord?: () => void
-  /** Submit a Hermes turn: `text` is the user's last words (the bubble and the
+  /** Submit a Bear turn: `text` is the user's last words (the bubble and the
    *  persisted row), `voiceContext` the recent spoken exchange for the model. */
   onSubmit: (text: string, voiceContext: string) => Promise<void> | void
   pendingResponse: () => PendingVoiceResponse | null
@@ -44,7 +44,7 @@ interface VoiceLiveConversationOptions {
   beforeMicOpen?: () => Promise<void> | void
 }
 
-/** Turn transcript fragments into the Hermes turn: `prompt` is what the user
+/** Turn transcript fragments into the Bear turn: `prompt` is what the user
  *  last said (the persisted user row), `context` the recent spoken exchange
  *  that rides the model input only (see speech/voice/live.py). */
 export function delegationPrompt(context: LiveTranscriptFragment[]): { context: string; prompt: string } {
@@ -100,7 +100,7 @@ export function liveEndedMessage(
  *
  * Status mapping: `listening` = session up, voice idle; `speaking` = the
  * remote track is producing audio; `thinking` = a delegation is in flight in
- * Hermes. There is no `transcribing` phase: the voice model owns speech.
+ * Bear. There is no `transcribing` phase: the voice model owns speech.
  */
 export function useVoiceLiveConversation({
   busy,
@@ -382,7 +382,7 @@ export function useVoiceLiveConversation({
     }
   }, [end, levelStore, refreshStatus, setDelegation, voiceCopy])
 
-  // Drive the reply back into the voice: stream commentary as Hermes writes
+  // Drive the reply back into the voice: stream commentary as Bear writes
   // it (sentence-chunked), quiet tool progress as thinking appends, and clear
   // the delegation when the turn settles.
   // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- turn-coordination refs (delegation id / spoken cursor), not atom mirrors

@@ -18,8 +18,8 @@ OID, ME, NEW = "f" * 32, "a" * 16, "b" * 16
 def _lock(nonce: str) -> dict:
     return {"schemaVersion": 2, "protocolVersion": 1, "ownershipId": OID, "spawnNonce": nonce,
             "tokenFingerprint": "c" * 32, "pid": 4242, "port": 0, "profile": "default",
-            "hermesPath": "/opt/hermes/bin/hermes", "hermesHome": "~/.hermes",
-            "logPath": f"~/.hermes/desktop-ssh/{OID}/{nonce}.log", "startedAt": "2026-10-03T00:00:00Z"}
+            "hermesPath": "/opt/hermes/bin/hermes", "hermesHome": "~/.bear",
+            "logPath": f"~/.bear/desktop-ssh/{OID}/{nonce}.log", "startedAt": "2026-10-03T00:00:00Z"}
 
 
 def test_retires_only_on_a_valid_lock_naming_another_spawn(tmp_path):
@@ -99,6 +99,6 @@ def test_lock_written_by_the_windows_ssh_runtime_lets_the_superseded_backend_ret
     lock_path.write_bytes(windows_ssh_runtime._lock_record(OID, desktop_record))
 
     assert should_retire_superseded(lock=read_valid_backend_lock(lock_path), my_nonce=ME, age_s=600.0)
-    # The same valid lock makes the backend lock-owned, so `hermes update`'s restart_managed sweep
+    # The same valid lock makes the backend lock-owned, so `bear update`'s restart_managed sweep
     # leaves it to the code-skew watchdog instead of terminating it, as on POSIX.
     assert desktop_record["pid"] in _lock_owned_serve_pids(lock_path.parent.parent)

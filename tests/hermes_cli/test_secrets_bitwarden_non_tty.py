@@ -1,4 +1,4 @@
-"""Regression tests for hermes secrets bitwarden setup non-TTY guard.
+"""Regression tests for bear secrets bitwarden setup non-TTY guard.
 
 Issue #40274: cmd_setup() crashes with EOFError when stdin is not a TTY
 because getpass.getpass() and console.input() require an interactive terminal.
@@ -89,7 +89,7 @@ class TestCmdSetupNonTtyGuard:
 
     def test_parser_dispatch_headless_missing_flags_never_installs(
             self, monkeypatch, capsys):
-        """e2e through the real parser: `hermes secrets bitwarden setup` with no
+        """e2e through the real parser: `bear secrets bitwarden setup` with no
         flags on a non-TTY must reach the flag error without touching bws."""
         import argparse as _ap
         monkeypatch.setattr("sys.stdin.isatty", lambda: False)

@@ -168,7 +168,7 @@ def test_a_disabled_plugin_stays_inert_in_listings_even_when_selected(home, kind
 
 
 def test_the_plugins_picker_lists_an_engine_that_is_not_turned_on_without_running_it(home):
-    """``hermes plugins`` → Context Engine (and the dashboard's context options) list through here."""
+    """``bear plugins`` → Context Engine (and the dashboard's context options) list through here."""
     from hermes_cli.plugins_cmd import _discover_context_engines
 
     name = home.plugin("context")
@@ -269,7 +269,7 @@ def test_the_selected_plugin_runs_for_listing_and_reports_real_availability(home
 @pytest.mark.parametrize("kind", ["context", "cron", "memory"])
 def test_an_enabled_plugin_runs_for_listing(home, kind):
     name = home.plugin(kind, manifest_name="Enabled-Name")
-    home.config(enabled=["Enabled-Name"])  # manifest spelling, as `hermes plugins enable` may write it
+    home.config(enabled=["Enabled-Name"])  # manifest spelling, as `bear plugins enable` may write it
 
     assert _row(kind, name) == (name, f"demo {kind} plugin", True)
     assert home.ran() != []

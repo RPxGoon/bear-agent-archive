@@ -18,7 +18,7 @@ export const enApproval: ApprovalCopy = {
   reject: 'Reject',
   alwaysTitle: 'Always allow this command?',
   alwaysDescription: pattern =>
-    `This adds the “${pattern}” pattern to your permanent allowlist (~/.hermes/config.yaml). Bear won’t ask again for commands like this — in this session or any future one.`,
+    `This adds the “${pattern}” pattern to your permanent allowlist (~/.bear/config.yaml). Bear won’t ask again for commands like this — in this session or any future one.`,
   alwaysAllow: 'Always allow',
   deny: 'Deny',
   allow: 'Allow',

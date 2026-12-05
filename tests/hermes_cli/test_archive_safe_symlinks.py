@@ -1,4 +1,4 @@
-"""``hermes profile import`` recreates the symlinks ``hermes profile export`` keeps (#149830).
+"""``bear profile import`` recreates the symlinks ``bear profile export`` keeps (#149830).
 
 Export stages with ``copytree(symlinks=True)``, so a profile with a link (the LSP bundle links
 under ``lsp/bin``) used to export fine and then fail to import. Import now recreates links that

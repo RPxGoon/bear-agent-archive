@@ -1,6 +1,6 @@
 """The dashboard turns a plugin on by the same identity the plugin loader uses.
 
-A plugin is installed in a directory (its key, what ``hermes plugins enable`` writes) and names itself
+A plugin is installed in a directory (its key, what ``bear plugins enable`` writes) and names itself
 in ``plugin.yaml``; its ``dashboard/manifest.json`` carries the dashboard name (route prefix and tab
 id). The dashboard must agree with the loader on which installed plugins are on:
 
@@ -360,7 +360,7 @@ def test_a_plugin_json_the_loader_cannot_read_leaves_other_dashboards_listed(das
 
 
 def test_plugin_enabled_by_its_directory_key_mounts_and_lists(dash):
-    """``hermes plugins enable hermes-mobile`` turns on a plugin whose dashboard calls itself ``mobile``."""
+    """``bear plugins enable hermes-mobile`` turns on a plugin whose dashboard calls itself ``mobile``."""
     imported = _install(dash.home, "hermes-mobile", "mobile", yaml_name="hermes-mobile")
     _plugins(dash.home, enabled=["hermes-mobile"])
     dash.start()
@@ -434,7 +434,7 @@ def test_disabled_by_dashboard_name_still_wins(dash, directory, dashboard_name):
 
 
 def test_disabled_by_directory_key_wins_over_dashboard_name_enable(dash):
-    """New with this change: ``hermes plugins disable dash-alias`` now also turns off its dashboard."""
+    """New with this change: ``bear plugins disable dash-alias`` now also turns off its dashboard."""
     imported = _install(dash.home, "dash-alias", "alias-tab")
     _plugins(dash.home, enabled=["alias-tab"], disabled=["dash-alias"])
     dash.start()

@@ -1,6 +1,6 @@
 """Generic core seams a provider plugin declares instead of core naming the provider: callback paste
 parsing, plugin-declared secret env names, single-use refresh grants, subject keys, DEAD-row refresh
-status, ``hermes model`` sign-in args, CLI disconnect delegation and the default-model helper."""
+status, ``bear model`` sign-in args, CLI disconnect delegation and the default-model helper."""
 
 from __future__ import annotations
 
@@ -290,7 +290,7 @@ def test_expired_row_needs_refresh_only_when_not_dead(monkeypatch, tmp_path, req
     assert _auth_store_logged_in(home / "auth.json", PROVIDER_REGISTRY, strict_profile_scope=False) is (not dead)
 
 
-# --- 5. `hermes model` plugin sign-in uses `auth add` defaults; Ctrl+C propagates -----------------
+# --- 5. `bear model` plugin sign-in uses `auth add` defaults; Ctrl+C propagates -----------------
 
 def _model_flow_env(monkeypatch, dispatch):
     from hermes_cli import auth_plugin_providers, model_setup_flows

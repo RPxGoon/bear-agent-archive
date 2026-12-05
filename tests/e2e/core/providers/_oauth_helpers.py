@@ -1,6 +1,6 @@
 """Hermetic subprocess harness for the OAuth E2E tests (fake HOME, tagged tree).
 
-Every ``hermes`` child runs with an allowlisted environment (no inherited
+Every ``bear`` child runs with an allowlisted environment (no inherited
 credentials or ``HERMES_*``), ``HOME``/``HERMES_HOME`` under ``tmp_path``, and
 a unique ``OAUTH_E2E_TAG`` so cleanup signals only this test's processes.
 """
@@ -56,7 +56,7 @@ class FakeHome:
             "HOME": str(self.home), "HERMES_HOME": str(self.hermes_home),
             "PYTHONPATH": str(REPO_ROOT), "PYTHONUNBUFFERED": "1", "NO_COLOR": "1", "TERM": "dumb",
             TAG_VAR: self.tag,
-            # The child's ~/.hermes/state.db IS the tmp home's db; see parity/_helpers.py.
+            # The child's ~/.bear/state.db IS the tmp home's db; see parity/_helpers.py.
             "HERMES_STATE_DB_GUARD_BYPASS": "1",
         })
         env.update(extra or {})

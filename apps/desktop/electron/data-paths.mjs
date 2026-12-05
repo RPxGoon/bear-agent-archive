@@ -40,7 +40,7 @@ export function applyBearEnvAliases(env = process.env) {
   }
 }
 
-/** The data folder: ~/.bear (%LOCALAPPDATA%\bear on Windows). A pre-rename `hermes` folder that the
+/** The data folder: ~/.bear (%LOCALAPPDATA%\bear on Windows). A pre-rename `bear` folder that the
  * backend has not moved yet (hermes_constants.migrate_legacy_home) stays the default while it is the only
  * one, when the caller can probe directories. */
 export function platformDefaultHermesHome(home, env = process.env, platform = process.platform, directoryExists = () => false) {
@@ -64,7 +64,7 @@ export function resolveDesktopHermesHome({ home, env = process.env, platform = p
   if (env.HERMES_HOME) {
     return normalizeHermesHomeRoot(env.HERMES_HOME, paths)
   }
-  // Fresh-install rehearsals must not touch the real Hermes home.
+  // Fresh-install rehearsals must not touch the real Bear home.
   if (env.HERMES_DESKTOP_USER_DATA_DIR) {
     return paths.join(paths.resolve(env.HERMES_DESKTOP_USER_DATA_DIR), 'hermes-home')
   }

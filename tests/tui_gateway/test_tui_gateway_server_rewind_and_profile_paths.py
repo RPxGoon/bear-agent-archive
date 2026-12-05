@@ -819,7 +819,7 @@ def test_persist_live_session_system_prompt_uses_profile_home(monkeypatch, tmp_p
     server._persist_live_session_system_prompt(session)
 
     # The system prompt must have been built while the override pointed
-    # to the profile home, not the root ~/.hermes.
+    # to the profile home, not the root ~/.bear.
     assert len(built_homes) == 1, f"expected 1 build, got {built_homes}"
     assert str(profile_home) in built_homes[0], (
         f"system prompt built with wrong home: {built_homes[0]}"

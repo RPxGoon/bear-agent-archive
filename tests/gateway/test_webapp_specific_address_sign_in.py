@@ -153,7 +153,7 @@ def test_a_dashboard_bound_to_the_address_after_the_mount_closed_refuses_a_loopb
         mount = _mount(tmp_path, ADDRESS)
         await mount.ensure()
         await mount.close()
-        web_server.app.state.bound_host = ADDRESS  # as ``hermes dashboard --host <address>`` binds it
+        web_server.app.state.bound_host = ADDRESS  # as ``bear dashboard --host <address>`` binds it
         transport = httpx.ASGITransport(app=web_server.app, client=REMOTE_PEER)
         async with httpx.AsyncClient(transport=transport, base_url=f"http://{ADDRESS}:{PORT}") as client:
             return {host: (await client.get("/api/status", headers={"Host": host})).status_code

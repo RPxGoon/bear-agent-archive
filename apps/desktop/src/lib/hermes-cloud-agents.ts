@@ -35,7 +35,7 @@ function bridge() {
  *  agent. */
 export const transferAvailable = (): boolean => !servedByHermesCloud()
 
-/** `hermes backup` of the whole Hermes home on `owner`, then a save of the archive. */
+/** `bear backup` of the whole Bear home on `owner`, then a save of the archive. */
 export async function backup(owner: TransferEndpoint, onLine?: (line: string) => void): Promise<BackupResult> {
   const archive = await runBackup(transferRequest, owner, onLine)
   const save = bridge().saveGatewayFile

@@ -77,7 +77,7 @@ export type OnboardingFlow =
       currentModel: string
       label: string
       providerSlug: string
-      // The pair came from the config a `saved_model` command (`hermes model`) just wrote: Begin
+      // The pair came from the config a `saved_model` command (`bear model`) just wrote: Begin
       // must not write it back (#161244).
       savedModel?: boolean
       saving: boolean
@@ -117,7 +117,7 @@ export interface DesktopOnboardingState {
   localEndpoint: boolean
   /** True when the backend still owes this user the one-time free-tier
    *  introduction AND the free tier is what carries inference. It makes the
-   *  overlay show its "Hermes is ready" screen once even though the app is
+   *  overlay show its "Bear is ready" screen once even though the app is
    *  configured. The backend's `notice_pending` flag is the only source of
    *  truth — there is no renderer latch — so an ack clears it everywhere. */
   freeTierReady: boolean
@@ -341,7 +341,7 @@ export function settleLocalRuntimeNotice(runtime: RuntimeReadinessResult) {
 // The Webapp has no Local models pane (the flag is Electron-only), so there the way forward it can
 // offer is another model, and the sentence must not send the user to a pane they cannot open.
 const WEBAPP_LOCAL_RUNTIME_DOWN =
-  "The local model server isn't serving. Start it from the Bear desktop app or `hermes model` in a terminal, or choose another model."
+  "The local model server isn't serving. Start it from the Bear desktop app or `bear model` in a terminal, or choose another model."
 
 // Desktop has the pane, so its notice names it next to the button that opens it.
 const DESKTOP_LOCAL_RUNTIME_DOWN =
@@ -410,7 +410,7 @@ interface ModelDefaults {
   label?: string
 }
 
-/** The provider/model the config names now, verbatim (a `hermes model` run just saved it), plus the
+/** The provider/model the config names now, verbatim (a `bear model` run just saved it), plus the
  *  saved provider's display name from its `is_current` catalog row, or null. */
 async function fetchSavedModel(profile?: ProfileScope): Promise<ModelDefaults | null> {
   try {
@@ -480,7 +480,7 @@ async function fetchProviderDefaultModel(
   }
 
   // Prefer the backend's recommended default — it mirrors the curation
-  // `hermes model` does (for Nous it honors the user's free/paid tier, so a
+  // `bear model` does (for Nous it honors the user's free/paid tier, so a
   // free user gets a free model rather than a paid default like opus). Fall
   // back to the first curated model if the endpoint can't resolve one.
   let defaultModel = String(models[0])

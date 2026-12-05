@@ -1,4 +1,4 @@
-"""``hermes update`` leaves a busy manual gateway running with its restart pending, after arming the
+"""``bear update`` leaves a busy manual gateway running with its restart pending, after arming the
 detached restart watcher. The watcher used to respawn ``gateway run --replace`` at its 120 s
 deadline, and ``--replace`` SIGTERMs/SIGKILLs the still-busy gateway: the live work the update had
 just declined to stop was killed anyway. On POSIX the watcher now waits for the old PID to exit.

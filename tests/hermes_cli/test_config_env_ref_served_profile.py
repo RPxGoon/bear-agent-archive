@@ -1,6 +1,6 @@
 """Unscoped ``${VAR}`` config refs for a served profile on a multi-profile host (#133044).
 
-``hermes serve`` serves several profile homes from one process while ``os.environ`` keeps the
+``bear serve`` serves several profile homes from one process while ``os.environ`` keeps the
 LAUNCH profile's credentials. An unscoped config load for a served profile must leave its refs
 unexpanded (fail closed like ``get_secret``) instead of filling them with the launch values.
 """

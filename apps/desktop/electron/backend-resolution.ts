@@ -27,7 +27,7 @@ export async function resolvePublishedLauncherInstall(
 
   if (!userInstall) {
     gate.refuseUnconfirmed(discovery.timedOut)
-    log(`[bootstrap] no usable Hermes install at ${activeRoot} and no published user-bin launcher`)
+    log(`[bootstrap] no usable Bear install at ${activeRoot} and no published user-bin launcher`)
 
     return null
   }
@@ -38,15 +38,15 @@ export async function resolvePublishedLauncherInstall(
 
   log(
     userBackend
-      ? `[boot] Using Hermes install at ${userInstall.root} (published launcher ${userInstall.launcher})`
-      : `[bootstrap] Hermes install at ${userInstall.root} (from ${userInstall.launcher}) is not usable`
+      ? `[boot] Using Bear install at ${userInstall.root} (published launcher ${userInstall.launcher})`
+      : `[bootstrap] Bear install at ${userInstall.root} (from ${userInstall.launcher}) is not usable`
   )
 
   return userBackend
 }
 
 /**
- * HERMES_DESKTOP_IGNORE_EXISTING=1 (`hermes desktop --ignore-existing`) keeps
+ * HERMES_DESKTOP_IGNORE_EXISTING=1 (`bear desktop --ignore-existing`) keeps
  * Desktop off installed runtimes (ACTIVE_HERMES_ROOT, or the install a
  * published user-bin launcher reports). Backend resolution
  * then falls through to bootstrap-needed, which shows the first-run choice
@@ -81,7 +81,7 @@ export function createInstalledRuntimeGate(env: NodeJS.ProcessEnv, log: (message
      */
     refuseUnconfirmed(launcher: string | null): void {
       if (launcher && !skipsInstalled()) {
-        throw new Error(`Hermes at ${launcher} did not answer in time. Retry the gateway connection.`)
+        throw new Error(`Bear at ${launcher} did not answer in time. Retry the gateway connection.`)
       }
     },
 

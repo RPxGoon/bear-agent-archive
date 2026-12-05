@@ -105,7 +105,7 @@ def test_symlinked_profile_matches_as_profile_matches_home_does(root):
 
 @pytest.mark.platforms("posix")  # directory symlinks
 def test_root_behind_a_symlink_matches_inside_a_pass(root, tmp_path, monkeypatch):
-    """A root reached through a symlink (``~/.hermes`` on another disk): the served home and the
+    """A root reached through a symlink (``~/.bear`` on another disk): the served home and the
     route's profile dir are both spelled through the link, so both sides must be resolved."""
     link = tmp_path / "link"
     os.symlink(root, link)

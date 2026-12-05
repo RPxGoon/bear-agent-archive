@@ -80,7 +80,7 @@ function Harness({ messages }: { messages: ThreadMessage[] }) {
   )
 }
 
-const DELIVERY = 'Message from 🤖 Hermes (@hermes): please check the build'
+const DELIVERY = 'Message from 🤖 Bear (@hermes): please check the build'
 
 /** This bot's own `message_agent` dispatch to a teammate (a Bot Chat turn). */
 function dispatch(id: string, target: string): ThreadMessage {
@@ -110,15 +110,15 @@ describe('inter-agent collapse gate', () => {
     render(
       <Harness
         messages={[
-          user('u1', 'ask hermes for the list'),
-          dispatch('a0', '@Hermes'),
+          user('u1', 'ask bear for the list'),
+          dispatch('a0', '@Bear'),
           user('u2', DELIVERY),
-          assistant('a1', 'here is the list hermes sent', false)
+          assistant('a1', 'here is the list bear sent', false)
         ]}
       />
     )
 
-    await screen.findByText('here is the list hermes sent')
+    await screen.findByText('here is the list bear sent')
     expect(screen.queryByText(/Replied to/)).toBeNull()
     expect(screen.queryByText('show reply')).toBeNull()
   })
@@ -139,13 +139,13 @@ describe('inter-agent collapse gate', () => {
     render(
       <Harness
         messages={[
-          user('u1', 'ask hermes for the list'),
-          dispatch('a0', '@Hermes'),
+          user('u1', 'ask bear for the list'),
+          dispatch('a0', '@Bear'),
           user('u2', DELIVERY),
-          assistant('a1', 'here is the list hermes sent', false),
+          assistant('a1', 'here is the list bear sent', false),
           user('u3', 'ok thanks'),
           assistant('a2', 'anytime', false),
-          user('u4', 'Message from 🤖 Hermes (@hermes): unsolicited: build broke'),
+          user('u4', 'Message from 🤖 Bear (@hermes): unsolicited: build broke'),
           assistant('a3', 'on it, checking the build', false)
         ]}
       />

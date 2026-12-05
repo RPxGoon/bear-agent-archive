@@ -57,7 +57,7 @@ MagicMock adapters in older tests auto-create truthy attributes.
 
 ## No user content in INFO+ logs
 
-Logs reach `hermes debug share` uploads: never log bodies, subjects, display names, addresses or
+Logs reach `bear debug share` uploads: never log bodies, subjects, display names, addresses or
 phones at INFO+. Log `len(text)`, an id, `hash_for_log(chat_id)` or `redact_phone(...)`; the raw
 value goes to DEBUG (HX017).
 
@@ -84,7 +84,7 @@ broadcast surfaces) and binds the WHOLE install's `providers.nous`, so shared ga
 
 ## Gateway lifecycle vs. the Desktop app
 
-`hermes serve` (control plane, desktop-spawned child) dies with the app — by design. The messaging
+`bear serve` (control plane, desktop-spawned child) dies with the app — by design. The messaging
 gateway (`gateway run`) SURVIVES the app: the serve backend's `/api/gateway/*` endpoints spawn it
 detached (`_spawn_hermes_action` — `start_new_session` / `DETACHED_PROCESS`), so `before-quit`'s
 SIGTERM never reaches it and bots keep running. The known breach is the Windows shim-unlock
@@ -215,8 +215,8 @@ gateway under the backend, and do NOT "fix" update locks by widening the tree-ki
 - **One launch-home identity.** "Does this task serve a routed profile?" compares the override
   with `hermes_constants.get_routing_process_hermes_home()` (`agent/secret_scope.py::
   serves_routed_profile` and `_is_process_home`, `terminal_backends/local.py::_is_routed_home`,
-  `hermes_cli/env_loader.py::_process_hermes_home`), never with `os.environ["HERMES_HOME"]` read
-  live: an embedding host that mirrors the served profile into the env var per turn (Hermes
+  `hermes_cli/env_loader.py::_process_hermes_home`), never with `os.environ["BEAR_HOME"]` read
+  live: an embedding host that mirrors the served profile into the env var per turn (Bear
   WebUI) pins its own home with `pin_process_hermes_home()`, and without a pin the resolver is
   `get_process_hermes_home()` unchanged. Do not add another routing decision that compares
   against `get_process_hermes_home()` directly; that resolver is for process-level assets.

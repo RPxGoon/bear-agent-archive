@@ -177,9 +177,9 @@ class UnscopedSecretError(RuntimeError):
             secret_name, developer_detail = "", secret_name
         what = f"this profile's {secret_name}" if secret_name else "this profile's API key"
         super().__init__(
-            f"Hermes could not read {what} (an internal profile-scoping bug on the multiplexed "
-            "gateway, not your configuration). Run `hermes gateway restart`; if it keeps happening, "
-            "report it with `hermes debug share`."
+            f"Bear could not read {what} (an internal profile-scoping bug on the multiplexed "
+            "gateway, not your configuration). Run `bear gateway restart`; if it keeps happening, "
+            "report it with `bear debug share`."
         )
         self.secret_name = secret_name
         self.developer_detail = developer_detail
@@ -238,7 +238,7 @@ def current_secret_scope_home() -> Optional[str]:
 # fail-closed path would wrongly crash). Keep this tight — when in doubt a
 # value is a profile secret. Membership is exact name OR prefix.
 _GLOBAL_ENV_EXACT = frozenset({
-    # Hermes runtime / deployment
+    # Bear runtime / deployment
     "HERMES_HOME", "HERMES_PROFILE", "HERMES_GATEWAY_LOCK_DIR",
     "HERMES_MAX_ITERATIONS", "HERMES_API_TIMEOUT",
     "HERMES_REDACT_SECRETS", "HERMES_NOUS_TIMEOUT_SECONDS",
@@ -337,7 +337,7 @@ def get_secret_str(name: str, default: str = "") -> str:
 
 
 def _parse_env_value(raw_value: str) -> str:
-    """Parse the small .env value subset Hermes writes itself (bare, 'single', or "double" with
+    """Parse the small .env value subset Bear writes itself (bare, 'single', or "double" with
     ``\\"`` / ``\\\\`` escapes)."""
     value = raw_value.strip()
     if len(value) >= 2 and value[0] == value[-1] == '"':
@@ -365,11 +365,11 @@ def _parse_env_value(raw_value: str) -> str:
 # 39146191939). The open keeps close-to-open revalidation on NFS, and a vanished/unreadable file
 # fails the open and is never cached (a transient EACCES must not become "this profile has no
 # secrets"). ``invalidate_env_file_cache()`` is the explicit knob; ``hermes_cli.config.
-# invalidate_env_cache()`` calls it for Hermes's own .env writers.
+# invalidate_env_cache()`` calls it for Bear's own .env writers.
 _ENV_FILE_CACHE: OrderedDict[str, tuple[bytes, dict[str, str]]] = OrderedDict()
 _ENV_FILE_CACHE_LOCK = threading.Lock()
 _ENV_FILE_CACHE_MAX = 64  # one entry per profile home in practice
-# Bumped by every invalidation: a scope prepared before a Hermes ``.env`` write is stale after it.
+# Bumped by every invalidation: a scope prepared before a Bear ``.env`` write is stale after it.
 _ENV_FILE_GENERATION = 0
 
 
@@ -418,7 +418,7 @@ def load_env_file(env_path: Path, *, for_overwrite_check: bool = False) -> dict[
 
     A file in the home of a profile a plugin runs elsewhere (``hermes_cli.profiles_run_elsewhere``) also
     reads as ``{}`` and is not opened: that backend writes the file, so no reader on this host takes a
-    value from it. Hermes's own ``.env`` writers do not read through here and still write it.
+    value from it. Bear's own ``.env`` writers do not read through here and still write it.
     *for_overwrite_check* is for a writer that asks what a file holds before it replaces the file: it
     reads a marked home's file too, because "not read here" must not pass for "holds nothing".
 

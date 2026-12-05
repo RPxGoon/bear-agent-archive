@@ -1,5 +1,5 @@
 /**
- * Canonical Hermes skin — the theme SDK's cross-surface contract.
+ * Canonical Bear skin — the theme SDK's cross-surface contract.
  *
  * A skin is authored once as YAML in `$HERMES_HOME/skins/<name>.yaml` (or a
  * built-in), resolved by the Python skin engine (`hermes_cli/skin_engine.py`),
@@ -108,7 +108,7 @@ export interface HermesSkin {
   tool_prefix?: string
   help_header?: string
   /** Raw CSS injected as a scoped <style> tag on theme apply.
-   *  Persists across updates because it lives in ~/.hermes/skins/,
+   *  Persists across updates because it lives in ~/.bear/skins/,
    *  not inside app.asar.  Clipped to 32 KiB by the Python normaliser. */
   customCSS?: string
 }

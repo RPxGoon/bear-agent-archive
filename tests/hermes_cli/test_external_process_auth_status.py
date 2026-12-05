@@ -251,7 +251,7 @@ def test_cli_command_reflects_configured_executable(tmp_path, monkeypatch, acme_
 def test_cli_command_untouched_for_non_external_providers(acme_acp):
     from hermes_cli.web_server_oauth import _external_process_cli_command
 
-    assert _external_process_cli_command("nous", "hermes auth add nous") == "hermes auth add nous"
+    assert _external_process_cli_command("nous", "bear auth add nous") == "bear auth add nous"
 
 
 def test_cli_command_default_when_no_override(monkeypatch, acme_acp):
@@ -280,13 +280,13 @@ def _fake_external_process_plugin(monkeypatch, provider_id="fake-agy"):
 
 def test_cli_command_never_swaps_cli_into_hermes_template(monkeypatch):
     """A handler-less external-process plugin never renders ``agy auth add <slug>``: that is a
-    Hermes command template with another CLI's executable pasted on top — neither side can run
+    Bear command template with another CLI's executable pasted on top — neither side can run
     it. The dialog must point at the provider CLI instead (#136071)."""
     from hermes_cli.web_server_oauth import _external_process_cli_command
 
     provider_id = _fake_external_process_plugin(monkeypatch)
 
-    rendered = _external_process_cli_command(provider_id, f"hermes auth add {provider_id}")
+    rendered = _external_process_cli_command(provider_id, f"bear auth add {provider_id}")
 
     assert rendered != f"agy auth add {provider_id}"
     assert "auth add" not in rendered
@@ -300,7 +300,7 @@ def test_cli_command_for_handlerless_plugin_is_runnable(monkeypatch):
 
     provider_id = _fake_external_process_plugin(monkeypatch)
 
-    rendered = _external_process_cli_command(provider_id, f"hermes auth add {provider_id}")
+    rendered = _external_process_cli_command(provider_id, f"bear auth add {provider_id}")
 
     assert not rendered.startswith("#")
     assert rendered == oauth_relogin_command(provider_id)
@@ -309,7 +309,7 @@ def test_cli_command_for_handlerless_plugin_is_runnable(monkeypatch):
 @pytest.mark.platforms("posix")
 def test_cli_command_is_the_plugins_own_login_when_it_declares_one(monkeypatch, tmp_path):
     """A plugin that declares its CLI's login (``login_args``) gets exactly that command: signing in
-    must not run ``hermes model``, which also makes the provider the default."""
+    must not run ``bear model``, which also makes the provider the default."""
     from hermes_cli.web_server_oauth import _external_process_cli_command
 
     provider_id = _fake_external_process_plugin(monkeypatch)
@@ -323,17 +323,17 @@ def test_cli_command_is_the_plugins_own_login_when_it_declares_one(monkeypatch, 
                               login_args=("auth", "login"))
     monkeypatch.setattr(ap, "plugin_profile", lambda provider: profile if provider == provider_id else None)
 
-    assert _external_process_cli_command(provider_id, f"hermes auth add {provider_id}") == f"'{exe}' auth login"
+    assert _external_process_cli_command(provider_id, f"bear auth add {provider_id}") == f"'{exe}' auth login"
 
 
 def test_cli_command_keeps_hermes_template_when_plugin_owns_auth(monkeypatch):
-    """With an ``auth_handler`` the plugin really answers ``hermes auth add``; the executable
-    must NOT be swapped into Hermes' own command."""
+    """With an ``auth_handler`` the plugin really answers ``bear auth add``; the executable
+    must NOT be swapped into Bear's own command."""
     from hermes_cli import auth_plugin_providers as ap
     from hermes_cli.web_server_oauth import _external_process_cli_command
 
     provider_id = _fake_external_process_plugin(monkeypatch)
     monkeypatch.setattr(ap, "plugin_auth_handler", lambda provider: lambda action, args: True)
 
-    assert _external_process_cli_command(provider_id, f"hermes auth add {provider_id}") == \
-        f"hermes auth add {provider_id}"
+    assert _external_process_cli_command(provider_id, f"bear auth add {provider_id}") == \
+        f"bear auth add {provider_id}"

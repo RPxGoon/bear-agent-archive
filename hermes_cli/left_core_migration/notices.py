@@ -70,7 +70,7 @@ def _claim_notices(home: Path) -> list[str]:
     for line in dict.fromkeys(lines):
         try:
             messages.append(str(json.loads(line)))
-        except ValueError:  # a line from outside Hermes: skip it only
+        except ValueError:  # a line from outside Bear: skip it only
             continue
     return messages
 

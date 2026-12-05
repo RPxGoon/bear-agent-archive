@@ -7,7 +7,7 @@ name), case variants, blank entries, a nested ``team/<x>`` key and unrelated nam
 flat folder claiming a bundled plugin's key from another directory name), for every plugin that left core on
 this tree, a plugin core never shipped and a bundled one. It asserts that the loader's gate (``gate_manifest``
 over discovery's own scan and winner rule), PM's dependency selection, the default-plugin installer's
-``_settled``, the left-core migrator's ``_installed_for_good`` and ``hermes plugins`` status agree per tree,
+``_settled``, the left-core migrator's ``_installed_for_good`` and ``bear plugins`` status agree per tree,
 and that an update evicting one selected tree leaves every other tree's verdict as it was.
 A counterexample a reviewer finds joins ``_SHAPES`` / ``_spellings`` / ``known``.
 """
@@ -135,7 +135,7 @@ def _check(home: Path, row, entry, plugin: str, enabled: list, disabled: list, t
                                             source="user", dir_path=manifest.path)
         want = {"load": "enabled", "disabled": "disabled", "off": "not enabled"}[loader[Path(str(manifest.path))]]
         if status != want:
-            failures.append(("hermes plugins", manifest.path, status, want))
+            failures.append(("bear plugins", manifest.path, status, want))
     identities = installed_trees(home / "plugins")
     for tree in sorted(pm_selected):
         after = _loader_verdicts(home, *_evicted(entries, tree))

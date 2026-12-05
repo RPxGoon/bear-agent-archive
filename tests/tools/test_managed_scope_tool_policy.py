@@ -3,7 +3,7 @@
 ``/etc/hermes/config.yaml`` is the IT-pushed, user-immutable config layer
 (``hermes_cli/managed_scope.py``). It is merged by ``load_config()`` and by
 ``load_user_config_effective()``, but NOT by ``read_raw_config()``, which parses the
-user's own ``~/.hermes/config.yaml`` only. Three sandbox/network policy readers in
+user's own ``~/.bear/config.yaml`` only. Three sandbox/network policy readers in
 ``tools/`` used the raw reader, so a value that exists ONLY in the managed scope was
 silently ignored — the same class as the MCP discovery gate (#91073).
 """
@@ -84,7 +84,7 @@ def test_managed_credential_files_are_mounted(managed_profile):
 
 
 def test_managed_credential_files_reject_master_store(managed_profile):
-    """A managed mount list cannot bypass the guard for Hermes' own credentials."""
+    """A managed mount list cannot bypass the guard for Bear's own credentials."""
     (managed_profile / "auth.json").write_text("{}\n", encoding="utf-8")
     managed_dir = managed_scope.get_managed_dir()
     assert managed_dir is not None
@@ -107,7 +107,7 @@ def test_managed_credential_files_reject_master_store(managed_profile):
 
 
 def test_profile_credential_files_reject_master_stores(managed_profile):
-    """The guard is the same for the profile's own list (no managed list): Hermes's stores are
+    """The guard is the same for the profile's own list (no managed list): Bear's stores are
     skipped, a skill's service token and an ordinary file still mount."""
     for name in ("auth.json", ".env", "google_token.json"):
         (managed_profile / name).write_text("{}\n", encoding="utf-8")

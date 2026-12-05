@@ -7,12 +7,12 @@ from pathlib import Path
 # Dependency generations, downloaded tools, and partial transfers belong to this machine.
 PM_RUNTIME_ROOT_DIRS = frozenset({"installs", "tools", "cache"})
 
-# Owned by the host, not the agent, and only at the Hermes root: Hermes Cloud's recovery state (which the agent
+# Owned by the host, not the agent, and only at the Bear root: Hermes Cloud's recovery state (which the agent
 # may not be able to read) and a volume's lost+found/. Backups and clone-all leave them out; imports skip them.
 HOST_MANAGED_ROOT_DIRS = frozenset({"portal-recovery", "lost+found"})
 
-# Frozen copies of provider plugins that Hermes processes import from (``providers.plugin_reload``), as path parts
-# relative to the Hermes root: one directory per process, live or left by a crash, rebuilt from ``plugins/``.
+# Frozen copies of provider plugins that Bear processes import from (``providers.plugin_reload``), as path parts
+# relative to the Bear root: one directory per process, live or left by a crash, rebuilt from ``plugins/``.
 PROVIDER_PLUGIN_SNAPSHOT_PARTS = ("runtime", "provider-plugins")
 
 
@@ -28,9 +28,9 @@ def provider_plugin_snapshot_dir(directory: str, names: Iterable[str], home: Pat
 
 # Bitwarden / 1Password secret-value caches and the Photon sidecar auth token, as POSIX paths relative to
 # a home. They sit at its top, where a sandbox can hide a file by path (a writable folder above a hidden
-# file can be renamed). Hermes regenerates them on use, so backups leave them out.
+# file can be renamed). Bear regenerates them on use, so backups leave them out.
 SECRET_CACHE_FILES = ("bws_cache.json", "bws_cache.enc.json", "op_cache.json", "photon-sidecar.json")
-# Where earlier releases kept the same files, in folders the agent can write. Hermes deletes a copy
+# Where earlier releases kept the same files, in folders the agent can write. Bear deletes a copy
 # there unread on first use.
 LEGACY_SECRET_CACHE_PATHS = (
     "cache/bws_cache.json", "cache/bws_cache.enc.json", "cache/op_cache.json", "runtime/photon-sidecar.json",

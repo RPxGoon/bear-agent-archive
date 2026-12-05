@@ -1,6 +1,6 @@
 """A real migration process SIGKILLed right after it renamed config.yaml or .env into place, then recovered.
 
-The real ``hermes`` entry point runs in its own process (``backend_migration_race_host``: the engine tests'
+The real ``bear`` entry point runs in its own process (``backend_migration_race_host``: the engine tests'
 fake service manager, process table and network; the home's files, the manifest and the staged copies are
 real and written by the real writers). The test pause sits in that test module, right after the rename.
 The next run's recovery must either put the file back to its backup's bytes or end incomplete (exit 5) with

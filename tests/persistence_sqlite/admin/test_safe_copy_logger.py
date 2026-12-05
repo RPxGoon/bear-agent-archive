@@ -1,5 +1,5 @@
 """A failed snapshot copy logs its warning under main's logger name, ``hermes_cli.backup_sqlite``, the name main's
-``hermes_cli/backup_sqlite.py`` logs under (``logging.getLogger(__name__)``), so ``hermes logs`` selects the record
+``hermes_cli/backup_sqlite.py`` logs under (``logging.getLogger(__name__)``), so ``bear logs`` selects the record
 where it selected main's."""
 
 from __future__ import annotations

@@ -4,13 +4,13 @@ import { commandLineIsHermesRuntime } from './hermes-process'
 
 // HX003: process identity comes from a whole argv TOKEN, never an argv substring.
 describe('commandLineIsHermesRuntime (HX003 token matching)', () => {
-  it('matches a real Hermes gateway command line', () => {
+  it('matches a real Bear gateway command line', () => {
     expect(commandLineIsHermesRuntime('hermes\0gateway\0run')).toBe(true)
-    expect(commandLineIsHermesRuntime('hermes gateway run')).toBe(true)
-    expect(commandLineIsHermesRuntime('hermes --profile work gateway run')).toBe(true)
+    expect(commandLineIsHermesRuntime('bear gateway run')).toBe(true)
+    expect(commandLineIsHermesRuntime('bear --profile work gateway run')).toBe(true)
   })
 
-  it('matches a Hermes launched by an interpreter (basename of a path token)', () => {
+  it('matches a Bear launched by an interpreter (basename of a path token)', () => {
     expect(commandLineIsHermesRuntime('/venv/bin/python\0/venv/bin/hermes\0gateway\0run')).toBe(true)
     expect(commandLineIsHermesRuntime('C:\\Hermes\\hermes.exe gateway run')).toBe(true)
   })
@@ -20,7 +20,7 @@ describe('commandLineIsHermesRuntime (HX003 token matching)', () => {
     expect(commandLineIsHermesRuntime('vim /home/user/hermes-notes.txt')).toBe(false)
     expect(commandLineIsHermesRuntime('/opt/hermesbrew/bin/tool --run')).toBe(false)
     expect(commandLineIsHermesRuntime('node /srv/hermes-dashboard/server.js')).toBe(false)
-    expect(commandLineIsHermesRuntime('cat ~/.hermes/config.yaml')).toBe(false)
+    expect(commandLineIsHermesRuntime('cat ~/.bear/config.yaml')).toBe(false)
   })
 
   // G2 (#150283): the real unmanaged-gateway launch is `python -m hermes_cli.main … gateway

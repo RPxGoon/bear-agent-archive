@@ -159,7 +159,7 @@ export function answerGroupRequests(request: { mockImplementation: (fn: ProfileR
   })
 }
 
-/** The standalone server's answer (`hermes serve`, `hermes dashboard`; tui_gateway/methods_groups.py
+/** The standalone server's answer (`bear serve`, `bear dashboard`; tui_gateway/methods_groups.py
  *  `_METHODS`): it starts its own room driver at boot, so `driver` is true too. */
 export const STANDALONE_GROUP_CAPABILITIES = declaredCapabilities({
   protocol_version: 2,

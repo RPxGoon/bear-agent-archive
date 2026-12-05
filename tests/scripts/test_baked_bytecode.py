@@ -195,7 +195,7 @@ def test_launcher_keeps_user_cache_redirect_without_marker_win32(tmp_path):
     payload = _make_payload(tmp_path)
     here = payload / "bin"
     here.mkdir()
-    # The user cache root on win32 is %LOCALAPPDATA%\hermes\pycache. Host-native
+    # The user cache root on win32 is %LOCALAPPDATA%\bear\pycache. Host-native
     # per tests/AGENTS.md: no sys.platform patching, the windows lane owns this arm.
     environ = {"LOCALAPPDATA": str(tmp_path / "userhome")}
     original = sys.pycache_prefix

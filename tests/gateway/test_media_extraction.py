@@ -29,7 +29,7 @@ class TestMediaExtraction:
         canonical = rf"C:\Users\Alice\AppData\Local\hermes\cache\images\{capture_name}"
         response = (
             "Here is the screenshot.\n"
-            f"MEDIA:/Users/Alice/AppData/Local/hermes/cache/images/{capture_name}"
+            f"MEDIA:/Users/Alice/AppData/Local/bear/cache/images/{capture_name}"
         )
         messages = [
             {
@@ -159,7 +159,7 @@ class TestMediaExtraction:
             }
         )
         truncated = payload[:-5]  # starts with '{' but no longer parses
-        response = f"MEDIA:/Users/Alice/AppData/Local/hermes/cache/images/{capture_name}"
+        response = f"MEDIA:/Users/Alice/AppData/Local/bear/cache/images/{capture_name}"
         messages = [
             {"role": "tool", "name": "computer_use", "content": truncated},
         ]

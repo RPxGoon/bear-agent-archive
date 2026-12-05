@@ -87,7 +87,7 @@ def test_every_delete_and_archive_path_fires_once_after_commit(store, hook):
         holder._execute_write(lambda c, t=tip: c.execute(
             "UPDATE sessions SET parent_session_id = ? WHERE id = ?", (f"{t}-root", t)))
 
-    removed = store.sessions.delete(SessionId("cli"), media_root=MEDIA_ROOT)  # hermes sessions delete, /exit --delete
+    removed = store.sessions.delete(SessionId("cli"), media_root=MEDIA_ROOT)  # bear sessions delete, /exit --delete
     assert removed
     _deleted(store, removed, "delete", primary="cli")
     removed = store.sessions.delete(SessionId("missing"), media_root=MEDIA_ROOT)  # unknown id: silent

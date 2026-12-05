@@ -1,5 +1,5 @@
 """Every logger the SQLite backend writes to carries a name main's own modules log under for the same code, so the
-per-component log views (``hermes logs --component``, gateway.log), which select records by logger name, show the
+per-component log views (``bear logs --component``, gateway.log), which select records by logger name, show the
 backend's records where they show main's.
 
 Each backend module holds the loggers it writes to as module globals; the case imports every module of the package

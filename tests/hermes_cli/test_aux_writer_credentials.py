@@ -1,7 +1,7 @@
 """Every writer that re-points an ``auxiliary.<task>`` block drops the old route's credentials (#141832).
 
 The aux resolver (``_resolve_task_provider_model``) hands a block's ``api_key``/``key_env`` to
-whatever provider/base_url the block names, so a key left behind by any writer (``hermes model``
+whatever provider/base_url the block names, so a key left behind by any writer (``bear model``
 reset, the setup-wizard vision picker, the dashboard assignment) is sent to the next endpoint.
 Each test drives the real writer and asserts what the resolver would send.
 """
@@ -109,7 +109,7 @@ def test_dashboard_equivalent_https_url_keeps_its_key(home):
 
 def test_dashboard_bare_custom_on_same_url_keeps_its_key(home):
     """Picking bare custom keeps the slot's URL (the keeps-old-URL branch), so the key configured
-    for that URL stays with it, as `hermes config set ….provider custom` keeps it."""
+    for that URL stays with it, as `bear config set ….provider custom` keeps it."""
     from hermes_cli.config import load_config
     from hermes_cli.web_server_config import _apply_aux_assignment_sync
     _seed(home, {"provider": "openrouter", "model": "m", "base_url": "https://openrouter.ai/api/v1", "api_key": "a-key"})
@@ -161,7 +161,7 @@ def test_wizard_custom_endpoint_sends_no_old_key(home, seed):
                                            ("https://a.example:8443/v1", False)],
                          ids=["same_origin_path", "http_downgrade", "other_port"])
 def test_aux_picker_custom_url_binds_key_env_to_origin(home, new_url, kept):
-    """``hermes model``'s custom aux endpoint keeps a key only across a path change on one origin (#130410)."""
+    """``bear model``'s custom aux endpoint keeps a key only across a path change on one origin (#130410)."""
     from hermes_cli.main_provider_setup import _save_aux_choice
     _seed(home, {"provider": "custom", "model": "m", "base_url": "https://a.example/v1", "key_env": "OLD_ENDPOINT_KEY"})
 
@@ -301,7 +301,7 @@ def test_dashboard_config_form_delegation_url_change_never_runs_on_parent_key(ho
                                            ("https://a.example:8443/v1", False), ("https://b.example/v1", False)],
                          ids=["same_origin_path", "http_downgrade", "other_port", "other_host"])
 def test_dashboard_config_form_url_edit_binds_key_to_origin(home, new_url, kept):
-    """The settings form follows the origin rule the aux assignment and the ``hermes model`` picker use."""
+    """The settings form follows the origin rule the aux assignment and the ``bear model`` picker use."""
     import asyncio
     from hermes_cli.web_routers.config_env import get_config
     _seed(home, {"provider": "custom", "model": "m", "base_url": "https://a.example/v1", "api_key": OLD_SECRET})

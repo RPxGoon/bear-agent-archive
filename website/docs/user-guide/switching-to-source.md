@@ -13,11 +13,11 @@ User data normally lives outside the application:
 
 | Host | Default data location |
 |---|---|
-| Linux, macOS, WSL, Termux | `~/.hermes/` |
-| Native Windows | `%LOCALAPPDATA%\hermes\` |
+| Linux, macOS, WSL, Termux | `~/.bear/` |
+| Native Windows | `%LOCALAPPDATA%\bear\` |
 | Official Docker container | `/opt/data/`, mapped to host storage |
 
-`HERMES_HOME` and the selected profile can override these defaults. Record the
+`BEAR_HOME` and the selected profile can override these defaults. Record the
 actual source and destination homes before changing installations.
 
 ## 1. Back up and stop the old runtime
@@ -25,15 +25,15 @@ actual source and destination homes before changing installations.
 From the existing installation, run:
 
 ```bash
-hermes backup
-hermes gateway status
+bear backup
+bear gateway status
 ```
 
 Keep the backup outside any directory you plan to remove. Backups can contain
 credentials, so protect them accordingly.
 
 Quit the desktop and stop gateways/services that you own before the handoff.
-Desktop quit and `hermes gateway stop` are different operations: quitting the
+Desktop quit and `bear gateway stop` are different operations: quitting the
 app does not necessarily stop an independently managed messaging gateway.
 
 The per-profile gateway lock prevents duplicate gateways. Session locks and
@@ -56,19 +56,19 @@ Do not clone into a signed app package or overwrite the packaged runtime.
 
 Read the [developer workflow](../reference/package-management.md#developer-workflow)
 for native build prerequisites and current bootstrap limitations. Select your
-intended `HERMES_HOME` before preparation, then activate. Activation runs the
+intended `BEAR_HOME` before preparation, then activate. Activation runs the
 bootstrap itself:
 
 ```bash
 source ./activate
-hermes --version
+bear --version
 ```
 
 On native Windows, use PowerShell:
 
 ```powershell
 . .\activate.ps1
-hermes --version
+bear --version
 ```
 
 The bootstrap reads tool pins from `pm/lock.json` and delegates installation
@@ -77,8 +77,8 @@ to PM. Current first-party code runs on Python 3.14. The wider
 before PM switches them to 3.14; it is not a runtime support range.
 The source default is the `all` extra, not the desktop bundle's `--all-extras`.
 
-Activation composes the installed tool environment and defines `hermes` as this
-worktree's CLI. The function hides an older `hermes` command or MSIX alias and
+Activation composes the installed tool environment and defines `bear` as this
+worktree's CLI. The function hides an older `bear` command or MSIX alias and
 refuses outside the worktree.
 `deactivate` restores the shell environment and removes the function when you finish.
 
@@ -89,23 +89,23 @@ generations and writable tool storage.
 
 ## 4. Select data deliberately
 
-For normal use on the same host, select the same `HERMES_HOME` and profile as
+For normal use on the same host, select the same `BEAR_HOME` and profile as
 the previous installation. For development, a separate home is safer because
 new code can migrate stored data.
 
 POSIX example:
 
 ```bash
-export HERMES_HOME="$HOME/hermes-source-data"
-hermes setup
+export BEAR_HOME="$HOME/hermes-source-data"
+bear setup
 hermes
 ```
 
 PowerShell example:
 
 ```powershell
-$env:HERMES_HOME = Join-Path $HOME 'hermes-source-data'
-hermes setup
+$env:BEAR_HOME = Join-Path $HOME 'hermes-source-data'
+bear setup
 hermes
 ```
 
@@ -113,13 +113,13 @@ If you change the home after preparing PM state, run the bootstrap for that
 home before relying on its selected dependencies. Do not assume that changing
 the environment variable moves data or copies runtime state.
 
-To build a source desktop, run `hermes desktop` from the prepared
+To build a source desktop, run `bear desktop` from the prepared
 checkout. Opening the old packaged app still starts its packaged backend.
 
 ## Docker users
 
 `/opt/data` is a container path, not necessarily a usable host path. For a bind
-mount, use the host-side directory as the source process's `HERMES_HOME`.
+mount, use the host-side directory as the source process's `BEAR_HOME`.
 For a named volume or Docker Desktop VM storage, stop the old gateway first.
 Then export/import a backup or copy data through a controlled mount.
 Check ownership and permissions on the destination.
@@ -141,7 +141,7 @@ bootstrap is not its supported development or repair route. Use the
 ## Switch back without assuming a downgrade is safe
 
 Stop the source runtime, leave its activation, and open the packaged app.
-Inspect which CLI command resolves before using `hermes` again:
+Inspect which CLI command resolves before using `bear` again:
 
 ```bash
 command -v hermes
@@ -160,11 +160,11 @@ diagnostics and garbage collection rather than deleting the shared data root.
 
 ## Troubleshooting
 
-- **Wrong version:** inspect command resolution, then use `hermes --version`
+- **Wrong version:** inspect command resolution, then use `bear --version`
   from the activated checkout.
 - **Missing dependencies:** run `python -m pm.cli install` from the intended
-  source environment, then restart the affected Hermes process.
-- **Gateway already running:** inspect `hermes gateway status` for the
+  source environment, then restart the affected Bear process.
+- **Gateway already running:** inspect `bear gateway status` for the
   selected profile. Stop the identified owner; do not kill unrelated processes.
 - **Different skills after first run:** newer code can sync bundled skills into
   the data home. A source checkout is not a read-only view of that home.

@@ -44,7 +44,7 @@ def session_client() -> dict | None:
 def turn_client() -> dict | None:
     """The client that submitted the turn running in this context, as its connection announced
     itself (``client.capabilities``): a copy of ``{"name": ..., "version": ..., "kind": ...}``
-    (``version`` / ``kind`` only when sent; a kind this Hermes does not know is left out). ``None``
+    (``version`` / ``kind`` only when sent; a kind this Bear does not know is left out). ``None``
     outside a turn, in a delegated child (it runs in its parent turn's context, not under an admission
     of its own), for a client that announced nothing, and for a messaging, cron or other automation
     turn. Answers only inside the gateway process: under ``plugins.isolation: host`` it is always
@@ -57,13 +57,13 @@ def turn_client() -> dict | None:
 
 
 def turn_origin() -> str | None:
-    """The Hermes producer of the turn running in this context, the pair of ``turn_client()``, named
-    only where Hermes knows it: ``"process_notification"`` for a turn a background process's
+    """The Bear producer of the turn running in this context, the pair of ``turn_client()``, named
+    only where Bear knows it: ``"process_notification"`` for a turn a background process's
     completion, watch match or liveness tick started, ``"delegation_result"`` for an async
     delegation's result re-entering its parent, ``"kanban_wake"`` for a Kanban card's terminal event
     waking its subscriber. ``None`` for every other turn, whoever started it:
     a message typed in a client or sent on a messaging chat, an API request, a Bot Chat delivery or
-    ``hermes peer dm``, a restart's resume of an interrupted turn, a goal continuation, cron, ``/loop``
+    ``bear peer dm``, a restart's resume of an interrupted turn, a goal continuation, cron, ``/loop``
     ticks and other automation wakes, a message a plugin injected, and a steer or interrupt text run as the
     next turn. ``None`` too outside a turn, in a delegated child, in a detached fork (``fork_origin()``
     non-empty: a plugin fork, a side question, a background review runs its own prompt in a copy of the
@@ -83,7 +83,7 @@ def session_viewers() -> list[dict]:
     """The clients attached to the calling session right now, one dict per connection:
     ``{"name", "kind"}`` (``None`` when the connection announced nothing), ``"idle_seconds"`` since the
     user's last input there (``None`` when none was ever seen for this session), ``"basis"`` (``"system"``:
-    the device's idle clock, ``"page"``: input inside the Hermes window, ``"input"``: only what this
+    the device's idle clock, ``"page"``: input inside the Bear window, ``"input"``: only what this
     gateway saw, ``None`` with no input) and ``"can_alert"`` (whether that client can get the user's
     attention itself; ``None`` while no report of that client counts for this session, and a report
     that leaves it out says ``True``). The calling session is the one this context bound: a
@@ -117,8 +117,8 @@ def session_viewers() -> list[dict]:
 def session_source() -> str:
     """The label the calling session was created with: its launch policy's ``source``. ``cli``,
     ``tui``, ``gui`` or ``acp`` for a chat opened in that client, ``tool`` for a run a third-party
-    integration launched (``hermes chat --source tool``), ``oneshot`` for a finite ``chat -q`` /
-    ``-z`` run; any other non-empty value is a label Hermes gives a session it starts itself. It is a
+    integration launched (``bear chat --source tool``), ``oneshot`` for a finite ``chat -q`` /
+    ``-z`` run; any other non-empty value is a label Bear gives a session it starts itself. It is a
     launch label, not proof that a person is waiting. ``""`` says only that no launch policy is
     bound: outside a session, for a person's messaging chat turn and for a cron run
     (``current_cron_execution`` names that one). A delegated child runs in its parent turn's context
@@ -129,7 +129,7 @@ def session_source() -> str:
 
 def in_delegated_child(*, include_subprocesses: bool = False) -> bool:
     """``True`` while the calling code runs for a ``delegate_task`` child. With
-    ``include_subprocesses=True``, also ``True`` in a process a delegated child started (Hermes marks
+    ``include_subprocesses=True``, also ``True`` in a process a delegated child started (Bear marks
     that process's environment)."""
     from agent.delegation_context import is_delegated_child_context, is_delegated_child_process_context
     return is_delegated_child_process_context() if include_subprocesses else is_delegated_child_context()

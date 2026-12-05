@@ -1,4 +1,4 @@
-"""Who holds the address a ``hermes dashboard`` / ``hermes serve`` was asked to bind, when it is this
+"""Who holds the address a ``bear dashboard`` / ``bear serve`` was asked to bind, when it is this
 home's own gateway.
 
 A host moved to the gateway serves the Webapp from the gateway's listener, often on the address the
@@ -128,7 +128,7 @@ def running_gateway(home: Optional[Path] = None, *, port: Optional[int] = None,
                     host: Optional[str] = None) -> Optional[GatewayHolder]:
     """This home's running gateway and what it says about the Webapp, or None.
 
-    *home* defaults to the active Hermes home; a named profile served by the default multiplexer
+    *home* defaults to the active Bear home; a named profile served by the default multiplexer
     resolves to that gateway. With *port*, a gateway whose listener is bound elsewhere is None, decided
     from its ``identify`` alone before anything else is asked. With *host* as well, the gateway process
     must also hold a listener on *port* whose address takes *host*'s in the same address family (the
@@ -184,14 +184,14 @@ def _listener_serves_webapp(holder: GatewayHolder) -> bool:
 
 
 def gateway_webapp_summary(host: str, port: int, home: Optional[Path] = None) -> Optional[str]:
-    """One line for ``hermes dashboard --status`` when this home's gateway serves the Webapp on the
+    """One line for ``bear dashboard --status`` when this home's gateway serves the Webapp on the
     concrete address *host*:*port* the status probe reached (its live listener takes that address),
     else None."""
     holder = gateway_holding_port(port, home, host=host)
     if holder is None or not _listener_serves_webapp(holder):
         return None
     pid = f" (PID {holder.pid})" if holder.pid else ""
-    line = (f"The Hermes gateway{pid} serves the Webapp for this profile at "
+    line = (f"The Bear gateway{pid} serves the Webapp for this profile at "
             f"{holder.listener_address}.")
     if holder.webapp_state != "serving":
         line += f" {holder.webapp_reason}"
@@ -205,8 +205,8 @@ def launcher_examples(platform: str) -> str:
 
 def _command_name(headless: Optional[bool]) -> str:
     if headless is None:
-        return "hermes dashboard / hermes serve"
-    return "hermes serve" if headless else "hermes dashboard"
+        return "bear dashboard / bear serve"
+    return "bear serve" if headless else "bear dashboard"
 
 
 def describe_gateway_holder(holder: GatewayHolder, host: str, port: int, *,
@@ -215,17 +215,17 @@ def describe_gateway_holder(holder: GatewayHolder, host: str, port: int, *,
     command = _command_name(headless)
     pid = f" (PID {holder.pid})" if holder.pid else ""
     if _listener_serves_webapp(holder):
-        lines = [f"  Port {port} is held by this profile's Hermes gateway{pid}: the gateway serves the "
-                 "Webapp (the browser version of Hermes Desktop) at this address now, not the Web "
+        lines = [f"  Port {port} is held by this profile's Bear gateway{pid}: the gateway serves the "
+                 "Webapp (the browser version of Bear Desktop) at this address now, not the Web "
                  "Dashboard's pages."]
         if holder.webapp_state != "serving":
             lines.append(f"  {holder.webapp_reason}")
-        lines.append(f"  Gateway listener: {holder.listener_address}. To open it, run hermes webapp "
+        lines.append(f"  Gateway listener: {holder.listener_address}. To open it, run bear webapp "
                      "with the same profile selection you used for the original command.")
         lines.append(f"  `{command}` cannot start on this port while the gateway holds it. Stop whatever starts "
                      f"it (for example its {launcher_examples(sys.platform)}), or pass --port <other> to run it "
                      "beside the gateway.")
         return lines
-    return [f"  Port {port} is held by this profile's Hermes gateway{pid} (its listener at "
+    return [f"  Port {port} is held by this profile's Bear gateway{pid} (its listener at "
             f"{holder.api_origin}). Retrying will not free it: pass --port <other> "
-            "(--port 0 picks a free ephemeral port), or stop the gateway (hermes gateway stop)."]
+            "(--port 0 picks a free ephemeral port), or stop the gateway (bear gateway stop)."]

@@ -41,7 +41,7 @@ POLL = 0.02
 DEADLINE = 120.0
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
-# Per-platform send/edit semantics (what the real service enforces, not what Hermes believes).
+# Per-platform send/edit semantics (what the real service enforces, not what Bear believes).
 PROFILES: dict[str, dict[str, Any]] = {
     "telegram": {"max_len": 4096, "edits": True, "threads": False},
     "discord": {"max_len": 2000, "edits": True, "threads": True},
@@ -518,7 +518,7 @@ class GatewayProcess:
         env = {k: os.environ[k] for k in _KEEP_ENV if k in os.environ}
         env.update({
             "HOME": str(self.home), "HERMES_HOME": str(self.hermes_home),
-            # The child's HOME is itself a throwaway tmp dir, so ~/.hermes IS the temp home here; the
+            # The child's HOME is itself a throwaway tmp dir, so ~/.bear IS the temp home here; the
             # live-system guard (armed by the inherited isolation marker) would refuse it.
             "HERMES_STATE_DB_GUARD_BYPASS": "1",
             "HERMES_GATEWAY_LOCK_DIR": str(self.root / "gateway-locks"),

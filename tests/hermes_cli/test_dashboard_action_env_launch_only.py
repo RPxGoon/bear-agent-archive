@@ -1,4 +1,4 @@
-"""A dashboard-spawned ``hermes -p <other> ...`` child keeps the launch environment's
+"""A dashboard-spawned ``bear -p <other> ...`` child keeps the launch environment's
 launch-only keys (#135200). The named-profile scrub drops every key the root/home ``.env``
 names, but a launch-only key is never loaded from ``.env``: the value in ``os.environ`` is the
 administrator's, so a planted ``HERMES_MANAGED_DIR=`` line must not remove it from the child.

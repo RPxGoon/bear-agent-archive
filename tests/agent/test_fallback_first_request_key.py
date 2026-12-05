@@ -84,7 +84,7 @@ def test_a_pick_that_is_not_sent_leaves_the_pool_unchanged(monkeypatch):
     before = auth.read_bytes()
 
     readiness = resolve_route_entry_client({"provider": _TOKEN_PLAN, "model": "some-model"}, _TOKEN_PLAN, "some-model")
-    assert readiness.client.api_key == _POOL_KEY  # `hermes fallback check --live` builds the same client
+    assert readiness.client.api_key == _POOL_KEY  # `bear fallback check --live` builds the same client
 
     agent = _agent({"provider": "custom", "model": "primary-model"})
     agent._voice_turn_pending, agent.reasoning_config = True, None

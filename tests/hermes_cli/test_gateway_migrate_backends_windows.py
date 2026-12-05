@@ -1,4 +1,4 @@
-"""Windows facts for ``hermes gateway migrate --backends``: which Task Scheduler task or Startup-folder
+"""Windows facts for ``bear gateway migrate --backends``: which Task Scheduler task or Startup-folder
 entry starts an old backend, the ``hermes.exe`` launcher collapsed into its backend child, and printed
 steps that run as typed in PowerShell and Command Prompt. Pure inputs only (a ``schtasks /Query /XML``
 dump, a process table, files in a temporary Startup folder); nothing here needs Windows."""
@@ -24,7 +24,7 @@ from tests.hermes_cli.test_gateway_migrate_backends_apply import (
 
 @pytest.fixture(autouse=True)
 def _standard_root(monkeypatch):
-    """The homes here stand for the user's standard Hermes root, so steps say `hermes -p NAME`; the root
+    """The homes here stand for the user's standard Bear root, so steps say `bear -p NAME`; the root
     pin for any other root is tested in test_gateway_migrate_backends_root_pin.py."""
     monkeypatch.setattr("hermes_cli.gateway_migrate_backends_plan._is_standard_root", lambda root: True)
 
@@ -52,7 +52,7 @@ def test_the_task_that_runs_the_backends_arguments_is_named_with_its_folder():
                 _task(r"\Hermes Dashboard", _EXE, "dashboard --no-open --host 0.0.0.0 --port 9119"),
                 _task(r"\Me\Other", _EXE, "dashboard --port 9200"),
                 _task(r"\Microsoft\Windows\Defrag", "defrag.exe", "-c"))
-    assert gw.tasks_running(xml, _BACKEND) == [("Hermes Dashboard", True)]
+    assert gw.tasks_running(xml, _BACKEND) == [("Bear Dashboard", True)]
     assert gw.tasks_running(xml, [_PY, "-I", _EXE, "dashboard", "--port", "9200"]) == [(r"Me\Other", True)]
 
 
@@ -87,11 +87,11 @@ _ARGS = "dashboard --no-open --host 0.0.0.0 --port 9119"
 
 
 def test_startup_folder_entries_are_found_by_the_exact_command_they_start(tmp_path):
-    lnk = tmp_path / "Hermes dashboard.lnk"
+    lnk = tmp_path / "Bear dashboard.lnk"
     lnk.write_bytes(_lnk(_EXE, _ARGS))
     (tmp_path / "other port.lnk").write_bytes(_lnk(_EXE, "dashboard --no-open --host 0.0.0.0 --port 9200"))
     (tmp_path / "fewer args.lnk").write_bytes(_lnk(_EXE, "dashboard"))
-    (tmp_path / "gateway.vbs").write_text('CreateObject("WScript.Shell").Run "hermes gateway run", 0')
+    (tmp_path / "gateway.vbs").write_text('CreateObject("WScript.Shell").Run "bear gateway run", 0')
     (tmp_path / "notes.txt").write_text(f"hermes {_ARGS}")
     assert gw.lnk_command(lnk.read_bytes()) == [_EXE, *_ARGS.split()]
     assert gw.startup_entries_running(_BACKEND, dirs=[tmp_path, tmp_path / "missing"]) == [lnk]
@@ -118,7 +118,7 @@ def test_two_matching_startup_entries_name_none_and_the_steps_ask_the_operator(t
     assert not any(s.startswith("move ") for s in steps)
 
 
-_H = "hermes -p default"  # a bare `hermes` would follow a sticky `hermes profile use` choice
+_H = "bear -p default"  # a bare `bear` would follow a sticky `bear profile use` choice
 _TAIL = [f"{_H} gateway status", f"# then by what it prints: 'Gateway is not running' (no service installed) -> "
          f"{_H} gateway install; 'No gateway process detected' -> {_H} gateway start; 'Gateway process running' or "
          f"'Running manually' -> {_H} gateway restart", "# the gateway takes a few seconds to serve the address: if the next line prints 'The gateway is "
@@ -130,8 +130,8 @@ def test_windows_steps_name_the_profile_and_copy_an_accepted_public_url(tmp_path
     steps = gw.manual_steps("127.0.0.1", 9120, _item(pid=42), home=str(profile),
                             public_url=("https://dash.example", None))
     assert not any("dash.example" in s for s in steps)
-    assert any("into webapp.public_url: open config.yaml with hermes -p work config edit" in s for s in steps)
-    assert all(s.startswith(("hermes -p work ", "taskkill", "#")) for s in steps)
+    assert any("into webapp.public_url: open config.yaml with bear -p work config edit" in s for s in steps)
+    assert all(s.startswith(("bear -p work ", "taskkill", "#")) for s in steps)
     refused = gw.manual_steps("127.0.0.1", 9120, _item(pid=42), public_url=(None, "The old backend's public URL"))
     assert any("not a URL the gateway accepts" in s for s in refused)
 
@@ -151,15 +151,15 @@ def _item(**kw):
 
 
 def test_steps_for_a_scheduled_task_end_and_disable_it_before_the_gateway_is_installed():
-    steps = gw.manual_steps("0.0.0.0", 9119, _item(supervisor="scheduled-task", unit="Hermes Dashboard", pid=11))
+    steps = gw.manual_steps("0.0.0.0", 9119, _item(supervisor="scheduled-task", unit="Bear Dashboard", pid=11))
     assert steps == [f"{_H} webapp --build-only", f"{_H} config set webapp.enabled true",
                      f"{_H} config set webapp.host 0.0.0.0", f"{_H} config set webapp.port 9119",
-                     'schtasks /End /TN "Hermes Dashboard"', 'schtasks /Change /TN "Hermes Dashboard" /DISABLE',
+                     'schtasks /End /TN "Bear Dashboard"', 'schtasks /Change /TN "Bear Dashboard" /DISABLE',
                      *_TAIL]
 
 
 def test_steps_never_use_posix_only_syntax_and_name_env_keys_without_values(tmp_path):
-    entry = tmp_path / "Hermes dashboard.lnk"
+    entry = tmp_path / "Bear dashboard.lnk"
     for item in (_item(supervisor="startup-folder", unit=entry.name, unit_path=str(entry), pid=42),
                  _item(supervisor="scheduled-task"), _item(pid=42), _item()):
         steps = gw.manual_steps("127.0.0.1", 9120, item, env_keys=["HERMES_DASHBOARD_BASIC_AUTH_PASSWORD"],
@@ -198,7 +198,7 @@ class WindowsHost(FakeHost):
 
     def backends(self):
         return [BackendItem(supervisor="scheduled-task", running=True, pid=4242, argv=list(_BACKEND),
-                            unit="Hermes Dashboard", hermes_home=str(self.home), this_home=True)]
+                            unit="Bear Dashboard", hermes_home=str(self.home), this_home=True)]
 
 
 @pytest.mark.parametrize("dry_run", [True, False])
@@ -214,7 +214,7 @@ def test_windows_dry_run_exits_6_changes_nothing_and_prints_the_task_steps(home,
     lines = [line.strip() for line in out.splitlines()]
     steps = lines[lines.index("Steps, in this order (one command per line):") + 1:]
     assert steps[4].startswith("# copy HERMES_DASHBOARD_BASIC_AUTH_PASSWORD, HERMES_DASHBOARD_BASIC_AUTH_SECRET")
-    assert steps[5:] == ['schtasks /End /TN "Hermes Dashboard"', 'schtasks /Change /TN "Hermes Dashboard" /DISABLE',
+    assert steps[5:] == ['schtasks /End /TN "Bear Dashboard"', 'schtasks /Change /TN "Bear Dashboard" /DISABLE',
                          *_TAIL]
     assert _PASSWORD not in out and "chmod" not in out and "&&" not in out
 
@@ -232,7 +232,7 @@ def test_windows_steps_block_when_a_turn_is_running_unless_force_interrupt(home,
     assert engine.cmd_apply(host, _args(dry_run=True, force_interrupt=True)) == engine.EXIT_UNSUPPORTED
     out = capsys.readouterr().out
     assert "1 turn(s) are running on it now: stopping it interrupts them" in out
-    assert 'schtasks /End /TN "Hermes Dashboard"' in out
+    assert 'schtasks /End /TN "Bear Dashboard"' in out
 
 
 def test_forced_windows_steps_with_unreadable_turns_carry_a_warning(home, capsys):
@@ -243,7 +243,7 @@ def test_forced_windows_steps_with_unreadable_turns_carry_a_warning(home, capsys
     out = capsys.readouterr().out
     assert "Its turn activity could not be read, so turns may be running on it now: stopping it interrupts them." \
         in out
-    assert 'schtasks /End /TN "Hermes Dashboard"' in out
+    assert 'schtasks /End /TN "Bear Dashboard"' in out
 
 
 def test_an_already_blocked_windows_plan_reads_no_turns_and_adds_no_turn_blocker(home, capsys):
@@ -302,14 +302,14 @@ def test_a_task_of_another_install_with_the_same_arguments_is_not_named():
     other = r"C:\InstallB\hermes\bin\hermes.exe"
     xml = _dump(_task(r"\Hermes Dashboard", other, "dashboard --no-open --host 0.0.0.0 --port 9119"))
     assert gw.tasks_running(xml, _BACKEND) == []
-    # A task that names a bare `hermes` cannot be tied to an install: it is not named either.
+    # A task that names a bare `bear` cannot be tied to an install: it is not named either.
     assert gw.tasks_running(_dump(_task(r"\Bare", "hermes", "dashboard --no-open --host 0.0.0.0 --port 9119")),
                             _BACKEND) == []
 
 
 def test_a_backend_found_without_wmic_gets_its_profile_home_from_its_exact_argv(tmp_path, monkeypatch):
     """The no-wmic scan reads exact args with psutil, but the shared home resolver re-read argv with the
-    dashboard reader, which has no Windows implementation: `hermes -p work serve` under a root-pinned
+    dashboard reader, which has no Windows implementation: `bear -p work serve` under a root-pinned
     environment resolved to the root, not profiles/work."""
     from hermes_cli import dashboard_procs, main_dashboard
     from hermes_cli import gateway_migrate_backends as gmb
@@ -337,7 +337,7 @@ def test_a_startup_shortcut_is_moved_out_of_the_startup_folder_with_its_undo():
     """A renamed `.lnk.disabled` left in Startup makes Windows ask which app opens it at every sign-in."""
     startup = r"C:\Users\u\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
     entry, home = startup + r"\Hermes dashboard.lnk", r"C:\Users\u\.hermes"
-    item = _item(supervisor="startup-folder", unit="Hermes dashboard.lnk", unit_path=entry, pid=42)
+    item = _item(supervisor="startup-folder", unit="Bear dashboard.lnk", unit_path=entry, pid=42)
 
     steps = gw.manual_steps("127.0.0.1", 9120, item, home=home)
 
@@ -360,7 +360,7 @@ def test_a_windows_backend_without_api_health_is_unknown_activity(home, capsys, 
     host = no_health_host(WindowsHost, home, no_health_backend)
     argv = [a if a != "9119" else str(no_health_backend.port) for a in _BACKEND]
     host.backends = lambda: [BackendItem(supervisor="scheduled-task", running=True, pid=4242, argv=argv,
-                                         unit="Hermes Dashboard", hermes_home=str(home), this_home=True)]
+                                         unit="Bear Dashboard", hermes_home=str(home), this_home=True)]
 
     assert engine.cmd_apply(host, _args(dry_run=True, json=True)) == engine.EXIT_BLOCKED
     blocked = json.loads(capsys.readouterr().out)["plan"]
@@ -368,7 +368,7 @@ def test_a_windows_backend_without_api_health_is_unknown_activity(home, capsys, 
     assert blocked["running_turns"] is None and blocked["unsupported"][0]["steps"] == []
 
     assert engine.cmd_apply(host, _args(dry_run=True, force_interrupt=True)) == engine.EXIT_UNSUPPORTED
-    assert 'schtasks /End /TN "Hermes Dashboard"' in capsys.readouterr().out
+    assert 'schtasks /End /TN "Bear Dashboard"' in capsys.readouterr().out
 
 
 def test_a_forced_windows_plan_with_running_turns_keeps_the_count_in_its_instructions(home, capsys):

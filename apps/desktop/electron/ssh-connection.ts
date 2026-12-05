@@ -75,7 +75,7 @@ function resolveSshBudgetMs(raw: unknown): number | undefined {
 
 // Remote-side watchdog for probe commands, in seconds. runSsh SIGKILLs the
 // LOCAL ssh child on timeout, but the remote command keeps running as an
-// orphan (ppid=1) — a hung remote CLI (e.g. a wedged `hermes --version`)
+// orphan (ppid=1) — a hung remote CLI (e.g. a wedged `bear --version`)
 // accumulates orphans that busy-loop (#110478). Kept under
 // DEFAULT_EXEC_TIMEOUT_MS so the remote kill lands before the local timeout.
 const REMOTE_PROBE_TIMEOUT_SECS = 15
@@ -509,7 +509,7 @@ function sshErrorMessage(kind, conn, stderr?) {
 
       return (
         `Tailscale SSH requires an interactive browser check for ${host}. ` +
-        `Hermes Desktop runs SSH non-interactively. In Terminal, run ` +
+        `Bear Desktop runs SSH non-interactively. In Terminal, run ` +
         `\`ssh${portArg} ${host} true\`, complete the browser check, then retry. ` +
         `If checks recur, use a key-authenticated OpenSSH route or adjust the tailnet SSH check policy.`
       )
@@ -1092,7 +1092,7 @@ class SshConnection {
     return result.stdout
   }
 
-  // One long-lived remote command whose stdin/stdout carry lines (`hermes gateway tickets --serve`),
+  // One long-lived remote command whose stdin/stdout carry lines (`bear gateway tickets --serve`),
   // over the same control connection and login-shell wrapping as exec. It is not retried here: the
   // caller's line channel reopens it. close() ends every stream still open.
   openLines(remoteCommand: string): RemoteLineStream {

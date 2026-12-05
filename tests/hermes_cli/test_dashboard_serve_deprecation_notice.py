@@ -1,5 +1,5 @@
-"""``hermes serve`` says it is deprecated: one line on a terminal's stderr once the server is
-ready, and an epilog in ``--help``. ``hermes dashboard`` is Bear Agent's control panel and says nothing. Print-only: the first line a program reads (the ready or port-in-use sentinel)
+"""``bear serve`` says it is deprecated: one line on a terminal's stderr once the server is
+ready, and an epilog in ``--help``. ``bear dashboard`` is Bear Agent's control panel and says nothing. Print-only: the first line a program reads (the ready or port-in-use sentinel)
 stays first, piped or on one terminal with stderr; a refusal prints what it always did; a backend an app starts for
 itself (``--isolated``, ``HERMES_DESKTOP``) gets no line."""
 import io
@@ -66,7 +66,7 @@ def test_nothing_is_printed_before_the_server_starts(monkeypatch, capsys):
 
 
 def test_the_wording_says_what_replaces_serve_and_promises_no_move():
-    assert "hermes update" not in SERVE_DEPRECATION and "moves" not in SERVE_DEPRECATION
+    assert "bear update" not in SERVE_DEPRECATION and "moves" not in SERVE_DEPRECATION
     assert "deprecated as a way to host chats" in SERVE_DEPRECATION
     assert "Desktop, the Webapp and the mobile apps" in SERVE_DEPRECATION
 

@@ -1,7 +1,7 @@
-"""``hermes gateway migrate --backends --apply --dry-run [--json]`` run for real changes nothing on the host.
+"""``bear gateway migrate --backends --apply --dry-run [--json]`` run for real changes nothing on the host.
 
 A scratch account (``HOME``, a ``HERMES_HOME`` inside it, optionally a hand-written systemd user unit file
-under ``~/.config/systemd/user``) and a real old backend: ``hermes serve`` started by hand in that home. The
+under ``~/.config/systemd/user``) and a real old backend: ``bear serve`` started by hand in that home. The
 CLI runs as a child process, as a user types it. The snapshot is taken right before the first dry run, once
 the backend is up and has answered ``GET /api/health`` without creating an install ID,
 and main's report has run twice (a fresh
@@ -32,7 +32,7 @@ from tests.waiting import wait_until
 pytestmark = pytest.mark.platforms("linux")  # a scratch POSIX account with a systemd user unit dir
 
 _UNIT = """[Unit]
-Description=Hermes backend (written by hand from the docs)
+Description=Bear backend (written by hand from the docs)
 
 [Service]
 ExecStart=%h/.local/bin/hermes serve --host 127.0.0.1 --port 9119

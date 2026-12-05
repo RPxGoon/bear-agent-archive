@@ -40,7 +40,7 @@ test('redesigned web app stays usable on touch screens and restores the classic 
       await go('/')
       await expect(composer(page)).toBeVisible()
       await expect(page.locator('html')).toHaveAttribute('data-shell', 'portal')
-      const nav = page.getByRole('navigation', { name: 'Hermes', exact: true })
+      const nav = page.getByRole('navigation', { name: 'Bear', exact: true })
       await nav.getByRole('button', { name: 'Capabilities', exact: true }).tap()
       await expect(page).toHaveURL(/capabilities/)
       await expect(page.getByRole('heading', { name: 'Capabilities', exact: true }).first()).toBeVisible()

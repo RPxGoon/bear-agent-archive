@@ -5,7 +5,7 @@ export const deFirstRun: FirstRunCopy = {
     title: 'Bear einrichten',
     resume: 'Einrichtung fortsetzen',
     upgradeRequired:
-      'Bear auf diesem Rechner benötigt ein Update für die Einrichtung ohne Sitzung. Führen Sie auf dem Rechner hermes update aus, starten Sie Bear neu und versuchen Sie es erneut. Ihre Chats bleiben unverändert.',
+      'Bear auf diesem Rechner benötigt ein Update für die Einrichtung ohne Sitzung. Führen Sie auf dem Rechner bear update aus, starten Sie Bear neu und versuchen Sie es erneut. Ihre Chats bleiben unverändert.',
     intro:
       'Ein paar optionale Einstellungen, dann Ihr normaler Chat. Die Einrichtung erstellt niemals eine Unterhaltung.',
     appearance: 'Darstellung',

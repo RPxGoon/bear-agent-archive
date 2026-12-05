@@ -1,1 +1,1 @@
-# Hermes plugins package
+# Bear plugins package

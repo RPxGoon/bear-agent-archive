@@ -1,8 +1,8 @@
 """A profile a plugin runs elsewhere starts none of its own commands on this host.
 
 #156725's refusals cover the commands that run a turn. Some host commands start a command the
-profile's own files name without building an agent: ``hermes hooks test`` / ``hooks doctor`` (a
-shell hook) and ``hermes mcp test`` / ``mcp add`` (an MCP server). The backend the plugin runs
+profile's own files name without building an agent: ``bear hooks test`` / ``hooks doctor`` (a
+shell hook) and ``bear mcp test`` / ``mcp add`` (an MCP server). The backend the plugin runs
 writes those files, so for a marked profile none of them starts here. The four host features that
 start such a command (``tools.context.RUNS_PROFILE_COMMANDS``: shell hooks, MCP stdio
 servers, cron scripts, inline skill shell) share one check, at the place each already asks whether
@@ -34,7 +34,7 @@ PLUGIN = "sandbox-plugin"
 
 @pytest.fixture
 def home(tmp_path, monkeypatch):
-    """A Hermes root with the named profile ``ops`` as this process's home (not marked yet)."""
+    """A Bear root with the named profile ``ops`` as this process's home (not marked yet)."""
     root = tmp_path / ".hermes"
     ops = root / "profiles" / "ops"
     ops.mkdir(parents=True)
@@ -198,7 +198,7 @@ def test_a_marked_profiles_cron_script_and_inline_skill_shell_do_not_start(home,
 
 
 def test_a_marked_profiles_browser_executable_is_not_started(home, tmp_path):
-    """``browser.executable_path`` names the Chromium a local browser session starts, and ``hermes doctor
+    """``browser.executable_path`` names the Chromium a local browser session starts, and ``bear doctor
     --live`` launches it without building an agent."""
     from browser import launcher as browser_launcher
 
@@ -265,7 +265,7 @@ def test_a_marked_profiles_password_manager_binary_is_not_run(home, tmp_path):
     assert ran.exists()
 
 
-# -- `hermes secrets <source> <verb>` -----------------------------------------------------------------
+# -- `bear secrets <source> <verb>` -----------------------------------------------------------------
 
 def _secrets_verb(*argv: str) -> argparse.Namespace:
     from hermes_cli.subcommands.secrets import build_secrets_parser
@@ -297,10 +297,10 @@ def test_secrets_verbs_start_no_program_for_a_marked_profile(home, tmp_path, cap
     assert not ran.exists(), "a secrets verb ran a marked profile's program on this host"
 
 
-# -- `hermes send` -----------------------------------------------------------------------------------
+# -- `bear send` -----------------------------------------------------------------------------------
 
 def test_send_loads_and_sends_nothing_for_a_marked_profile(home, monkeypatch, capsys):
-    """``hermes send`` messages a platform with the home's credentials, and has its own loader for
+    """``bear send`` messages a platform with the home's credentials, and has its own loader for
     the home's ``.env``: for a marked profile it is refused before that loader runs."""
     from hermes_cli import send_cmd
 

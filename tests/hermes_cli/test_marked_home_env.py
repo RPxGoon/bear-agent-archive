@@ -2,7 +2,7 @@
 
 While ``<root>/profiles_run_elsewhere/<profile>.json`` exists, the profile's home is written by the
 backend the plugin runs (for example a sandbox). ``load_hermes_dotenv`` runs at the import of every
-``hermes`` start, before any command can refuse, so a home it trusted would let that backend put
+``bear`` start, before any command can refuse, so a home it trusted would let that backend put
 variables into, and run programs in, every host process started under the profile:
 
 - the home's ``.env`` and ``.op.env`` are not read, sanitized or published;
@@ -57,7 +57,7 @@ def _clean_process_env(monkeypatch):
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root with the default profile and two named profiles, ``ops`` and ``dev``."""
+    """A Bear root with the default profile and two named profiles, ``ops`` and ``dev``."""
     home = tmp_path / ".hermes"
     home.mkdir()
     (home / "config.yaml").write_text("{}\n", encoding="utf-8")
@@ -213,7 +213,7 @@ def test_marked_home_env_file_is_not_rewritten(root):
 
 
 def test_marked_process_home_loads_nothing_without_an_explicit_home(root, monkeypatch):
-    """What ``hermes -p ops ...`` and a plugin's own host process run at import: the process home."""
+    """What ``bear -p ops ...`` and a plugin's own host process run at import: the process home."""
     ops = root / "profiles" / "ops"
     (ops / ".env").write_text("MHE_DOTENV_KEY=from-home\n", encoding="utf-8")
     ran = _onepassword(ops)
@@ -283,7 +283,7 @@ def test_marked_home_env_file_does_not_select_the_config_backend(root):
 
 
 def test_one_dotenv_load_asks_once_whether_its_home_is_marked(root, monkeypatch):
-    """The question costs a path resolve and a folder listing, and every ``hermes`` start asks it at
+    """The question costs a path resolve and a folder listing, and every ``bear`` start asks it at
     import: once per load, with the answer handed on to the load's two config-backend bootstraps."""
     ops = root / "profiles" / "ops"
     (ops / ".env").write_text("MHE_DOTENV_KEY=from-home\n", encoding="utf-8")
@@ -463,7 +463,7 @@ _CONFIG_NAMES = ("MHE_CONFIG_SCALAR", "LD_PRELOAD", "NODE_OPTIONS", "HERMES_TIME
 
 def _env_after_gateway_import(home: Path) -> dict:
     """What a fresh host process started under *home* holds for ``_CONFIG_NAMES`` once it has
-    imported ``gateway.run``, as ``hermes gateway status`` and the gateway process do."""
+    imported ``gateway.run``, as ``bear gateway status`` and the gateway process do."""
     code = ("import json, os, gateway.run; "
             f"print('MHE=' + json.dumps({{n: os.environ.get(n) for n in {_CONFIG_NAMES!r}}}))")
     env = {k: v for k, v in os.environ.items() if k not in _CONFIG_NAMES}

@@ -1,4 +1,4 @@
-"""Tests for the ``hermes send`` CLI subcommand.
+"""Tests for the ``bear send`` CLI subcommand.
 
 Covers the argument parsing / stdin / file / list behavior of
 ``hermes_cli.send_cmd``. The underlying ``send_message_tool`` is stubbed so
@@ -59,7 +59,7 @@ def fake_tool(monkeypatch):
 
 @pytest.fixture
 def whatsapp_bridge(monkeypatch):
-    """Route ``hermes send --to whatsapp:...`` through the real plugin standalone sender into a fake
+    """Route ``bear send --to whatsapp:...`` through the real plugin standalone sender into a fake
     bridge; returns the recorded ``(path, payload)`` posts and a mutable ``supports_mentions`` flag."""
     import asyncio
     from types import SimpleNamespace
@@ -271,8 +271,8 @@ def test_load_hermes_env_bridges_config_yaml_scalars(tmp_path, monkeypatch):
     """Top-level config.yaml scalars should be bridged into os.environ.
 
     This mirrors the gateway/run.py bootstrap behavior: without this, running
-    ``hermes send`` from a fresh shell cannot resolve the home channel
-    because ``TELEGRAM_HOME_CHANNEL`` (saved by ``hermes config set``) lives
+    ``bear send`` from a fresh shell cannot resolve the home channel
+    because ``TELEGRAM_HOME_CHANNEL`` (saved by ``bear config set``) lives
     in config.yaml, not in .env — and the gateway's config loader reads via
     ``os.getenv(...)``.
     """
@@ -302,7 +302,7 @@ def test_load_hermes_env_bridges_config_yaml_scalars(tmp_path, monkeypatch):
 
 
 def test_load_hermes_env_ignores_launch_only_keys_in_config_yaml(tmp_path, monkeypatch):
-    """A user-writable config.yaml must not repoint managed scope via ``hermes send`` (#135200)."""
+    """A user-writable config.yaml must not repoint managed scope via ``bear send`` (#135200)."""
     import os
 
     hermes_home = tmp_path / ".hermes"
@@ -324,7 +324,7 @@ def test_load_hermes_env_utf8_bom_preserves_first_key(tmp_path, monkeypatch):
     PowerShell 5.1 `Set-Content -Encoding UTF8` and Notepad prepend a BOM
     (EF BB BF). With encoding=utf-8, python-dotenv kept U+FEFF on the first
     key, so the credential never appeared under its canonical name and
-    `hermes send` failed to authenticate.
+    `bear send` failed to authenticate.
     """
     import os
 
@@ -463,7 +463,7 @@ def test_load_hermes_env_bom_only_env_is_noop(tmp_path, monkeypatch):
 
 def test_help_and_empty_list_hint_name_the_resolved_home(tmp_path, monkeypatch, capsys):
     """``--help`` and the ``--list`` empty-state hint derive their paths from the resolved home instead of a
-    hardcoded ``~/.hermes`` (absent on a Windows install or under a profile home)."""
+    hardcoded ``~/.bear`` (absent on a Windows install or under a profile home)."""
     import argparse
     import sys
     import types
@@ -476,7 +476,7 @@ def test_help_and_empty_list_hint_name_the_resolved_home(tmp_path, monkeypatch, 
     send_parser = send_cmd.register_send_subparser(parser.add_subparsers(dest="command"))
     help_text = send_parser.format_help()
     assert str(home / ".env") in help_text and str(home / "config.yaml") in help_text
-    assert "~/.hermes" not in help_text
+    assert "~/.bear" not in help_text
 
     fake_gw_config = types.ModuleType("gateway.config")
     fake_gw_config.load_gateway_config = lambda: types.SimpleNamespace(get_connected_platforms=list)
@@ -489,4 +489,4 @@ def test_help_and_empty_list_hint_name_the_resolved_home(tmp_path, monkeypatch, 
     assert send_cmd._list_targets(None, json_mode=False) == 0
     out = capsys.readouterr().out
     assert str(home / "channel_directory.json") in out
-    assert "~/.hermes" not in out
+    assert "~/.bear" not in out

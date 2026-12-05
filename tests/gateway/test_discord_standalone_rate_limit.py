@@ -1,4 +1,4 @@
-"""Discord's out-of-process sender (cron, ``hermes send``, send_message) waits out a 429 on every POST.
+"""Discord's out-of-process sender (cron, ``bear send``, send_message) waits out a 429 on every POST.
 
 Without the live client there is no discord.py bucket, so ``_standalone_send`` paces itself. Text was
 paced (#152012); a forum thread post and an attachment upload were POSTed once, so one 429 dropped

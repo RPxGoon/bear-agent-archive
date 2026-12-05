@@ -1,4 +1,4 @@
-"""`hermes gateway attach` tells a remote client where a gateway it starts would run.
+"""`bear gateway attach` tells a remote client where a gateway it starts would run.
 
 An administrator's OpenSSH login on Windows is elevated and in session 0; a gateway started there
 refuses the user's desktop apps (``gateway_other_session``). The attach reply names that case and

@@ -61,7 +61,7 @@ class TestGetDefaultHermesRoot:
 
     @pytest.mark.platforms("windows")
     def test_no_hermes_home_returns_localappdata_root_on_windows(self, tmp_path, monkeypatch):
-        """Native Windows falls back to %LOCALAPPDATA%\\hermes, not ~/.hermes."""
+        """Native Windows falls back to %LOCALAPPDATA%\\bear, not ~/.bear."""
         local_appdata = tmp_path / "LocalAppData"
         monkeypatch.delenv("HERMES_HOME", raising=False)
         monkeypatch.setenv("LOCALAPPDATA", str(local_appdata))
@@ -430,7 +430,7 @@ class TestSecureParentDir:
 
         Regression test for #93050: secure_parent_dir() chmod'd /opt/hermes to
         0700 because it has 3 path parts and passed the ``< 3`` guard, locking
-        out UID 10000 (hermes user) from traversing the install dir.
+        out UID 10000 (bear user) from traversing the install dir.
         """
         install_root = Path(hermes_constants.__file__).resolve().parent
 

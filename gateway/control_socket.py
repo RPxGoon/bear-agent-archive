@@ -223,7 +223,7 @@ class GatewayControlServer:
             from gateway.status import _get_process_hermes_home
             home = _get_process_hermes_home()
         # The real directory, as clients canonicalize it: the peer check below refuses any
-        # symlinked component, so an unresolved symlinked ~/.hermes would never mint tickets.
+        # symlinked component, so an unresolved symlinked ~/.bear would never mint tickets.
         self._home = Path(home).resolve()
         self.ticket_store = None
         # ``resolve-profile`` (gateway.control_resolve); None keeps the unknown-verb answer.

@@ -1,11 +1,11 @@
 """Shared harness for the MCP + plugin conformance suite.
 
-Every test drives a REAL Hermes process (``hermes chat -q`` or the ``tui_gateway``
+Every test drives a REAL Bear process (``bear chat -q`` or the ``tui_gateway``
 stdio host) against the recording fake LLM provider and one or more REAL MCP
 servers built with the installed ``mcp`` SDK (``mcp_fixture_server.py``), over
 stdio or streamable HTTP. Fakes sit only at boundaries we do not own (the LLM
 vendor, the MCP server); assertions read what the MCP server received, what the
-next provider request carried, or what the Hermes process printed/persisted.
+next provider request carried, or what the Bear process printed/persisted.
 """
 
 from __future__ import annotations
@@ -103,7 +103,7 @@ class E2EHome:
     extra_env: dict[str, str] = field(default_factory=dict)
 
     def env(self, extra: dict[str, str] | None = None) -> dict[str, str]:
-        """Hermetic child env: fake HOME (so no ``~/.hermes`` of the real user is reachable)."""
+        """Hermetic child env: fake HOME (so no ``~/.bear`` of the real user is reachable)."""
         import pwd  # the suite is Linux-gated
 
         real_root = Path(pwd.getpwuid(os.getuid()).pw_dir, ".hermes").resolve()  # windows-footgun: ok — module is skipif(not linux)

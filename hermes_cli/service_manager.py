@@ -60,14 +60,14 @@ def detect_service_manager() -> ServiceManagerKind:
     This function does NOT replace ``supports_systemd_services()`` —
     host call sites continue to use that. It exists for new backend-
     agnostic code (profile create/delete hooks, the s6 dispatch path
-    in ``hermes gateway start/stop/restart``).
+    in ``bear gateway start/stop/restart``).
     """
     # Deferred so importing this module (Protocol type, validate_profile_name) doesn't drag in
     # the whole gateway dependency graph.
     from hermes_cli.gateway import is_macos, is_windows, supports_systemd_services
     # Gate on _s6_running() alone, NOT is_container(): the latter only detects Docker/Podman/lxc
     # and is False on Fly's Firecracker microVMs even though s6-overlay is PID 1 there — that
-    # made the s6 dispatch inert on Fly, so `hermes gateway start` spawned a foreground gateway
+    # made the s6 dispatch inert on Fly, so `bear gateway start` spawned a foreground gateway
     # competing with the supervised one.
     if _s6_running():
         return "s6"
@@ -83,15 +83,15 @@ def detect_service_manager() -> ServiceManagerKind:
 def _s6_running() -> bool:
     """True when s6-svscan is PID 1 in this container.
 
-    Must work for the unprivileged hermes user too: ``/proc/1/exe`` is unreadable for other UIDs
+    Must work for the unprivileged bear user too: ``/proc/1/exe`` is unreadable for other UIDs
     (``resolve()`` silently yields the literal ``exe``), which made runtime registration inert in
     production. Probe the world-readable ``/proc/1/comm`` AND ``/run/s6/basedir`` — either alone
     can false-positive.
 
     The obvious probe — ``Path('/proc/1/exe').resolve()`` — only works as root: for any other UID, the
     symlink at ``/proc/1/exe`` is unreadable and ``resolve()`` silently returns the path unchanged, so the
-    resolved name is the literal ``"exe"`` and detection always fails. Since every Hermes runtime call
-    inside the container drops to hermes via ``s6-setuidgid``, that silent failure made the entire
+    resolved name is the literal ``"exe"`` and detection always fails. Since every Bear runtime call
+    inside the container drops to bear via ``s6-setuidgid``, that silent failure made the entire
     service-manager runtime-registration path inert in production (PR #30136 review).
     """
     try:
@@ -104,7 +104,7 @@ def _s6_running() -> bool:
 # ---------------------------------------------------------------------------
 # Host backends: thin facades over ``hermes_cli.gateway`` (systemd/launchd) and
 # ``hermes_cli.gateway_windows``. The protocol's ``name`` parameter is unused here — host backends
-# operate on the currently active profile (``hermes -p <profile>``); the shape exists for s6 where
+# operate on the currently active profile (``bear -p <profile>``); the shape exists for s6 where
 # each profile maps to a distinct service directory.
 # ---------------------------------------------------------------------------
 
@@ -220,7 +220,7 @@ def get_service_manager() -> ServiceManager:
 
 # ---------------------------------------------------------------------------
 # S6ServiceManager (container-only). Per-profile gateways are registered dynamically by
-# `hermes profile create` inside the container. Static services (main-hermes, dashboard) live in
+# `bear profile create` inside the container. Static services (main-hermes, dashboard) live in
 # /etc/s6-overlay/s6-rc.d/ as part of the image and are NOT managed here.
 # ---------------------------------------------------------------------------
 
@@ -280,7 +280,7 @@ def _write_gateway_desired_state(name: str, desired_state: str) -> None:
 def register_unregistered_profile_gateway(mgr: ServiceManager, profile: str) -> bool:
     """Register a ``down`` s6 slot for a profile whose directory exists but was never registered.
 
-    `hermes profile create` can only register a slot when it runs inside the container; created
+    `bear profile create` can only register a slot when it runs inside the container; created
     from the host against a bind-mounted home, the directory lands where the container reads it
     but no ``/run/hermes-service/gateway-<name>`` exists, and the boot reconciler only notices on the
     next container restart. Returns False without touching anything unless the directory carries
@@ -321,7 +321,7 @@ def s6_service_up(service_dir: Path) -> bool:
 
 
 def _root_hermes_account():
-    """The current (possibly remapped) hermes account when running as root, else None."""
+    """The current (possibly remapped) bear account when running as root, else None."""
     if not hasattr(os, "geteuid") or os.geteuid() != 0:
         return None
     import pwd
@@ -329,12 +329,12 @@ def _root_hermes_account():
     try:
         return pwd.getpwnam("hermes")
     except KeyError:
-        # Outside the image there may be no hermes account; retain the existing owner.
+        # Outside the image there may be no bear account; retain the existing owner.
         return None
 
 
 def _chown_hermes(path: Path) -> None:
-    """Root-created slot entries belong to the current, possibly remapped hermes account."""
+    """Root-created slot entries belong to the current, possibly remapped bear account."""
     account = _root_hermes_account()
     if account is not None:
         os.chown(path, account.pw_uid, account.pw_gid, follow_symlinks=False)
@@ -381,7 +381,7 @@ def _seed_supervise_skeleton(svc_dir: Path) -> None:
     """Pre-create hermes-owned ``supervise/`` and top-level ``event/`` inside a service directory.
 
     s6-supervise creates ``event/``/``supervise/`` 0700 and the control FIFO 0600. Root
-    registration must seed these for the current hermes account before its unprivileged
+    registration must seed these for the current bear account before its unprivileged
     supervisor starts. s6 treats EEXIST as success and skips its chown/chmod fix-up, so
     seeding before ``s6-svscanctl -a`` makes s6-supervise inherit our
     ownership. ``log/`` gets the same skeleton (its own supervise instance) or unregister teardown
@@ -389,7 +389,7 @@ def _seed_supervise_skeleton(svc_dir: Path) -> None:
 
     The PR #30136 review surfaced this as a real product gap: the entire S6ServiceManager lifecycle
     (``register/start/stop/unregister _profile_gateway``) was inert in production because every operation is
-    dispatched as the hermes user.
+    dispatched as the bear user.
     Reference --------- Discussed at length on the skarnet `skaware` mailing list in 2020
     (`<http://skarnet.org/lists/skaware/1424.html>`_); see also just-containers/s6-overlay#130. The
     pre-creation pattern was historically called out as forward-compatibility-fragile, but the EEXIST
@@ -442,7 +442,7 @@ class GatewayNotRegisteredError(S6Error):
         self.profile = profile
         super().__init__(
             f"no such gateway {profile!r}: register it with "
-            f"`hermes profile create {profile}` first, or pass "
+            f"`bear profile create {profile}` first, or pass "
             "an existing profile name via `-p <name>`",
             service=f"gateway-{profile}",
         )
@@ -473,7 +473,7 @@ class S6ServiceManager:
 
     @staticmethod
     def _s6(cmd: str, *args: str, timeout: float = 5, check: bool = False):
-        """Run an s6 tool against the hermes-owned tree, as hermes when called as root.
+        """Run an s6 tool against the hermes-owned tree, as bear when called as root.
 
         s6-svc/s6-svscanctl/s6-svwait open FIFOs and fifodirs inside that tree; as root they would
         follow a hermes-planted symlink and write to or create entries in any root-owned path.
@@ -526,7 +526,7 @@ class S6ServiceManager:
         # hermes_cli.main._apply_profile_override; kept alongside the s6 one for back-compat.
         lines.append("export HERMES_SUPERVISED_CHILD=1")
         # ``--replace`` makes the supervised gateway authoritative for its HERMES_HOME. Without it
-        # a gateway started OUTSIDE s6 (stray ``hermes gateway run``, an agent action, the Open
+        # a gateway started OUTSIDE s6 (stray ``bear gateway run``, an agent action, the Open
         # WebUI helper) grabs the PID lock first; the slot then hits "Another gateway instance is
         # already running", exits non-zero, and s6 restarts it forever — a log-flooding loop that
         # never binds. ``--replace`` reaps the stale holder (marker + SIGTERM→SIGKILL-with-
@@ -534,9 +534,9 @@ class S6ServiceManager:
         # above prevents the run→start→run recursion. s6 guarantees one supervised instance per
         # slot, so there is no legitimate sibling for ``--replace`` to clobber.
         if profile == "default":
-            gateway_cmd = "hermes gateway run --replace"
+            gateway_cmd = "bear gateway run --replace"
         else:
-            gateway_cmd = f"hermes -p {shlex.quote(profile)} gateway run --replace"
+            gateway_cmd = f"bear -p {shlex.quote(profile)} gateway run --replace"
         # Skip the drop when already non-root (setgroups() lacks CAP_SETGID → s6 boot-loop).
         lines.append(f'[ "$(id -u)" = 0 ] || exec {gateway_cmd}')
         lines.append(f"exec s6-setuidgid hermes {gateway_cmd}")
@@ -588,15 +588,15 @@ class S6ServiceManager:
             # Parent logs/gateways is seeded hermes-owned at stage2 boot (test_log_dir_seed.py).
             # See #45258.
             f'if [ "$(id -u)" = 0 ]; then\n'
-            f'  s6-setuidgid hermes mkdir -p "$log_dir"\n'
-            f'  s6-setuidgid hermes rm -f "$log_dir/lock"\n'
+            f'  s6-setuidgid bear mkdir -p "$log_dir"\n'
+            f'  s6-setuidgid bear rm -f "$log_dir/lock"\n'
             f'else\n'
             f'  mkdir -p "$log_dir"\n'
             f'  rm -f "$log_dir/lock"\n'
             f'fi\n'
             # Skip the drop when already non-root (CAP_SETGID).
             f'[ "$(id -u)" = 0 ] || exec s6-log 1 n10 s1000000 T "$log_dir"\n'
-            f'exec s6-setuidgid hermes s6-log 1 n10 s1000000 T "$log_dir"\n'
+            f'exec s6-setuidgid bear s6-log 1 n10 s1000000 T "$log_dir"\n'
         )
 
     # -- lifecycle ---------------------------------------------------------
@@ -687,7 +687,7 @@ class S6ServiceManager:
         # 0700, and our ``_seed_supervise_skeleton`` would EACCES on ``supervise/event`` — the
         # arm64-only CI flake on test_s6_unregister_removes_service_dir_in_live_container.
         #
-        # Root never builds inside the hermes-owned scandir: hermes could swap the dot dir for a
+        # Root never builds inside the hermes-owned scandir: bear could swap the dot dir for a
         # symlink mid-build and redirect root's writes, chmods and chowns. Root builds in a
         # root-private staging dir instead and publishes with a single rename.
         if _root_hermes_account() is not None:

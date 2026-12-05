@@ -1,4 +1,4 @@
-"""``hermes gateway migrate --backends --apply``: the backend migration's plan and preflight (``--dry-run``),
+"""``bear gateway migrate --backends --apply``: the backend migration's plan and preflight (``--dry-run``),
 then apply, rollback, restore and status.
 
 A fake host stands in for the service manager, the process table and the network (the gateway's user
@@ -27,7 +27,7 @@ from hermes_cli.gateway_migrate_backends_plan import WEBAPP_STATUS_WAIT
 
 @pytest.fixture(autouse=True)
 def _standard_root(monkeypatch):
-    """The homes here stand for the user's standard Hermes root, so steps say `hermes -p NAME`; the root
+    """The homes here stand for the user's standard Bear root, so steps say `bear -p NAME`; the root
     pin for any other root is tested in test_gateway_migrate_backends_root_pin.py."""
     monkeypatch.setattr("hermes_cli.gateway_migrate_backends_plan._is_standard_root", lambda root: True)
 
@@ -472,7 +472,7 @@ def test_unsupported_supervisors_exit_6_and_change_nothing(home, supervisor, sco
     out = capsys.readouterr().out
     assert "webapp.enabled" in out and "webapp.host" in out and "webapp.port" in out
     declared = supervisor in ("nix-systemd", "nix-launchd", "s6", "container")
-    # Nix refuses `hermes config set`, and a container image ships the Webapp built: no host commands there.
+    # Nix refuses `bear config set`, and a container image ships the Webapp built: no host commands there.
     assert (" config set webapp" in out) is not declared and (" gateway install" in out) is not declared
 
 
@@ -490,7 +490,7 @@ def test_a_system_unit_is_exit_6_with_user_steps_and_one_sudo_line(home, capsys,
     # The old unit is stopped and shown inactive before anything can start the gateway on its port.
     after = steps[steps.index(sudo[0]) + 1:]
     assert after[0].startswith("systemctl is-active hermes-dashboard.service")
-    h = "hermes -p default"  # never a bare `hermes`: it would follow a sticky `hermes profile use` choice
+    h = "bear -p default"  # never a bare `bear`: it would follow a sticky `bear profile use` choice
     assert after[1:] == [f"{h} gateway status",
                          f"# then by what it prints: 'Gateway is not running' (no service installed) -> {h} gateway "
                          f"install; 'service is stopped', 'service is not loaded' or 'registered with launchd' "
@@ -499,7 +499,7 @@ def test_a_system_unit_is_exit_6_with_user_steps_and_one_sudo_line(home, capsys,
                          WEBAPP_STATUS_WAIT, f"{h} webapp --status"]
     before_stop = steps[:steps.index(sudo[0])]
     assert not any(" gateway " in s for s in before_stop)
-    assert all(s.startswith(("hermes -p default ", "sudo ", "systemctl ", "#")) for s in steps)
+    assert all(s.startswith(("bear -p default ", "sudo ", "systemctl ", "#")) for s in steps)
     assert not any("sudo hermes" in line or "sudo -E" in line or "systemctl --user" in line for line in lines)
     assert any("HERMES_DASHBOARD_BASIC_AUTH_PASSWORD" in s and _PASSWORD not in s for s in steps)
 
@@ -620,9 +620,9 @@ def test_without_a_service_manager_the_steps_run_the_gateway_under_the_operators
     code, out = _plan(host, capsys)
 
     (entry,) = out["plan"]["unsupported"]
-    assert code == engine.EXIT_UNSUPPORTED and entry["steps"][-3:] == ["hermes -p default gateway run",
+    assert code == engine.EXIT_UNSUPPORTED and entry["steps"][-3:] == ["bear -p default gateway run",
                                                                        WEBAPP_STATUS_WAIT,
-                                                                       "hermes -p default webapp --status"]
+                                                                       "bear -p default webapp --status"]
     assert not any("gateway install" in s or "gateway start" in s for s in entry["steps"])
 
 
@@ -638,9 +638,9 @@ def test_a_profiles_steps_name_the_profile(tmp_path, monkeypatch, capsys):
 
     lines = [line.strip() for line in capsys.readouterr().out.splitlines()]
     steps = lines[lines.index("Steps, in this order (one command per line):") + 1:]
-    assert [s for s in steps if s.startswith("hermes -p work ")]
-    assert not any(s.startswith("hermes ") and not s.startswith("hermes -p work ") for s in steps)
-    assert all("hermes -p work gateway" in s for s in steps if s.startswith("# then"))
+    assert [s for s in steps if s.startswith("bear -p work ")]
+    assert not any(s.startswith("hermes ") and not s.startswith("bear -p work ") for s in steps)
+    assert all("bear -p work gateway" in s for s in steps if s.startswith("# then"))
 
 
 class StoppedUnitHost(FakeHost):
@@ -791,7 +791,7 @@ def test_a_stopped_unit_whose_environment_cannot_be_read_blocks(home, capsys):
     code, out = _plan(host, capsys)
 
     assert code == engine.EXIT_BLOCKED
-    assert any("Cannot tell which Hermes home hermes-dashboard.service serves" in b for b in out["plan"]["blockers"])
+    assert any("Cannot tell which Bear home hermes-dashboard.service serves" in b for b in out["plan"]["blockers"])
 
 
 class UnreadableArgvHost(FakeHost):
@@ -818,12 +818,12 @@ def test_an_unknown_address_is_absent_not_a_default(home, capsys):
 
 
 def test_default_home_steps_name_the_default_profile(home, capsys, monkeypatch):
-    """A sticky `hermes profile use work` would send a bare `hermes` to the work profile."""
+    """A sticky `bear profile use work` would send a bare `bear` to the work profile."""
     import hermes_constants
     from hermes_cli import gateway_migrate_backends_plan as plan_mod
     monkeypatch.setattr(hermes_constants, "profile_name_for_home", lambda h: "default")
 
-    assert plan_mod.hermes_command(str(home)) == "hermes -p default"
+    assert plan_mod.hermes_command(str(home)) == "bear -p default"
 def test_a_glob_environment_file_makes_the_units_home_unknown(tmp_path, monkeypatch):
     """systemd expands an EnvironmentFile= pattern; an optional `-*.env` may override HERMES_HOME."""
     from hermes_cli import gateway_migrate_backends_host as host_mod
@@ -1493,7 +1493,7 @@ def test_an_old_backend_without_api_health_is_not_restarted_mid_reply(home, caps
 
 @contextlib.contextmanager
 def no_health_server():
-    """A real HTTP server on loopback that answers 404 on every path, as a Hermes before v2026.7.30 does
+    """A real HTTP server on loopback that answers 404 on every path, as a Bear before v2026.7.30 does
     for GET /api/health (it has no such route and writes no turn markers)."""
     import threading
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

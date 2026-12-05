@@ -1,10 +1,10 @@
-"""Tests for --ignore-user-config and --ignore-rules flags on `hermes chat`.
+"""Tests for --ignore-user-config and --ignore-rules flags on `bear chat`.
 
 Ported from openai/codex#18646 (`feat: add --ignore-user-config and --ignore-rules`).
 Codex's flags fully isolate a run from user-level config and exec-policy .rules
-files. In Hermes the equivalent isolation is:
+files. In Bear the equivalent isolation is:
 
-* ``--ignore-user-config`` → skip ``~/.hermes/config.yaml`` in ``load_cli_config()``
+* ``--ignore-user-config`` → skip ``~/.bear/config.yaml`` in ``load_cli_config()``
   (credentials in ``.env`` are still loaded).
 * ``--ignore-rules`` → skip AGENTS.md / SOUL.md / .cursorrules auto-injection
   and persistent memory (maps to ``AIAgent(skip_context_files=True,
@@ -192,7 +192,7 @@ class TestSharedDefaults:
         return tmp_path
 
     def test_classic_cli_defaults_are_the_shared_defaults(self, tmp_path, monkeypatch):
-        """An empty config.yaml gives ``hermes chat`` the turn cap and subagent cap that load_config
+        """An empty config.yaml gives ``bear chat`` the turn cap and subagent cap that load_config
         (gateway, TUI, dashboard) gives: unlimited and 250."""
         from hermes_cli.config import load_config
 
@@ -241,7 +241,7 @@ class TestSharedDefaults:
         assert os.environ["TERMINAL_ENV"] == "ssh"
 
     def test_a_shell_terminal_timeout_survives_a_file_terminal_section(self, tmp_path, monkeypatch):
-        """``hermes chat`` mirrors the file's terminal section to env; a key the file does not set
+        """``bear chat`` mirrors the file's terminal section to env; a key the file does not set
         must not export a built-in default over the user's TERMINAL_TIMEOUT."""
         self._home(tmp_path, monkeypatch, "terminal:\n  backend: local\n")
         monkeypatch.setenv("TERMINAL_TIMEOUT", "600")

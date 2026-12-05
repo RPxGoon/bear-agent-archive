@@ -2,7 +2,7 @@
  * The plugin contract in the real app: the contract probe (src/contrib/__fixtures__/contract-probe,
  * one contribution in every SDK area) is dropped into the sandbox's `desktop-plugins/` folder the
  * way a user or agent installs a disk plugin, and each shell × interface mode is checked for where
- * its contributions land. Real Electron and real `hermes serve`; the probe needs no backend.
+ * its contributions land. Real Electron and real `bear serve`; the probe needs no backend.
  *
  * Status-bar contributions are asserted as they CURRENTLY behave (the redesign has no strip; its
  * items sit in the rail's System popover) — their home in the redesign is an open decision.

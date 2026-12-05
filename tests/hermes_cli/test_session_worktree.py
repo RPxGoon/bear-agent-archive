@@ -1,7 +1,7 @@
 """The ``-w`` worktree of a chat session through the functions any launcher calls
 (``hermes_cli.session_worktree``): ``create`` makes a tree the stale-tree sweep keeps, ``finish``
 removes a clean idle one and hands a kept one to its session. ``restore`` is covered through
-``hermes --resume`` in ``test_tui_worktree_resume_recreate.py``."""
+``bear --resume`` in ``test_tui_worktree_resume_recreate.py``."""
 import subprocess
 from pathlib import Path
 
@@ -57,5 +57,5 @@ def test_finish_keeps_a_dirty_tree_and_hands_its_lock_to_the_session(tmp_path, m
     finish(info, 'sess-1', ask=False)
     assert (tree / 'work.txt').read_text() == 'uncommitted'
     assert info['branch'] in _branches(repo)
-    assert _lock_reason(info).startswith('hermes session=sess-1 ')
+    assert _lock_reason(info).startswith('bear session=sess-1 ')
     assert f"Worktree retained for this session: {info['path']}" in capsys.readouterr().err

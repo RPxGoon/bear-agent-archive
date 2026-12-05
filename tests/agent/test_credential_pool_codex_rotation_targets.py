@@ -152,7 +152,7 @@ def test_a_429_rotation_onto_an_expired_anthropic_login_never_holds_the_pool_loc
 
 def test_rotation_never_returns_a_row_removed_during_its_refresh(load, monkeypatch):
     def remove_while_refreshing(access_token, refresh_token, **_kw):
-        if refresh_token == "rt-0":  # `hermes auth remove` from another thread lands mid-refresh
+        if refresh_token == "rt-0":  # `bear auth remove` from another thread lands mid-refresh
             with pool._lock:
                 pool._entries = [e for e in pool._entries if e.id != "codex-0"]
         return {"access_token": _jwt("same", 7200), "refresh_token": refresh_token + "-next"}

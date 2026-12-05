@@ -1,4 +1,4 @@
-"""``hermes config set`` reports what the running gateway did, from the gateway's own verdict.
+"""``bear config set`` reports what the running gateway did, from the gateway's own verdict.
 
 A platform the gateway tried to start and could not bring up (Feishu with its SDK not importable) was
 listed as "applied it now: started feishu" and, on the next line, as "could not start": both cannot be true.

@@ -1,4 +1,4 @@
-"""What a running tool call can ask Hermes, read from the thread or context it runs on.
+"""What a running tool call can ask Bear, read from the thread or context it runs on.
 
 **Interruption.** Interrupt signaling is per thread, so interrupting one agent session does not
 kill tools in other sessions (the gateway runs many agents in one process). The agent passes its execution thread id to set_interrupt(); tools call
@@ -27,8 +27,8 @@ A local install (no scope, or a local one) is untouched: neither set is consulte
 function here answers "allowed", with one exception. The features that start a command the profile's
 own files name (:data:`RUNS_PROFILE_COMMANDS`) are also off while a plugin runs this process's
 profile elsewhere (``hermes_cli.profiles_run_elsewhere``): that backend writes those files and starts
-the commands itself, so no host process does, whichever command asks (``hermes hooks test``,
-``hermes mcp test``, a process that was already running when the profile was marked).
+the commands itself, so no host process does, whichever command asks (``bear hooks test``,
+``bear mcp test``, a process that was already running when the profile was marked).
 
 **Worker threads.** A bare ``threading.Thread`` / ``ThreadPoolExecutor`` worker starts with an empty
 ``contextvars.Context`` and no thread-local approval/sudo callbacks, so tool dispatch inside it

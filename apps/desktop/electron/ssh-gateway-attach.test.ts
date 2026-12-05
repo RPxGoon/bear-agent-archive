@@ -120,8 +120,8 @@ afterEach(() => {
 describe('the switch', () => {
   test('is off unless the launch argv asks for it', () => {
     expect(sshGatewayAttachEnabled([])).toBe(false)
-    expect(sshGatewayAttachEnabled(['Hermes', '--local'])).toBe(false)
-    expect(sshGatewayAttachEnabled(['Hermes', '--ssh-gateway-attach'])).toBe(true)
+    expect(sshGatewayAttachEnabled(['Bear', '--local'])).toBe(false)
+    expect(sshGatewayAttachEnabled(['Bear', '--ssh-gateway-attach'])).toBe(true)
   })
 })
 
@@ -165,7 +165,7 @@ describe('the version rule (probe)', () => {
   })
 
   test('a host whose CLI ran and has no tickets verb probes as null (definite)', async () => {
-    const ssh = fakeSsh(() => "hermes gateway: 'tickets' is not a `hermes gateway` command.\n__HERMES_DESKTOP_EXIT=2\n")
+    const ssh = fakeSsh(() => "bear gateway: 'tickets' is not a `bear gateway` command.\n__HERMES_DESKTOP_EXIT=2\n")
     expect(await probeSshGateway(ssh, "\"$HOME\"'/.local/bin/hermes'")).toBeNull()
     expect(ssh.execs).toHaveLength(1)
     expect(ssh.execs[0]).toContain("\"$HOME\"'/.local/bin/hermes' gateway tickets --probe --json 2>/dev/null")
@@ -205,7 +205,7 @@ describe('the version rule (probe)', () => {
     }
   })
 
-  test('the probe budget fits a cold first hermes call after an update', () => {
+  test('the probe budget fits a cold first bear call after an update', () => {
     // That call has been seen to take about 50-60 s.
     expect(PROBE_TIMEOUT_MS).toBeGreaterThanOrEqual(75_000)
   })
@@ -234,18 +234,18 @@ describe('the version rule (probe)', () => {
 
 describe('attach', () => {
   test('commands: profile pinned as a slug, --start only when asked', () => {
-    expect(attachCommand('hermes', '', true)).toMatch(/^hermes --profile default gateway attach --start --json --timeout \d+ 2>\/dev\/null; echo "__HERMES_DESKTOP_EXIT=\$\?"$/)
-    expect(attachCommand('hermes', 'Work', false)).toMatch(/^hermes --profile work gateway attach --json /)
+    expect(attachCommand('hermes', '', true)).toMatch(/^bear --profile default gateway attach --start --json --timeout \d+ 2>\/dev\/null; echo "__HERMES_DESKTOP_EXIT=\$\?"$/)
+    expect(attachCommand('hermes', 'Work', false)).toMatch(/^bear --profile work gateway attach --json /)
     expect(() => attachCommand('hermes', 'bad name;rm', true)).toThrow(/is not a valid profile name/)
-    expect(ticketsServeCommand('hermes', 'work')).toBe('hermes --profile work gateway tickets --serve --json')
+    expect(ticketsServeCommand('hermes', 'work')).toBe('bear --profile work gateway tickets --serve --json')
   })
 
   test('the default profile is named explicitly, so a saved active_profile on the host is not followed', () => {
     // connection-config resolves `default` (and an unset profile) to ''; `gateway attach` and
     // `tickets --serve` would otherwise run against the CLI's sticky active profile.
     for (const profile of ['', 'default', 'Default']) {
-      expect(attachCommand('hermes', profile, true), profile).toMatch(/^hermes --profile default gateway attach --start /)
-      expect(ticketsServeCommand('hermes', profile), profile).toBe('hermes --profile default gateway tickets --serve --json')
+      expect(attachCommand('hermes', profile, true), profile).toMatch(/^bear --profile default gateway attach --start /)
+      expect(ticketsServeCommand('hermes', profile), profile).toBe('bear --profile default gateway tickets --serve --json')
     }
   })
 
@@ -343,9 +343,9 @@ describe('connectSshGateway', () => {
     const { deps: d, forwards, cancels } = deps(ssh, { profile: 'work' })
     const gateway = (await connectSshGateway(d))!
 
-    expect(ssh.execs[1]).toMatch(/^hermes --profile work gateway attach --start --json/)
+    expect(ssh.execs[1]).toMatch(/^bear --profile work gateway attach --start --json/)
     expect(forwards).toEqual([[47001, '127.0.0.1']])
-    expect(ssh.opened).toEqual(['hermes --profile work gateway tickets --serve --json'])
+    expect(ssh.opened).toEqual(['bear --profile work gateway tickets --serve --json'])
     expect(gateway.baseUrl).toBe('http://127.0.0.1:51000')
     expect(gateway.endpoint.transport).toBe('ssh')
     expect(gateway.started).toBe(true)

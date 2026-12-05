@@ -105,7 +105,7 @@ def test_deliver_forwards_stable_id_to_target_profile_authority(home, monkeypatc
 
     def _fake_run(argv, *a, **k):
         # The server module's import-time update prefetch runs `git ...`; only
-        # a `hermes` spawn would be a delivery attempt.
+        # a `bear` spawn would be a delivery attempt.
         if argv and argv[0] != "git":
             spawned.append(argv)
         return type("P", (), {"returncode": 0, "stdout": "", "stderr": ""})()
@@ -284,7 +284,7 @@ def test_gateway_drains_the_mailbox_the_tools_write_to(tmp_path, monkeypatch, su
     """Both ends of the relay mailbox derive the install root from HERMES_HOME with ONE formula.
     The writer side (``message_agent``'s ``_hermes_root``) and the drain side
     (``methods_bot_relay._relay_root``) must agree for a ``profiles/<name>`` home AND for an
-    arbitrary subdir of the native ``~/.hermes`` — a split here is silent non-delivery."""
+    arbitrary subdir of the native ``~/.bear`` — a split here is silent non-delivery."""
     from bots.roster_probe import _default_home, _hermes_root
     from tui_gateway import methods_bot_relay
 

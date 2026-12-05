@@ -189,7 +189,7 @@ describe('discontinued Qwen OAuth sign-in step', () => {
       flow: {
         copied: false,
         provider: {
-          cli_command: 'hermes model',
+          cli_command: 'bear model',
           completion: 'saved_model',
           docs_url: '',
           flow: 'external',

@@ -123,7 +123,7 @@ class TestCredentialStoreReads:
     @pytest.mark.parametrize("path, line", [
         (".env", "credential_process={pw}"),
         ("~/.zshrc", "credential_process={pw}"),
-        ("~/.hermes/config.yaml", "credential_process: {pw}"),
+        ("~/.bear/config.yaml", "credential_process: {pw}"),
         ("~/.aws/config", "credential_process = {pw}"),  # no ``[section]`` above it
         ("~/.bashrc", "[ -f ~/.x ]\ncredential_process={pw}"),  # a shell test is not a section header
     ])

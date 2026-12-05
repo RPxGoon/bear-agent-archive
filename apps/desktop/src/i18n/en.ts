@@ -511,7 +511,7 @@ export const en: Translations = {
   sendDiagnostics: {
     title: 'Get help with this problem',
     privacyNotice:
-      'Bear Agent keeps your logs on this computer: nothing is uploaded unless you have set up a diagnostics store of your own. The fastest way to get help is the Bear Agent Discord or a GitHub issue. Run `hermes debug share --local` for a report you can paste there, and check it for anything private first.',
+      'Bear Agent keeps your logs on this computer: nothing is uploaded unless you have set up a diagnostics store of your own. The fastest way to get help is the Bear Agent Discord or a GitHub issue. Run `bear debug share --local` for a report you can paste there, and check it for anything private first.',
     upload: 'Upload to my store',
     uploading: 'Uploading…',
     cancel: 'Cancel',
@@ -523,7 +523,7 @@ export const en: Translations = {
       'Your bundle was uploaded privately. Share the link below in your support thread so the team can see your logs.',
     failedTitle: 'Not uploaded',
     failedHint:
-      'Ask in the Bear Agent Discord or open a GitHub issue, with the output of `hermes debug share --local`.',
+      'Ask in the Bear Agent Discord or open a GitHub issue, with the output of `bear debug share --local`.',
     handoffLead: 'Pick up the discussion in:',
     links: {
       github: 'GitHub Issues',
@@ -1515,7 +1515,7 @@ export const en: Translations = {
       sshKeyTitle: 'Identity file',
       sshKeyDesc: 'Private key path. Blank = ssh-agent or ~/.ssh/config.',
       sshHermesPathTitle: 'Bear path (optional)',
-      sshHermesPathDesc: 'Full path to the remote hermes binary. Blank = auto-detect.',
+      sshHermesPathDesc: 'Full path to the remote bear binary. Blank = auto-detect.',
       sshHermesPathPlaceholder: 'auto-detect',
       sshTestConnection: 'Test SSH',
       sshConnect: 'Connect',
@@ -1528,7 +1528,7 @@ export const en: Translations = {
       sshErrHostKey:
         'The host key has CHANGED since you last connected. Verify this is expected, then run ssh-keygen -R <host> and reconnect.',
       sshErrNotInstalled:
-        'Bear is not installed on the remote host. Install it there (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh) or set the Bear path.',
+        'Bear is not installed on the remote host. Install it there (curl -fsSL https://raw.githubusercontent.com/RPxGoon/bear-agent/main/scripts/install.sh | sh) or set the Bear path.',
       sshErrPlatform:
         'Unsupported remote platform. Bear Desktop SSH mode supports Linux, macOS, and Windows remote hosts.',
       sshErrTimeout: 'SSH connection timed out. The host may be unreachable or asleep.',
@@ -2165,7 +2165,7 @@ export const en: Translations = {
     locked: 'Locked',
     lockHint: "The agent can't change this skill while it's locked. You can still edit it yourself.",
     unlockedHint: 'Lock to stop the agent from changing this skill. You can still edit it yourself.',
-    skillArchivedMessage: 'Restorable via hermes curator restore.',
+    skillArchivedMessage: 'Restorable via bear curator restore.',
     tabPlugins: 'Plugins',
     plugins: {
       agentTitle: 'Agent plugins',
@@ -2921,7 +2921,7 @@ export const en: Translations = {
     failedImport: 'Failed to import profile',
     failedExport: 'Failed to export profile',
     exportNeedsHost: name =>
-      `The browser can't save a profile archive. On the Bear host, run: hermes profile export ${name}`,
+      `The browser can't save a profile archive. On the Bear host, run: bear profile export ${name}`,
     allProfiles: 'All profiles',
     showAllProfiles: 'Show all profiles',
     notServedHere: 'Not served here',
@@ -3970,7 +3970,7 @@ export const en: Translations = {
       notAvailable: 'Update not available for this backend.',
       failed: 'Backend update failed.',
       noReturn: 'Backend didn’t come back online. The update may not have completed — check the backend host.',
-      owed: steps => `Backend updated, but still owed: ${steps}. Re-run \`hermes update\` to finish them.`
+      owed: steps => `Backend updated, but still owed: ${steps}. Re-run \`bear update\` to finish them.`
     },
     appName: 'Bear', // Update-status overlay + version-details (mechanism-aware update UI).
     version: (value: string) => `Version ${value}`,
@@ -4010,9 +4010,9 @@ export const en: Translations = {
     versionDetailsDistributionDesktopMsix: 'Desktop app (MSIX)',
     versionDetailsDistributionDesktopInstaller: 'Desktop app (installer)',
     versionDetailsDistributionSourceInstaller: 'Source (install script)',
-    versionDetailsDistributionSourceInstallerDesktop: 'Source (install script) + hermes desktop',
+    versionDetailsDistributionSourceInstallerDesktop: 'Source (install script) + bear desktop',
     versionDetailsDistributionSource: 'Source',
-    versionDetailsDistributionSourceDesktop: 'Source + hermes desktop',
+    versionDetailsDistributionSourceDesktop: 'Source + bear desktop',
     versionDetailsDistributionStore: 'Microsoft Store',
     versionDetailsRuntime: 'Runtime',
     versionDetailsRuntimeEmbedded: 'Embedded runtime',

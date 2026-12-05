@@ -1,7 +1,7 @@
 """A credential that lives only in the auth.json pool reads as set on every diagnostic surface.
 
-``hermes auth add`` and OAuth logins store keys in the credential pool, which runtime resolution
-reads; ``hermes status``, ``hermes debug`` and ``hermes auth status openrouter`` used to answer from
+``bear auth add`` and OAuth logins store keys in the credential pool, which runtime resolution
+reads; ``bear status``, ``bear debug`` and ``bear auth status openrouter`` used to answer from
 the env var alone and call a working provider "not set" / "logged out" (#20675, #60106, #95878).
 """
 
@@ -56,7 +56,7 @@ def test_status_and_debug_rows_count_pool_credentials(pool_only_home, capsys):
 
 def test_doctor_reads_a_pool_only_openrouter_key_like_the_runtime(pool_only_home, monkeypatch):
     """Doctor's config check and its OpenRouter connectivity probe read the env var only, so a
-    `hermes auth add openrouter` key failed "no API key is configured" and probed as not configured."""
+    `bear auth add openrouter` key failed "no API key is configured" and probed as not configured."""
     import httpx
     from hermes_cli import doctor_config, doctor_connectivity
 

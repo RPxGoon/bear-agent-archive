@@ -1,6 +1,6 @@
 """The passive update check's remote git dies with the CLI that started it.
 
-``hermes chat`` starts ``check_for_updates`` in a daemon thread at startup; on an official
+``bear chat`` starts ``check_for_updates`` in a daemon thread at startup; on an official
 checkout it resolves the stable release and verifies the tag with ``git ls-remote --tags origin``,
 which forks ``git remote-https``. A ``/exit`` while that lookup waits on GitHub abandoned the
 thread, and the git process and its helper reparented to init and kept running (the 0.23.2

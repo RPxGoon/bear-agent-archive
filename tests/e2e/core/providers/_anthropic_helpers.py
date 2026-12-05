@@ -1,6 +1,6 @@
 """Hermetic rig for the Anthropic Messages wire-conformance E2E suite.
 
-Hermes' native ``anthropic`` provider runs with NO base URL override, i.e. the
+Bear's native ``anthropic`` provider runs with NO base URL override, i.e. the
 exact production route to ``https://api.anthropic.com`` (native thinking-signature
 policy, native headers). The child reaches the scripted fake through an
 ``HTTPS_PROXY`` that terminates TLS for ``api.anthropic.com`` with a leaf signed
@@ -65,7 +65,7 @@ class Rig:
             "PYTHONUNBUFFERED": "1", "NO_COLOR": "1", "TERM": "dumb", TAG_VAR: self.tag,
             "HTTPS_PROXY": self.proxy.url, "https_proxy": self.proxy.url,
             "NO_PROXY": loopback, "no_proxy": loopback, "SSL_CERT_FILE": str(self.ca_pem),
-            # The child's ~/.hermes/state.db IS the tmp home's db (see parity/_helpers.py).
+            # The child's ~/.bear/state.db IS the tmp home's db (see parity/_helpers.py).
             "HERMES_STATE_DB_GUARD_BYPASS": "1",
         })
         env.update(extra or {})
@@ -122,7 +122,7 @@ _PR_SET_CHILD_SUBREAPER = 36
 def become_subreaper() -> None:
     """Adopt this test process's orphaned descendants (Linux ``PR_SET_CHILD_SUBREAPER``).
 
-    A Hermes child that daemonises a helper leaves it reparented to init, outside the test's
+    A Bear child that daemonises a helper leaves it reparented to init, outside the test's
     process tree, so teardown could neither reap it nor (under the local live-system guard)
     signal it. As subreaper the orphans stay our children: ``kill_tagged`` stays in-tree and
     ``reap_adopted`` (``Rig.stop``) collects them instead of leaving zombies."""

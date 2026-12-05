@@ -1,4 +1,4 @@
-"""Pre-swap gateway pause for ``hermes update`` on Linux and macOS.
+"""Pre-swap gateway pause for ``bear update`` on Linux and macOS.
 
 Windows pauses its gateways before the fetch (``update_cmd_windows``) because they lock venv
 files. On POSIX nothing is locked, but a gateway that keeps running while git rewrites the tree
@@ -11,7 +11,7 @@ are prepared and the launch files rewritten, before the product builds
 The set rides the Windows pause contract: one token in ``update_pause_record`` (identity = pid
 + start time; supervisor unit, or argv + home for bare processes), written before the first stop,
 resumed by ``_resume_windows_gateways_after_update`` (which dispatches here on
-``platform == "posix"``), adopted by the next ``hermes update`` and resumed by the next launch
+``platform == "posix"``), adopted by the next ``bear update`` and resumed by the next launch
 when this process dies.
 
 * every gateway is drained first: the control socket's ``pause-for-update`` runs the same
@@ -98,7 +98,7 @@ def arm_pause(*, no_gateway_restart: bool, force: bool = False) -> dict | None:
     except Exception as exc:  # health: allow BLE001 -- an unreadable record must not block the update; recovery retries it
         print(f"  ⚠ Could not adopt gateways an earlier update paused: {exc}")
     if force:
-        token["force"] = True  # ``hermes update --force``: stop at once, no drain (update_cmd_force_stop)
+        token["force"] = True  # ``bear update --force``: stop at once, no drain (update_cmd_force_stop)
     _RUN = token
     return token
 
@@ -190,7 +190,7 @@ def _discover_launchd() -> list[dict]:
 
 
 def _home_of(pid: int) -> str | None:
-    """The Hermes home *pid* serves (its control socket lives there), or ``None``."""
+    """The Bear home *pid* serves (its control socket lives there), or ``None``."""
     from hermes_cli.update_fleet_scope import gateway_pid_home
     with suppress(Exception):
         if home := gateway_pid_home(pid):
@@ -199,7 +199,7 @@ def _home_of(pid: int) -> str | None:
 
 
 def _supervisor_markers(pid: int) -> str | None:
-    """Why *pid* answers to a supervisor other than a hermes unit/job (it would respawn it on old
+    """Why *pid* answers to a supervisor other than a bear unit/job (it would respawn it on old
     code), or ``None``."""
     from hermes_cli.gateway import _capture_gateway_argv
     if "--external-supervisor" in (_capture_gateway_argv(pid) or []):
@@ -256,7 +256,7 @@ def _discover_bare(service_pids: set[int]) -> tuple[list[dict], list[str]]:
         argv, home = _capture_gateway_argv(pid), gateway_pid_home(pid)
         if marker or not argv or not home:
             why = f"supervised by {marker}" if marker else "its command line could not be read" if not argv \
-                else "its Hermes home could not be proved"
+                else "its Bear home could not be proved"
             notices.append(f"  ↷ gateway PID {pid} keeps running until after the update ({why})")
             continue
         bare.append({"pid": pid, "argv": list(argv), "home": str(home), "ct": get_process_start_time(pid)})
@@ -295,7 +295,7 @@ def _escape_cgroup(unit: dict) -> bool:
     cmd = ["busctl", bus, "call", "org.freedesktop.systemd1", "/org/freedesktop/systemd1",
            "org.freedesktop.systemd1.Manager", "StartTransientUnit", "ssa(sv)a(sa(sv))",
            f"hermes-update-{os.getpid()}.scope", "fail", "2", "PIDs", "au", str(len(pids)), *map(str, pids),
-           "Description", "s", f"hermes update (outside {unit['unit']} while it is paused)", "0"]
+           "Description", "s", f"bear update (outside {unit['unit']} while it is paused)", "0"]
     with suppress(OSError, subprocess.SubprocessError):
         subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
                    stdin=subprocess.DEVNULL, timeout=15, check=False)
@@ -656,7 +656,7 @@ def _pause(token: dict) -> str | None:
     # An adopted set an earlier ``--force`` left mid-stop: its unit reads MainPID 0, so discovery
     # skips it, and the swap plus the resume would start it behind that unfinished stop job.
     if held := [u for u in token.get("posix_units") or [] if u.get("stop_unsettled") and unit_stop_pending(u)]:
-        return _abort_unsettled(token, f"{_names(held)} is still stopping from an earlier `hermes update --force`")
+        return _abort_unsettled(token, f"{_names(held)} is still stopping from an earlier `bear update --force`")
     try:
         units, jobs = _discover_systemd(), _discover_launchd()
         units, jobs, notices = _left_running(units, jobs)
@@ -731,8 +731,8 @@ def _abort_unsettled(token: dict, why: str) -> str:
     token["resume_deferred"] = why  # ``sync`` keeps the record owed for the next launch
     pause_record.sync(token)
     return (f"--force could not finish stopping the gateways: {why}. The update stopped before "
-            "changing the checkout; the stopped gateways restart at the next `hermes` command once "
-            "their stop has completed, then run `hermes update --force` again")
+            "changing the checkout; the stopped gateways restart at the next `bear` command once "
+            "their stop has completed, then run `bear update --force` again")
 
 
 # --------------------------------------------------------------------------- resume

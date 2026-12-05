@@ -58,7 +58,7 @@ export const enBoot = {
       remoteDescription:
         'Your remote gateway session has expired. Sign in again to reconnect. Nothing here deletes your chats or settings.',
       webappTitle: 'Sign in to Bear',
-      webappDescription: 'Run hermes webapp on this computer to sign this browser in.',
+      webappDescription: 'Run bear webapp on this computer to sign this browser in.',
       retry: 'Retry',
       repairInstall: 'Repair install',
       useLocalGateway: 'Use local gateway',
@@ -103,7 +103,7 @@ export const enBoot = {
       since: time => `Waiting since ${time}`,
       lastChecked: time => `Last checked ${time}`,
       recoveryHint:
-        'This usually clears in a few minutes. If it does not: quit Bear, end leftover git or hermes processes (or restart the computer), then open Bear again.',
+        'This usually clears in a few minutes. If it does not: quit Bear, end leftover git or bear processes (or restart the computer), then open Bear again.',
       checkAgain: 'Check again',
       quit: 'Quit Bear',
       openLogs: 'Open logs',

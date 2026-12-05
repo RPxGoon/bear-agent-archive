@@ -473,7 +473,7 @@ def _migrate_misaligned_fts_source(holder: StoreHolder, cursor: sqlite3.Cursor, 
         cursor.execute(_DROP_RETIRED_TOOL_HIGH_WATER_SQL)
         if marker_only and has_messages:
             logger.warning(
-                "%s carried the tool-row high-water marker that only Hermes releases older than FTS storage v%d "
+                "%s carried the tool-row high-water marker that only Bear releases older than FTS storage v%d "
                 "write; rebuilt messages_fts from the aligned projection in %.1fs. Downgrading is unsupported.",
                 holder.db_path, FTS_STORAGE_VERSION, time.monotonic() - started)
 
@@ -631,15 +631,15 @@ def _defer_stale_fts_for_holders(holder: StoreHolder, cursor: sqlite3.Cursor, fo
         logger.error(
             "state.db FTS repair has been blocked by the same holder(s) for %d deferrals over %.0f min "
             "(%s); waiting is futile. Stop ONLY the other holder(s) — this process keeps running and its "
-            "own retry admits the rebuild within %.0fs of the holder leaving. `hermes doctor` shows this.",
+            "own retry admits the rebuild within %.0fs of the holder leaving. `bear doctor` shows this.",
             holders_attempts, (now - holders_since) / 60.0,
             ", ".join(f"pid {pid}: {_holder_cmdline(pid)}" for pid in holder_pids), _FTS_STALE_RETRY_SECONDS,
         )
     elif attempts >= _FTS_HOLDER_ESCALATE_ATTEMPTS and now - first_seen >= _FTS_HOLDER_ESCALATE_SECONDS:
         logger.error(
             "state.db FTS repair remains blocked after %d deferrals by holder(s) %s. Stop the listed "
-            "processes (this process's own retry then rebuilds), or run `hermes sessions optimize-storage` "
-            "with every holder stopped. `hermes doctor` reports this degraded state.", attempts, foreign_holders,
+            "processes (this process's own retry then rebuilds), or run `bear sessions optimize-storage` "
+            "with every holder stopped. `bear doctor` reports this degraded state.", attempts, foreign_holders,
         )
     logger.warning(
         "Deferred stale state.db FTS rebuild while foreign processes "
@@ -1087,7 +1087,7 @@ def _init_schema(holder: StoreHolder):
     if drop_retired_cjk_index(cursor):
         logger.warning(
             "Removed the retired messages_fts_cjk index; CJK search now uses the trigram index. "
-            "`hermes sessions optimize-storage` reclaims its disk space. "
+            "`bear sessions optimize-storage` reclaims its disk space. "
             "%s is no longer loaded and can be deleted.", holder.db_path.parent / "lib" / "libfts5_cjk.so",
         )
 
@@ -1252,7 +1252,7 @@ def _run_data_migrations(holder: StoreHolder, cursor: sqlite3.Cursor, current_ve
         _migrate_v22_session_model_usage(holder, cursor)
     # v23: FTS storage redesign (external-content tables). OPT-IN, NOT AUTOMATIC: the
     # transition is disk-heavy (~2x transient) and long (hours on 25 GB), so an existing
-    # install only gets a flag; `hermes sessions optimize-storage` performs it. The FTS
+    # install only gets a flag; `bear sessions optimize-storage` performs it. The FTS
     # layout is tracked by the independent `fts_storage_version` marker, so
     # schema_version still advances for legacy-FTS users.
     if current_version < 23 and fts5_available and _db_needs_fts_storage_upgrade(cursor):
@@ -1646,7 +1646,7 @@ def _warn_fts5_unavailable(holder: StoreHolder, exc: sqlite3.OperationalError) -
     holder._fts_unavailable_warned = True
     logger.warning(
         "SQLite FTS5 unavailable for %s; full-text session search "
-        "disabled. Run `hermes update` to rebuild the venv with a "
+        "disabled. Run `bear update` to rebuild the venv with a "
         "current Python (managed uv guarantees FTS5). (underlying error: %s)",
         holder.db_path,
         exc,

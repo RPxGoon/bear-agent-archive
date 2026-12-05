@@ -10,14 +10,14 @@ import {
 import { notifyError } from '@/store/notifications'
 
 /**
- * Feature store for backend (agent) plugins — the native Hermes plugins plus
+ * Feature store for backend (agent) plugins — the native Bear plugins plus
  * portable Agent Plugins v1 packages the backend discovers on disk. Settings
  * renders this next to the desktop (renderer) plugin inventory so every plugin
  * the user has is discoverable and toggleable from one page, whatever process
  * it runs in.
  *
  * Backed by the gateway's `plugins.manage` RPC — the same list/toggle
- * primitives `hermes plugins` and the dashboard use, so all surfaces agree on
+ * primitives `bear plugins` and the dashboard use, so all surfaces agree on
  * what's installed and what's enabled. Works against every backend topology
  * (local spawn, SSH, URL+token) because it rides the session's own transport.
  */
@@ -48,7 +48,7 @@ export interface AgentPluginRow {
   /** 'bundled' | 'user' | 'git' | 'project' | 'entrypoint' */
   source: string
   status: 'enabled' | 'disabled' | 'not enabled'
-  /** Agent Plugins v1 package (portable skills/MCP format) vs native Hermes. */
+  /** Agent Plugins v1 package (portable skills/MCP format) vs native Bear. */
   portable?: boolean
   /** Curated-catalog provenance (from the install sidecar), when present. */
   catalog_name?: string
@@ -766,7 +766,7 @@ export interface AgentPluginCheckResult {
 const CHECK_UNSUPPORTED_CODES = new Set([4017, -32601])
 
 /** Ask the backend to check every installed plugin for updates (`plugins.manage
- *  check`, the read-only `hermes plugins check-updates`) and refresh the shared
+ *  check`, the read-only `bear plugins check-updates`) and refresh the shared
  *  list from the answer. Nothing is installed or applied. A backend that predates
  *  the action (4017 / unknown method) answers `supported: false` instead of
  *  throwing; any other failure rejects so the caller can report it. */

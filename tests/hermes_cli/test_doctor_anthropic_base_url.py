@@ -1,4 +1,4 @@
-"""``hermes doctor``'s Anthropic row must probe the endpoint the runtime talks to (#143023).
+"""``bear doctor``'s Anthropic row must probe the endpoint the runtime talks to (#143023).
 
 A gateway-issued token behind ``ANTHROPIC_BASE_URL`` (or a trusted ``model.base_url``) never validates
 against api.anthropic.com, so the old hardcoded ``GET api.anthropic.com/v1/models`` reported a healthy

@@ -1,13 +1,13 @@
 """The backend migration and a profile a plugin runs elsewhere.
 
-``hermes gateway migrate --backends --apply`` moves a home from the old ``hermes dashboard`` /
-``hermes serve`` backend to the gateway: it writes ``.env`` and ``config.yaml``, installs and starts the
+``bear gateway migrate --backends --apply`` moves a home from the old ``bear dashboard`` /
+``bear serve`` backend to the gateway: it writes ``.env`` and ``config.yaml``, installs and starts the
 gateway service and stops the old backend. For a profile a plugin runs elsewhere
 (``hermes_cli.profiles_run_elsewhere``) the gateway it would start exits 78, and the home's files are
 written by the backend the plugin runs. So the move is blocked before anything changes, and the plan a
 person reads first says why.
 
-On Windows the backend the plugin runs is a process of this host (``hermes serve --isolated`` under the
+On Windows the backend the plugin runs is a process of this host (``bear serve --isolated`` under the
 profile's home), so the plan finds it as an old backend of that home, and the steps of a move by hand
 end it. For a marked home the plan prints no step.
 
@@ -141,7 +141,7 @@ def _record(home, kind: str) -> None:
 
 
 def _command(monkeypatch, home, **flags):
-    """``hermes gateway migrate --backends`` with *flags*, through ``cmd_backends`` on a fresh fake host of
+    """``bear gateway migrate --backends`` with *flags*, through ``cmd_backends`` on a fresh fake host of
     *home*. Returns the exit code and that host."""
     from hermes_cli import gateway_migrate_backends_lock as run_lock
     host = FakeHost(home)

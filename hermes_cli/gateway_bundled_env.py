@@ -1,6 +1,6 @@
 """Bundled-resource env pointers baked into generated gateway service units.
 
-The ``hermes`` wrapper on packaged installs (Homebrew, Nix) exports ``HERMES_BUNDLED_*`` so bundled
+The ``bear`` wrapper on packaged installs (Homebrew, Nix) exports ``HERMES_BUNDLED_*`` so bundled
 plugins/skills/locales/TUI assets outside site-packages (e.g. ``<prefix>/share/hermes-agent/plugins``)
 are found. launchd and systemd start the venv python directly, bypassing the wrapper, so these must be
 written into the unit; otherwise the supervised gateway discovers zero bundled platform manifests and

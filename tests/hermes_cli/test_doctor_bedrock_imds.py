@@ -1,4 +1,4 @@
-"""``hermes doctor`` on an EC2 host whose Bedrock credential is the instance role (#153434).
+"""``bear doctor`` on an EC2 host whose Bedrock credential is the instance role (#153434).
 
 Doctor disables boto3's instance-metadata lookup so non-AWS users don't wait on 169.254.169.254. When
 Bedrock is the configured provider or a fallback, that lookup is how an instance-role host finds its

@@ -170,7 +170,7 @@ class TestSetupAndSyncSurfaces:
 
 
 class TestEgressSetupFromBitwarden:
-    """Same defect in ``hermes egress setup --from-bitwarden`` (proxy_cli)."""
+    """Same defect in ``bear egress setup --from-bitwarden`` (proxy_cli)."""
 
     def test_fetch_error_text_escaped(self, monkeypatch):
         from agent.secret_sources import bitwarden as bw
@@ -192,7 +192,7 @@ class TestEgressSetupFromBitwarden:
         assert "\x1b" not in out and "\x07" not in out
 
     def test_start_bitwarden_refresh_error_text_escaped(self, monkeypatch, capsys):
-        """hermes egress start/restart with credential_source: bitwarden: the BWS refresh
+        """bear egress start/restart with credential_source: bitwarden: the BWS refresh
         error propagates out of start_proxy into cmd_start's failure line."""
         from agent.proxy_sources import iron_proxy as ip
         from agent.secret_sources import bitwarden as bw
@@ -298,7 +298,7 @@ class TestOnepasswordSiblingSurfaces:
 
 
 class TestStatusCommandE2E:
-    """Real parser + dispatcher: hermes secrets bitwarden status."""
+    """Real parser + dispatcher: bear secrets bitwarden status."""
 
     def test_status_e2e_hostile_stderr_literal(self, monkeypatch, capsys):
         import argparse as _ap

@@ -169,7 +169,7 @@ test.skipIf(process.platform === 'win32')(
 )
 
 test.skipIf(process.platform === 'win32')(
-  'the remote gate probes the checkout of the hermes executable it is given (linked worktree)',
+  'the remote gate probes the checkout of the bear executable it is given (linked worktree)',
   async () => {
     const root = mkdtempSync(path.join(os.tmpdir(), 'hermes-remote-gate-'))
     const home = path.join(root, 'home')

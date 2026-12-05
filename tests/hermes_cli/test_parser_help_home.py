@@ -2,8 +2,8 @@
 
 ``main._apply_profile_override`` builds the parser (``top_level_value_flag_sets``) before it
 re-homes the process to the sticky ``active_profile``; a help string that resolved the home through
-``get_hermes_home()`` printed ``[HERMES_HOME fallback] ... wrong profile`` on every ``hermes``
-command for users of ``hermes profile use`` (#112319, also reported in #112839).
+``get_hermes_home()`` printed ``[HERMES_HOME fallback] ... wrong profile`` on every ``bear``
+command for users of ``bear profile use`` (#112319, also reported in #112839).
 """
 
 from pathlib import Path
@@ -37,4 +37,4 @@ def test_help_text_names_the_profile_config_once_the_process_is_re_homed(sticky_
 
     monkeypatch.setenv("HERMES_HOME", str(sticky_profile_home / "profiles" / "coder"))
 
-    assert _cfg_path() == "~/.hermes/profiles/coder/config.yaml"
+    assert _cfg_path() == "~/.bear/profiles/coder/config.yaml"

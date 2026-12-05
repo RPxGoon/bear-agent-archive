@@ -1,7 +1,7 @@
 """Ink's first launch waits out a cold gateway boot as long as every other client does.
 
 A cold boot on a slow host (arm64 runners, small VPSes, CPU-quota containers) can take more than
-30 s; ``hermes gateway ensure`` and the in-process clients wait 60 s for it. The TUI's bootstrap
+30 s; ``bear gateway ensure`` and the in-process clients wait 60 s for it. The TUI's bootstrap
 must too, and must still answer ``starting: deadline`` once that budget is spent, before Ink kills
 the helper (``ui-tui/src/localGatewayBootstrap.ts``, 75 s).
 """

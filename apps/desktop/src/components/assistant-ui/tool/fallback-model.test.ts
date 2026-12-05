@@ -220,16 +220,16 @@ describe('buildToolView web-search query', () => {
   it('keeps the query separate from structured search results', () => {
     const view = buildToolView(
       part({
-        args: { query: 'Hermes Agent Desktop tool calls' },
-        result: { web: [{ snippet: 'Desktop docs', title: 'Hermes docs', url: 'https://example.com/docs' }] },
+        args: { query: 'Bear Agent Desktop tool calls' },
+        result: { web: [{ snippet: 'Desktop docs', title: 'Bear docs', url: 'https://example.com/docs' }] },
         toolName: 'web_search'
       }),
       ''
     )
 
-    expect(view.searchQuery).toBe('Hermes Agent Desktop tool calls')
+    expect(view.searchQuery).toBe('Bear Agent Desktop tool calls')
     expect(view.searchHits).toEqual([
-      { snippet: 'Desktop docs', title: 'Hermes docs', url: 'https://example.com/docs' }
+      { snippet: 'Desktop docs', title: 'Bear docs', url: 'https://example.com/docs' }
     ])
   })
 })
@@ -239,7 +239,7 @@ describe('buildToolView browser_navigate title', () => {
     const view = buildToolView(
       part({
         toolName: 'browser_navigate',
-        args: { url: 'https://hermes-agent.nousresearch.com/docs' },
+        args: { url: 'https://github.com/RPxGoon/bear-agent/tree/main/website/docs' },
         result: { success: false, error: 'Command timed out after 60 seconds' }
       }),
       ''
@@ -253,8 +253,8 @@ describe('buildToolView browser_navigate title', () => {
     const view = buildToolView(
       part({
         toolName: 'browser_navigate',
-        args: { url: 'https://hermes-agent.nousresearch.com/docs' },
-        result: { success: true, url: 'https://hermes-agent.nousresearch.com/docs', title: 'Docs' }
+        args: { url: 'https://github.com/RPxGoon/bear-agent/tree/main/website/docs' },
+        result: { success: true, url: 'https://github.com/RPxGoon/bear-agent/tree/main/website/docs', title: 'Docs' }
       }),
       ''
     )
@@ -463,7 +463,7 @@ describe('buildToolView title actions', () => {
     // prepends ("Running grep …") otherwise renders as "Running Running grep …".
     const view = buildToolView(
       part({
-        args: { context: 'Running grep -rn -i "bedrock" ~/.hermes/' },
+        args: { context: 'Running grep -rn -i "bedrock" ~/.bear/' },
         result: undefined,
         toolName: 'terminal'
       }),
@@ -471,11 +471,11 @@ describe('buildToolView title actions', () => {
     )
 
     expect(view.title.startsWith('Running Running')).toBe(false)
-    expect(view.title).toBe('Running grep -rn -i "bedrock" ~/.hermes/')
+    expect(view.title).toBe('Running grep -rn -i "bedrock" ~/.bear/')
     expect(view.titleAction).toEqual({
       prefix: '',
       text: 'Running',
-      suffix: ' grep -rn -i "bedrock" ~/.hermes/'
+      suffix: ' grep -rn -i "bedrock" ~/.bear/'
     })
   })
 

@@ -1,4 +1,4 @@
-"""``hermes dashboard password`` removing the overriding ``HERMES_DASHBOARD_BASIC_AUTH_*`` lines from a ``.env``
+"""``bear dashboard password`` removing the overriding ``HERMES_DASHBOARD_BASIC_AUTH_*`` lines from a ``.env``
 that holds a quoted value over several lines (a PEM key). The loader (python-dotenv) reads such a value whole,
 so only whole assignments, as it reads them, are removed: a look-alike line inside another value stays, a
 multi-line password goes with all its lines, and every other byte and the file's mode stay as they were. A

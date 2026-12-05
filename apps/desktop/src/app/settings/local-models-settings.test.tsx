@@ -51,7 +51,7 @@ vi.mock('@/hermes', () => ({
   sideloadLocalModel: vi.fn()
 }))
 
-import * as hermes from '@/hermes'
+import * as bear from '@/hermes'
 
 const mocked = vi.mocked(hermes)
 

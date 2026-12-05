@@ -35,7 +35,7 @@ def service_launcher_scope(*, system: bool = False, run_as_user: str | None = No
 
 
 def launcher_activation_failure(root: Path) -> str | None:
-    """Why a service launcher published for *root* would exit before Hermes runs, else ``None``.
+    """Why a service launcher published for *root* would exit before Bear runs, else ``None``.
 
     Mirrors ``installation_command`` (which command the definition runs) and
     ``activate_dependencies`` (what that command needs), under the service's HERMES_HOME.
@@ -94,6 +94,6 @@ def refuse_unbootable_launcher_write(definition: str, kind: str, *, system: bool
     print(f"✗ Not writing the gateway {kind}: its launcher {root / '.hermes' / 'bin' / 'hermes'} "
           f"would exit at start ({reason}).")
     print("  The installed service definition, if any, is left unchanged.")
-    print("  Run `hermes pm repair` for this install, or rerun this command with the install's own "
-          "`hermes` (the one your service already runs), then retry.")
+    print("  Run `bear pm repair` for this install, or rerun this command with the install's own "
+          "`bear` (the one your service already runs), then retry.")
     return True

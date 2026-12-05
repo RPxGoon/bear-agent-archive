@@ -1,4 +1,4 @@
-"""Tests for `hermes secrets bitwarden sync` honouring `override_existing`.
+"""Tests for `bear secrets bitwarden sync` honouring `override_existing`.
 
 `--apply` must apply the configured policy, not force an override: a var the
 dry-run reported as "skip (already set)" must still be set-valued after
@@ -88,7 +88,7 @@ def test_preserve_existing_wins_over_the_default_override_in_preview_and_apply(s
 @pytest.mark.parametrize("kept_by", ["preserve_existing", "override_existing"])
 @pytest.mark.parametrize("apply", [False, True])
 def test_onepassword_sync_honours_preserve_existing_in_preview_and_apply(monkeypatch, apply, kept_by):
-    """The same startup rule binds ``hermes secrets onepassword sync``: a kept name is neither
+    """The same startup rule binds ``bear secrets onepassword sync``: a kept name is neither
     advertised as an override nor replaced, and neither the preview nor --apply resolves it,
     so a missing ``op`` fails neither."""
     from agent.secret_sources import onepassword as op_src

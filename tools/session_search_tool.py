@@ -57,7 +57,7 @@ _SCROLL_TOOL_ROW_MAX, _SCROLL_TEXT_MAX = 1500, 8000
 _TOOL_ARGS_PREVIEW, _ANCHOR_TOOL_ARGS_MAX = 200, 2000
 # Asked for "the resume command" in 7 of 81 recall requests; agents then queried state.db for the
 # compression children because nothing said a resume follows the lineage (resolve_resume_target).
-_RESUME_HINT = ("To resume one: `hermes --resume <session_id>`; it opens the latest continuation, "
+_RESUME_HINT = ("To resume one: `bear --resume <session_id>`; it opens the latest continuation, "
                 "so any session_id from its lineage works.")
 # FTS rows scanned before dedup-by-lineage — well above the distinct sessions a query
 # returns, so interactive matches buried under cron hits survive the demotion pass.
@@ -1041,7 +1041,7 @@ def check_session_search_requirements() -> bool:
 SESSION_SEARCH_SCHEMA = {
     "name": "session_search",
     "description": (
-        "Search or read past Hermes conversations (FTS5), or scroll inside one. Five shapes, picked by args: `query` = discovery "
+        "Search or read past Bear conversations (FTS5), or scroll inside one. Five shapes, picked by args: `query` = discovery "
         "(top-N matching sessions, top result fully hydrated); `session_id` + "
         "`around_message_id` = scroll (window of messages around an anchor); "
         "`query` + `session_id` = search inside that session's compression lineage (matching messages, "
@@ -1166,7 +1166,7 @@ SESSION_SEARCH_SCHEMA = {
             "profile": {
                 "type": "string",
                 "description": (
-                    "Optional. Read sessions from another Hermes profile's database "
+                    "Optional. Read sessions from another Bear profile's database "
                     "(read-only). Use when resolving an `@session:<profile>/<id>` link: "
                     "pass the profile segment here with session_id as the id segment. "
                     "Omit to use the current profile."

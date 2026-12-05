@@ -361,7 +361,7 @@ class TestSendMessageTool:
 
     def test_missing_media_is_reported_to_the_caller_and_hermes_send_exits_nonzero(self, tmp_path, monkeypatch):
         """#115908: a MEDIA path that does not exist on the host was dropped with only a host-side
-        warning while ``hermes send`` printed success:true and exited 0. The surviving attachment is
+        warning while ``bear send`` printed success:true and exited 0. The surviving attachment is
         still sent; the payload names the drop and the CLI exit code follows it."""
         from hermes_cli.send_cmd import _emit_result
 
@@ -529,7 +529,7 @@ class TestSendToPlatformChunking:
     def test_signal_long_message_is_chunked(self, monkeypatch):
         """Standalone Signal sends split at the adapter's 8000-char limit.
 
-        The standalone path (hermes send / cron / MCP) speaks raw JSON-RPC via
+        The standalone path (bear send / cron / MCP) speaks raw JSON-RPC via
         _send_signal and bypasses SignalAdapter.send(), so the shared
         truncate_message() pass in _send_to_platform must know Signal's limit
         (regression for #67279 / #57929 — long sends were rejected whole).
@@ -1494,8 +1494,8 @@ class _FakePlatform:
 class TestSendViaAdapterStandaloneFallback:
     """Coverage for the out-of-process plugin-platform send path.
 
-    When the gateway runner is not in this process (e.g. ``hermes cron``
-    runs separately from ``hermes gateway``), ``_send_via_adapter`` should
+    When the gateway runner is not in this process (e.g. ``bear cron``
+    runs separately from ``bear gateway``), ``_send_via_adapter`` should
     fall through to the plugin's ``standalone_sender_fn`` registered on
     its ``PlatformEntry``.  Without the hook, the existing error string
     is returned (with a more helpful tail).
@@ -1644,7 +1644,7 @@ class TestSendTelegramThreadNotFoundRetry:
 
 def test_not_configured_error_names_resolved_home_and_consulted_sources(tmp_path, monkeypatch):
     """The 'not configured' error names the files this process actually read (resolved home, not a
-    hardcoded ``~/.hermes``) and what each source held, so a Windows/profile home user can fix the right file."""
+    hardcoded ``~/.bear``) and what each source held, so a Windows/profile home user can fix the right file."""
     from gateway.config import GatewayConfig
     from gateway.outbound.send import _resolve_platform_config
 
@@ -1657,7 +1657,7 @@ def test_not_configured_error_names_resolved_home_and_consulted_sources(tmp_path
 
     _, _, _, err = _resolve_platform_config("discord", GatewayConfig())
 
-    assert "~/.hermes" not in err
+    assert "~/.bear" not in err
     assert str(home / ".env") in err
     assert str(home / "config.yaml") in err
 

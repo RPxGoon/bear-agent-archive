@@ -1,7 +1,7 @@
 """Group chat counts in the opt-in daily install snapshot (``hermes.install.snapshot``).
 
 * A gateway keeps the group chats it hosts in its profile's own ``state.db``, so every profile's snapshot
-  counts those; the root profile also counts standalone ones (``hermes serve``) in the root
+  counts those; the root profile also counts standalone ones (``bear serve``) in the root
   ``shared-state.db`` that were not yet handed to a gateway. Each group chat is counted once.
 * Four bucketed counts, nothing else: group chats that exist (not disbanded), ones with a message posted in
   the last 7 days, ones created in the last 7 days, and ones with a member on another gateway.
@@ -109,7 +109,7 @@ GATEWAY_COUNTS = {
 
 
 def _seed_standalone_store(path: Path) -> None:
-    """Standalone (``hermes serve``) group chats: two still its own, one already handed to the gateway."""
+    """Standalone (``bear serve``) group chats: two still its own, one already handed to the gateway."""
     hosted_rooms._connect(path).close()
     with contextlib.closing(sqlite3.connect(path)) as conn, conn:
         _room(conn, "standalone-new", created_days_ago=2)

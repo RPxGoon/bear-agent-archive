@@ -26,7 +26,7 @@ def _no_claimed_token(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def _stock_hermes_root(monkeypatch):
-    """The profiles live under ~/.hermes (no custom root): the tests' HERMES_HOME is a temp dir."""
+    """The profiles live under ~/.bear (no custom root): the tests' HERMES_HOME is a temp dir."""
     from pathlib import Path
 
     import hermes_constants
@@ -504,7 +504,7 @@ def test_a_data_dir_suffix_root_reports_nothing(monkeypatch):
     pr = _resume_env(monkeypatch)
     monkeypatch.setattr(hermes_constants, "get_default_hermes_root", lambda: Path.home() / ".hermes-canary")
     monkeypatch.setenv("HERMES_DATA_DIR_SUFFIX", "-canary")
-    assert pr.resume_argv("sess-1", "cli") is None  # a fresh -p default opens ~/.hermes, not ~/.hermes-canary
+    assert pr.resume_argv("sess-1", "cli") is None  # a fresh -p default opens ~/.bear, not ~/.hermes-canary
 
 
 def test_reporter_resolves_a_callable_target_under_its_lock(monkeypatch):
@@ -539,7 +539,7 @@ def test_a_custom_hermes_root_reports_nothing(monkeypatch, tmp_path):
 
     pr = _resume_env(monkeypatch)
     monkeypatch.setattr(hermes_constants, "get_default_hermes_root", lambda: tmp_path)  # Docker's /opt/data
-    assert pr.resume_argv("sess-1", "cli") is None  # its -p default would mean ~/.hermes in a fresh env
+    assert pr.resume_argv("sess-1", "cli") is None  # its -p default would mean ~/.bear in a fresh env
 
 
 def test_gateway_chat_bypass_flags_come_from_its_args(written, monkeypatch):

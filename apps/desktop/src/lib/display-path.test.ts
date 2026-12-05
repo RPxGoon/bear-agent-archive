@@ -48,9 +48,9 @@ describe('pathLeaf', () => {
 
 describe('displayProfilePath', () => {
   it('collapses the home the profile folder lives under, wherever that is', () => {
-    expect(displayProfilePath('/srv/sandbox/home/.hermes')).toBe('~/.hermes')
-    expect(displayProfilePath('/srv/sandbox/home/.hermes/profiles/ops')).toBe('~/.hermes/profiles/ops')
-    expect(displayProfilePath('C:\\Users\\me\\.hermes')).toBe('~/.hermes')
+    expect(displayProfilePath('/srv/sandbox/home/.hermes')).toBe('~/.bear')
+    expect(displayProfilePath('/srv/sandbox/home/.hermes/profiles/ops')).toBe('~/.bear/profiles/ops')
+    expect(displayProfilePath('C:\\Users\\me\\.hermes')).toBe('~/.bear')
   })
 
   it('keeps every character of a dotted path', () => {

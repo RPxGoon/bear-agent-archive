@@ -2,12 +2,12 @@ import { BACKEND_BOOT_WAIT_TIMEOUT_MS, SOURCE_SWITCH_DIAL_TIMEOUT_MS } from '../
 
 import { GATEWAY_TICKET_PURPOSES, type GatewayEndpoint, type GatewayTicketPurpose } from './local-gateway'
 /**
- * Desktop's SSH connection to the remote host's own Hermes gateway: the host commands
- * `hermes gateway tickets --probe|--serve --json` and `hermes gateway attach [--start] --json`
+ * Desktop's SSH connection to the remote host's own Bear gateway: the host commands
+ * `bear gateway tickets --probe|--serve --json` and `bear gateway attach [--start] --json`
  * (hermes_cli/gateway_runtime_tickets.py, hermes_cli/gateway_runtime_cli.py).
  *
  * - The probe runs once per connect. Only a definite answer that the host lacks it (the command
- *   ran and exited non-zero, as an older Hermes without `tickets` does, or answered without
+ *   ran and exited non-zero, as an older Bear without `tickets` does, or answered without
  *   protocol 1 and every ticket purpose Desktop mints) gets null, and the caller keeps today's
  *   private `serve --isolated` path. A probe that ends without an answer is retried, then fails
  *   the connect: it never selects the private serve.
@@ -34,7 +34,7 @@ export const GATEWAY_TICKETS_PROTOCOL = 1
 /** What Desktop needs from `tickets --serve`: every purpose it mints (REST grants, the profile
  *  create/rename/delete grants and the host-scoped socket ticket), from the one list. */
 export const REQUIRED_TICKET_PURPOSES = GATEWAY_TICKET_PURPOSES
-// Probe budget. The first `hermes` call after an update prepares the install and has been seen to
+// Probe budget. The first `bear` call after an update prepares the install and has been seen to
 // take about 50-60 s, so one attempt gets 75 s. Every attempt shares the connect deadline below.
 export const PROBE_TIMEOUT_MS = 75_000
 export const PROBE_ATTEMPTS = 2
@@ -61,7 +61,7 @@ export function probeAttemptBoundMs(timeoutMs: number): number {
   return timeoutMs + PROBE_LOCAL_MARGIN_MS
 }
 
-/** `attach --start` may prepare Hermes after an update before its gateway answers. */
+/** `attach --start` may prepare Bear after an update before its gateway answers. */
 export const ATTACH_TIMEOUT_MS = 90_000
 /** The remote `--timeout` is the local bound less this, so the verdict arrives before it. */
 const ATTACH_REMOTE_MARGIN_MS = 15_000
@@ -73,7 +73,7 @@ export const ATTACH_FOLLOW_UP_RESERVE_MS = 35_000
 const EXIT_MARKER = '__HERMES_DESKTOP_EXIT='
 
 export const SERVICE_SESSION_NOT_RUNNING =
-  "Hermes gateway is not running on that machine. Start Hermes from a normal (non-administrator) window on that machine's desktop."
+  "Bear gateway is not running on that machine. Start Bear from a normal (non-administrator) window on that machine's desktop."
 
 export interface GatewayTicketsProbe {
   protocol: number
@@ -86,7 +86,7 @@ export interface SshGatewayExec {
   openLines(command: string): RemoteLineStream
 }
 
-/** The remote `hermes` argv prefix, already shell-safe (`expandRemotePath` output). */
+/** The remote `bear` argv prefix, already shell-safe (`expandRemotePath` output). */
 export type RemoteHermesCommand = string
 
 function lastJsonLine(stdout: string): any {
@@ -134,7 +134,7 @@ function profileArgs(profile: string): string {
 
   // Leaving `--profile` off would also follow the saved active_profile: refuse a name that is not one.
   if (!pinned) {
-    throw attachError(`The remote Hermes profile '${String(profile).trim()}' is not a valid profile name. Select an existing remote profile.`, 'gateway-attach-refused')
+    throw attachError(`The remote Bear profile '${String(profile).trim()}' is not a valid profile name. Select an existing remote profile.`, 'gateway-attach-refused')
   }
 
   // backendProfileArg only passes a profile slug, so it needs no quoting.
@@ -187,8 +187,8 @@ export function probeCommand(hermes: RemoteHermesCommand, timeoutMs = PROBE_TIME
 }
 
 /**
- * `hermes gateway tickets --probe --json`: the probe for a usable host, null for a host whose
- * Hermes definitely lacks it. A run that ends without an answer (timeout, dropped transport,
+ * `bear gateway tickets --probe --json`: the probe for a usable host, null for a host whose
+ * Bear definitely lacks it. A run that ends without an answer (timeout, dropped transport,
  * killed CLI) is retried; if every attempt is indeterminate this throws
  * `gateway-probe-indeterminate`, so a slow host never gets a private serve beside its gateway.
  */
@@ -240,7 +240,7 @@ export async function probeSshGateway(
   }
 
   throw attachError(
-    `Could not tell whether Hermes on this host can attach Desktop to its gateway (${reason}). ` +
+    `Could not tell whether Bear on this host can attach Desktop to its gateway (${reason}). ` +
       'Desktop did not start a private session instead. Check the SSH connection and retry.',
     'gateway-probe-indeterminate'
   )
@@ -304,7 +304,7 @@ function attachable(payload: any): boolean {
 }
 
 /**
- * `hermes gateway attach [--start] --json`. Resolves the endpoint it attached to; rejects with the
+ * `bear gateway attach [--start] --json`. Resolves the endpoint it attached to; rejects with the
  * gateway's own message. `kind`: `gateway-not-running` (service session, nothing running),
  * `gateway-attach-retry` (still starting, going away, command could not finish: try again as a lost
  * connection), `gateway-attach-refused` (any other refusal: shown as is).
@@ -320,14 +320,14 @@ export async function attachSshGateway(
   try {
     stdout = await ssh.exec(command, { timeoutMs })
   } catch (cause: any) {
-    throw attachError(`Could not run hermes gateway attach: ${cause?.message || cause}`, 'gateway-attach-retry', { cause })
+    throw attachError(`Could not run bear gateway attach: ${cause?.message || cause}`, 'gateway-attach-retry', { cause })
   }
 
   const code = Number(/__HERMES_DESKTOP_EXIT=(\d+)/.exec(stdout)?.[1] ?? NaN)
   const payload = lastJsonLine(stdout.replace(/__HERMES_DESKTOP_EXIT=\d+/, ''))
 
   if (!payload) {
-    throw attachError(`hermes gateway attach gave no answer (exit ${Number.isNaN(code) ? 'unknown' : code}).`, 'gateway-attach-retry')
+    throw attachError(`bear gateway attach gave no answer (exit ${Number.isNaN(code) ? 'unknown' : code}).`, 'gateway-attach-retry')
   }
 
   if (code === 0 && attachable(payload) && payload.endpoint) {
@@ -464,7 +464,7 @@ export async function connectSshGateway(deps: ConnectSshGatewayDeps): Promise<nu
     deps.probe === undefined ? await probeSshGateway(deps.ssh, deps.hermes, { assertCurrent: deps.assertCurrent, deadlineAt, now }) : deps.probe
 
   if (!probe) {
-    log('host has no usable hermes gateway tickets; keeping the private serve path')
+    log('host has no usable bear gateway tickets; keeping the private serve path')
 
     return null
   }
@@ -480,7 +480,7 @@ export async function connectSshGateway(deps: ConnectSshGatewayDeps): Promise<nu
   const attachTimeoutMs = Math.min(deps.attachTimeoutMs ?? ATTACH_TIMEOUT_MS, deadlineAt - now() - ATTACH_FOLLOW_UP_RESERVE_MS)
 
   if (attachTimeoutMs < ATTACH_MIN_MS) {
-    throw attachError('Hermes on this host took too long to answer before Desktop could attach. Retry the connection.', 'gateway-attach-retry')
+    throw attachError('Bear on this host took too long to answer before Desktop could attach. Retry the connection.', 'gateway-attach-retry')
   }
 
   const { endpoint } = await attachSshGateway(deps.ssh, deps.hermes, { profile: deps.profile, start, timeoutMs: attachTimeoutMs })
@@ -529,7 +529,7 @@ export interface PosixSshGatewayResult {
 }
 
 /**
- * The gateway path of a Linux/macOS SSH connect: the same update-marker gate and `hermes` lookup
+ * The gateway path of a Linux/macOS SSH connect: the same update-marker gate and `bear` lookup
  * as the private serve path, then `connectSshGateway`. Null: keep the private serve path.
  */
 export async function connectPosixSshGateway(

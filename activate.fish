@@ -1,10 +1,10 @@
-# venv-style activation of the Hermes dev environment for fish.
+# venv-style activation of the Bear dev environment for fish.
 #
 #   source ./activate.fish
 #
 # The fish counterpart of ./activate: applies the composed pm env to the
 # CURRENT shell, with save/restore (`deactivate` undoes exactly what activation
-# changed), makes `hermes` a function for this checkout, and prefixes the prompt
+# changed), makes `bear` a function for this checkout, and prefixes the prompt
 # with the worktree name. Scripts and other processes run under
 # `scripts/run-in-hermes-env` instead.
 #
@@ -50,7 +50,7 @@ for name in $__hermes_keys
 end
 string join \n -- $composed | source
 
-# This checkout, not whichever `hermes` PATH finds. A function beats PATH.
+# This checkout, not whichever `bear` PATH finds. A function beats PATH.
 set -g __hermes_worktree $repo
 # The branch names the worktree. A checkout cannot share a branch with another.
 set -g __hermes_worktree_name (git -C $repo rev-parse --abbrev-ref HEAD 2>/dev/null)

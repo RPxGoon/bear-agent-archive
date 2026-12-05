@@ -1,6 +1,6 @@
-"""A backend migration's ``backend_migration.json`` keeps a retired old backend down across ``hermes update``.
+"""A backend migration's ``backend_migration.json`` keeps a retired old backend down across ``bear update``.
 
-``hermes update``'s managed-dashboard step started an inactive ``hermes-dashboard.service`` whose unit
+``bear update``'s managed-dashboard step started an inactive ``hermes-dashboard.service`` whose unit
 file reads ``static`` (no ``[Install]`` section, so ``systemctl disable`` leaves it ``static``): after a
 migration stopped it, the next update brought it back beside the gateway. With the migration's
 ``backend_migration.json`` in a retiring state the step leaves a stopped unit stopped. That test answers

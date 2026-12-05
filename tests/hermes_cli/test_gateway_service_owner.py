@@ -1,8 +1,8 @@
 """Gateway service-definition writes belong to the home the definition pins.
 
 Every gateway boot refreshes "its" unit, and a scratch/E2E process whose service name resolves to the
-real install's unit (a fake HERMES_HOME under ~/.hermes/cache/scratch takes the bare name, and
-``<root>/profiles/x`` collides with ``~/.hermes/profiles/x``) rewrote that unit to point at the scratch
+real install's unit (a fake HERMES_HOME under ~/.bear/cache/scratch takes the bare name, and
+``<root>/profiles/x`` collides with ``~/.bear/profiles/x``) rewrote that unit to point at the scratch
 home. The real gateway then crash-looped on its next restart.
 """
 

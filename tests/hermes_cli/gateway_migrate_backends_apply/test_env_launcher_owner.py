@@ -1,7 +1,7 @@
 """A stopped systemd unit whose ExecStart starts the backend through ``env`` (``/usr/bin/env HERMES_HOME=/srv/other
-hermes dashboard``): ``env``'s pairs come after systemd's ``Environment=``, so that unit may serve another home.
+bear dashboard``): ``env``'s pairs come after systemd's ``Environment=``, so that unit may serve another home.
 ``systemctl show`` joins the arguments with spaces and systemd expands ``$`` in them when it runs the command, so
-the planner's ownership check (shared with ``hermes update``'s old-backend notice) does not try to read the
+the planner's ownership check (shared with ``bear update``'s old-backend notice) does not try to read the
 values on that line. A home variable set or unset there, or an option that changes the environment as a whole,
 makes the owner unknown: the dry run refuses rather than claim the unit. A line that sets only other variables
 leaves the home to the unit's environment, as on main. Follow-up to #157403 and #157484.
@@ -63,7 +63,7 @@ class StoppedUserUnitHost(FakeHost):
 
 
 def _owner_blocker(out):
-    (blocker,) = [b for b in out["plan"]["blockers"] if b.startswith("Cannot tell which Hermes home")]
+    (blocker,) = [b for b in out["plan"]["blockers"] if b.startswith("Cannot tell which Bear home")]
     return blocker
 
 

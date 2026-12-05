@@ -125,7 +125,7 @@ def test_cmd_status_memory_tool_gate_enabled(capsys, monkeypatch):
 
 
 def _setup_pressing_enter(tmp_path, monkeypatch, memory_cfg: dict) -> dict:
-    """Run ``hermes memory setup`` against a real config.yaml, accepting the picker's cursor.
+    """Run ``bear memory setup`` against a real config.yaml, accepting the picker's cursor.
 
     While the picker is open another writer saves an unrelated key; the wizard must not
     clobber it with the snapshot it read before the picker.

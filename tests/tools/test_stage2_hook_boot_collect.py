@@ -5,7 +5,7 @@ generation. The collector's usual one-day grace kept every generation built in t
 volume that a day of plugin installs filled stayed full across restarts. A generation a live process
 still leases (a ``docker exec`` racing boot) is kept, as always.
 
-Runs the checked-in stage2 block with only ``s6-setuidgid`` stubbed (it drops to the ``hermes`` user
+Runs the checked-in stage2 block with only ``s6-setuidgid`` stubbed (it drops to the ``bear`` user
 in the image).
 """
 

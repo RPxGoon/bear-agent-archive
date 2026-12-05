@@ -994,7 +994,7 @@ async def test_create_cron_job_without_profile_uses_backend_own_profile(
     isolated_profiles, monkeypatch
 ):
     """A pool backend scoped to a named profile must not default creates to
-    ``~/.hermes`` when the request carries no explicit ``profile`` (the
+    ``~/.bear`` when the request carries no explicit ``profile`` (the
     Desktop app's pre-profileScoped clients sent none)."""
 
     monkeypatch.setenv(

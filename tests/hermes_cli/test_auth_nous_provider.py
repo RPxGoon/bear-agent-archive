@@ -450,7 +450,7 @@ def test_get_nous_auth_status_empty_returns_not_logged_in(tmp_path, monkeypatch)
 
 
 class TestLoginNousSkipKeepsCurrent:
-    """When a user runs `hermes model` → Nous Portal → Skip (keep current) after
+    """When a user runs `bear model` → Nous Portal → Skip (keep current) after
     a successful OAuth login, the prior provider and model MUST be preserved.
 
     Regression: previously, _update_config_for_provider was called
@@ -693,10 +693,10 @@ def test_refresh_token_reuse_detection_surfaces_actionable_message():
     """Regression for #15099.
 
     When the Nous Portal server returns ``invalid_grant`` with
-    ``error_description`` containing "reuse detected", Hermes must surface an
+    ``error_description`` containing "reuse detected", Bear must surface an
     actionable message explaining that an external process consumed the
     refresh token.  The default opaque "Refresh token reuse detected; please
-    re-authenticate" string led users to report this as a Hermes persistence
+    re-authenticate" string led users to report this as a Bear persistence
     bug when the true cause is external RT consumption (monitoring scripts,
     custom self-heal hooks).
     """
@@ -919,7 +919,7 @@ def test_shared_store_seat_belt_refuses_real_home_under_pytest(monkeypatch):
 
     Mirrors the existing ``_auth_file_path`` seat belt: forgetting to
     redirect this store in a test must fail loudly instead of silently
-    writing to the user's real ``~/.hermes/shared/`` across CI runs.
+    writing to the user's real ``~/.bear/shared/`` across CI runs.
     """
     from hermes_cli.auth import _nous_shared_store_path
 
@@ -980,7 +980,7 @@ def test_persist_nous_credentials_mirrors_to_shared_store(
     tmp_path, monkeypatch, shared_store_env,
 ):
     """persist_nous_credentials must populate BOTH per-profile auth.json
-    AND the shared store, so a future profile's `hermes auth add nous
+    AND the shared store, so a future profile's `bear auth add nous
     --type oauth` can one-tap import instead of redoing device-code.
     """
     from hermes_cli.auth import (
@@ -1287,7 +1287,7 @@ class TestDeviceCodeGrantLifetime:
     def test_cli_status_command_prints_the_deadline(self, capsys, monkeypatch):
         """End-to-end through the command the issue names.
 
-        The status dict is not the deliverable; ``hermes auth status nous`` printing the
+        The status dict is not the deliverable; ``bear auth status nous`` printing the
         deadline is. An earlier draft added the keys to a snapshot the CLI never renders, so
         the dict alone could pass while the operator still saw only "logged in".
         """
@@ -1315,4 +1315,4 @@ class TestDeviceCodeGrantLifetime:
         out = capsys.readouterr().out
         assert "grant expires:" in out
         # ...and it names the remediation, because a date alone is not actionable.
-        assert "hermes auth add nous" in out
+        assert "bear auth add nous" in out

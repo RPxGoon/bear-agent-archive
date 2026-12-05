@@ -55,7 +55,7 @@ def test_installed_entry_stays_usable_by_a_standard_user_token(pm_env):
         pytest.skip("an elevated publisher is the failure; this session is not elevated")
     _, runtime, *_ = pm_env
     runtime.mkdir(parents=True)
-    # %LOCALAPPDATA%\hermes\tools grants the user by inheritance; pytest's private basetemp does not.
+    # %LOCALAPPDATA%\bear\tools grants the user by inheritance; pytest's private basetemp does not.
     assert grant_user_access(runtime, elevated=True)
     assert standard_user_access([runtime]) == {runtime: ""}
 

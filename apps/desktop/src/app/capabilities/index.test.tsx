@@ -1184,7 +1184,7 @@ describe('CapabilitiesView plugins and tab counts', { timeout: 60_000 }, () => {
   })
 })
 
-// HADESK-336: Hermes Market keeps the tab row page-level (tabs + view toggle) and gives each tab
+// HADESK-336: Bear Market keeps the tab row page-level (tabs + view toggle) and gives each tab
 // its own tools row directly below it.
 describe('Bear Market two-row header (HADESK-336)', { timeout: 60_000 }, () => {
   const slot = (name: string) => document.querySelector<HTMLElement>(`[data-slot="${name}"]`)

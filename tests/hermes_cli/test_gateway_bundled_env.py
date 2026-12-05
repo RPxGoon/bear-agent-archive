@@ -12,7 +12,7 @@ from hermes_cli.gateway_launchd import generate_launchd_plist
 
 
 class TestBundledResourceEnvPropagation:
-    """#85357: HERMES_BUNDLED_* pointers the ``hermes`` wrapper exports must be baked into the
+    """#85357: HERMES_BUNDLED_* pointers the ``bear`` wrapper exports must be baked into the
     generated launchd/systemd units, since the supervisor starts the venv python directly (no
     wrapper) — otherwise a Homebrew/Nix gateway can't find bundled adapters ("No adapter available
     for telegram/discord/slack"). Regeneration must also carry pointers already on disk forward, so

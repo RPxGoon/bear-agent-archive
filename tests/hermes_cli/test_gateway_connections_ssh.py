@@ -1,7 +1,7 @@
 """Behaviour contracts for the gateway SSH attach path (hermes_cli/gateway_connections_ssh*.py).
 
 The remote-shell pieces are exercised by running them in a real local ``sh``/``dash`` against a
-temp ``HOME`` with a fake ``hermes`` executable, so the spawn command, lockfile publication and
+temp ``HOME`` with a fake ``bear`` executable, so the spawn command, lockfile publication and
 marker gate are proven by execution rather than by string shape.
 """
 
@@ -231,7 +231,7 @@ def test_unknown_connection_has_no_status_and_nothing_to_disconnect():
 
 def _lock(**overrides) -> dict:
     lock = {"schemaVersion": 2, "ownershipId": OID, "spawnNonce": NONCE, "pid": 4242, "port": 5555,
-            "profile": "", "hermesPath": "~/bin/hermes", "hermesHome": "~/.hermes",
+            "profile": "", "hermesPath": "~/bin/hermes", "hermesHome": "~/.bear",
             "logPath": spawn_log_path(OID, NONCE), "tokenFingerprint": fingerprint_token("t"),
             "protocolVersion": 1, "devServer": "", "startedAt": "2026-01-01T00:00:00.000Z"}
     lock.update(overrides)

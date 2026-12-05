@@ -1,6 +1,6 @@
 """Invariant: ``/pause [reason]`` and ``/pause off`` typed in the classic CLI (which the TUI's slash
 worker runs too) engage and lift the same global emergency stop as the messaging ``/pause`` and
-``hermes pause``, with the messaging reply text. On main the command was messaging-only."""
+``bear pause``, with the messaging reply text. On main the command was messaging-only."""
 from __future__ import annotations
 
 import pytest

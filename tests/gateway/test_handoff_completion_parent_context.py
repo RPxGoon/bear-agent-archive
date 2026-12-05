@@ -141,7 +141,7 @@ def _profile_home(target, marker, config):
 @pytest.mark.platforms("linux")  # the daemon is stopped with SIGINT, which raises on Windows
 def test_handed_off_completion_turn_runs_as_the_parent(tmp_path):
     root = Path(__file__).resolve().parents[2]
-    # A custom root (``<root>/profiles/<name>``, as in Docker): ``$HOME/.hermes`` is the live system.
+    # A custom root (``<root>/profiles/<name>``, as in Docker): ``$HOME/.bear`` is the live system.
     user, work, home = tmp_path / 'user', tmp_path / 'work', tmp_path / 'state'
     secondary = home / 'profiles' / 'second'
     secondary.mkdir(parents=True, mode=0o700)

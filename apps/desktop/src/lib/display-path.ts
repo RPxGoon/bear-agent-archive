@@ -139,7 +139,7 @@ export function displayPath(raw: null | string | undefined, options: DisplayPath
 }
 
 /**
- * The home directory a Hermes profile folder lives under, when its layout says so: the default
+ * The home directory a Bear profile folder lives under, when its layout says so: the default
  * profile is `<home>/.hermes`, a named one `<home>/.hermes/profiles/<name>`. The backend may be
  * another machine, so its home is read from its own paths rather than this machine's. A custom
  * `HERMES_HOME` elsewhere gives null and `displayPath` falls back to its heuristic.
@@ -150,7 +150,7 @@ export function homeOfHermesProfile(raw: null | string | undefined): null | stri
   return match ? match[1]! : null
 }
 
-/** A profile folder for display: `~/.hermes`, `~/.hermes/profiles/ops` on the machine that owns it. */
+/** A profile folder for display: `~/.bear`, `~/.bear/profiles/ops` on the machine that owns it. */
 export function displayProfilePath(raw: null | string | undefined): string {
   return displayPath(raw, { home: homeOfHermesProfile(raw) })
 }

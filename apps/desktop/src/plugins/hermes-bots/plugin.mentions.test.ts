@@ -481,7 +481,7 @@ describe('the mention middleware', () => {
 
   it('keeps a poisoned bot title inert prose', async () => {
     // Nothing here is a command line, so there is nothing to break out of —
-    // the invariant that matters is that no hermes command is ever emitted.
+    // the invariant that matters is that no bear command is ever emitted.
     const { handler } = await contributions({
       focused: 'ops',
       profiles: [
@@ -540,7 +540,7 @@ describe('the mention middleware', () => {
   })
 })
 
-describe('the local default when a real hermes profile exists', () => {
+describe('the local default when a real bear profile exists', () => {
   const RAW = ['default', 'hermes', 'researcher'].map(name => ({
     connectionId: 'local',
     connectionKind: 'local',
@@ -575,7 +575,7 @@ describe('the local default when a real hermes profile exists', () => {
     const toDefault = (await handler({ text: 'please ask @default to review' })).text
     const toHermes = (await handler({ text: 'please ask @hermes to review' })).text
 
-    // message_agent maps 'hermes' to the real hermes profile, so the default must never be handed it.
+    // message_agent maps 'hermes' to the real bear profile, so the default must never be handed it.
     expect(toDefault).toMatch(/@default = agent profile "default"/)
     expect(toDefault).not.toMatch(/message_agent target: "hermes"/)
     expect(toHermes).toMatch(/@hermes = agent profile "hermes"/)

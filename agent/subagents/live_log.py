@@ -38,7 +38,7 @@ _TIME_FMT = "%Y-%m-%d %H:%M:%S"
 
 
 def live_transcript_root(home: Optional[Path] = None) -> Path:
-    """Root directory for live transcripts (profile-safe, never ~/.hermes).
+    """Root directory for live transcripts (profile-safe, never ~/.bear).
 
     Pass ``home`` when the caller holds stable parent-owned profile state
     (e.g. the parent agent's SessionDB path). Ambient ``get_hermes_home()``
@@ -107,7 +107,7 @@ class LiveTranscriptWriter:
             d.mkdir(parents=True, exist_ok=True)
             path = d / f"task-{task_index}.log"
             path.write_text(
-                "=== Hermes subagent live transcript ===\n"
+                "=== Bear subagent live transcript ===\n"
                 f"delegation: {delegation_id}   task: {task_index}\n"
                 f"goal: {_redact(goal_line)}\n"  # header bypasses event(), so redact here too
                 f"started: {time.strftime(_TIME_FMT)}\n"

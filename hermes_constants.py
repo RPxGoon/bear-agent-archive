@@ -1,4 +1,4 @@
-"""Shared constants for Hermes Agent.
+"""Shared constants for Bear Agent.
 
 Import-safe, stdlib-only — importable from anywhere without circular-import risk.
 """
@@ -21,7 +21,7 @@ _profile_fallback_warned: bool = False
 INDICATOR_STYLES: tuple[str, ...] = ("ascii", "emoji", "kaomoji", "unicode")
 DEFAULT_INDICATOR_STYLE: str = "kaomoji"
 
-# Browser-hosted attachments are staged on the Hermes host and then read back
+# Browser-hosted attachments are staged on the Bear host and then read back
 # as a base64 data URL for the normal remote attachment RPC. Keep the upload
 # and read-back boundaries identical so a successful picker/drop can always be
 # attached afterward.
@@ -29,7 +29,7 @@ WEBAPP_ATTACHMENT_MAX_BYTES: int = 16 * 1024 * 1024
 
 
 def set_hermes_home_override(path: str | Path | None):
-    """Set a context-local Hermes home override (``None``: the process home); returns a token for
+    """Set a context-local Bear home override (``None``: the process home); returns a token for
     :func:`reset_hermes_home_override`.
 
     Deliberately does not mutate ``os.environ`` (shared by every thread in the process). The
@@ -54,7 +54,7 @@ def reset_hermes_home_override(token) -> None:
 
 
 def get_hermes_home_override() -> str | None:
-    """Return the active context-local Hermes home override, if any.
+    """Return the active context-local Bear home override, if any.
 
     Read through ``sys.modules``, not an import: this module is on the boot path (launchers,
     ``hermes_bootstrap``, ``pm``) and must work alone, including in a checkout an update left
@@ -65,12 +65,12 @@ def get_hermes_home_override() -> str | None:
 
 
 def _expand_hermes_home(path: str) -> Path:
-    """Expand environment and user-home syntax in a Hermes home path."""
+    """Expand environment and user-home syntax in a Bear home path."""
     return Path(os.path.expanduser(os.path.expandvars(path)))
 
 
 # The data folder: ``~/.bear`` (``%LOCALAPPDATA%\bear`` on Windows). Installs from before the Bear
-# rename used ``hermes``; ``migrate_legacy_home`` moves that folder and leaves a link at the old name.
+# rename used ``bear``; ``migrate_legacy_home`` moves that folder and leaves a link at the old name.
 HOME_DIR_NAME = "bear"
 LEGACY_HOME_DIR_NAME = "hermes"
 
@@ -112,7 +112,7 @@ def _link_directory(link: Path, target: Path) -> None:
 
 
 def migrate_legacy_home() -> None:
-    """Move a pre-rename ``~/.hermes`` to ``~/.bear`` once, and keep a link at the old name so
+    """Move a pre-rename ``~/.bear`` to ``~/.bear`` once, and keep a link at the old name so
     services, launchers, scripts and remote tools that still name it reach the same data.
 
     Only for the platform default: an explicit HERMES_HOME (or BEAR_HOME) is the user's choice, and a
@@ -167,7 +167,7 @@ def _hermes_root_of(native_home: Path, env_path: Path | None) -> Path:
     if env_path is None:
         return native_home
     try:
-        env_path.resolve().relative_to(native_home.resolve())  # under ~/.hermes (normal or profile mode)
+        env_path.resolve().relative_to(native_home.resolve())  # under ~/.bear (normal or profile mode)
     except ValueError:  # Docker/custom root: <root>/profiles/<name> -> <root>, else HERMES_HOME itself
         return env_path.parent.parent if env_path.parent.name == "profiles" else env_path
     return native_home
@@ -177,7 +177,7 @@ _ENV_REFERENCE = re.compile(r"%([^%]+)%|\$\{([^}]+)\}|\$([A-Za-z0-9_-]+)")
 
 
 def hermes_root_for_environment(environ: Mapping[str, str]) -> Path | None:
-    """The Hermes root that a process started with *environ* resolves, or None.
+    """The Bear root that a process started with *environ* resolves, or None.
 
     Applies the root rules of ``get_default_hermes_root`` to another process's
     environment. ``%NAME%``, ``${NAME}`` and ``$NAME`` references and a leading
@@ -208,7 +208,7 @@ def hermes_root_for_environment(environ: Mapping[str, str]) -> Path | None:
 
 
 def sudo_invoker_default_home() -> Path | None:
-    """The invoking user's native ``~/.hermes`` when this process is root under ``sudo``, else None.
+    """The invoking user's native ``~/.bear`` when this process is root under ``sudo``, else None.
 
     sudo strips HERMES_HOME and sets HOME=/root, so the process's own default is root's; the profile
     store and the system service being operated on belong to SUDO_USER.
@@ -259,7 +259,7 @@ def _warn_profile_fallback_once() -> None:
 
 
 def get_hermes_home() -> Path:
-    """Hermes home: context-local override → ``HERMES_HOME`` env var → platform default."""
+    """Bear home: context-local override → ``HERMES_HOME`` env var → platform default."""
     override = get_hermes_home_override()
     if override:
         return Path(override)  # Bound profile directories are literal; expand at the input boundary.
@@ -277,7 +277,7 @@ _HOME_KEY_CACHE: dict[str, str] = {}
 
 
 def hermes_home_key(path: str | Path | None = None) -> str:
-    """Stable registry key for a Hermes home/profile dir.
+    """Stable registry key for a Bear home/profile dir.
 
     ``strict=False`` so profiles whose directories don't exist yet still get a key.
 
@@ -308,7 +308,7 @@ def reset_hermes_home_key_cache() -> None:
 
 
 def get_process_hermes_home() -> Path:
-    """Hermes home of the running process, ignoring task overrides.
+    """Bear home of the running process, ignoring task overrides.
 
     For process-level assets (theme YAML, dashboard plugin manifests) that must stay visible while a
     request is scoped to another profile (e.g. embedded ``/chat`` under ``--open-profile``). Follows
@@ -327,7 +327,7 @@ def pin_process_hermes_home(path: str | Path | None) -> None:
     """Pin the home this process serves as its own profile, for "is this task routed?" decisions.
 
     An embedding host that serves several profiles and mirrors the active turn's profile into
-    ``os.environ["HERMES_HOME"]`` for legacy readers (Hermes WebUI) otherwise makes every turn's own
+    ``os.environ["HERMES_HOME"]`` for legacy readers (Bear WebUI) otherwise makes every turn's own
     profile look like the launch profile: ``agent.secret_scope.serves_routed_profile()`` turns
     False and that turn's MCP connections fall back to bare, cross-profile names; the sibling
     launch-home checks (``secret_scope._is_process_home``, ``terminal_backends.local._is_routed_home``,
@@ -352,9 +352,9 @@ def get_routing_process_hermes_home() -> Path:
     return _expand_hermes_home(pinned) if pinned else get_process_hermes_home()
 
 
-# Hermes-managed runtime downloads at the root of a home (GGUF models, llama.cpp runtimes,
+# Bear-managed runtime downloads at the root of a home (GGUF models, llama.cpp runtimes,
 # managed Node): re-downloadable on demand and routinely tens to hundreds of GB. Shared by
-# ``hermes backup`` (excludes them) and ``profile create --clone-all`` (skips them from the
+# ``bear backup`` (excludes them) and ``profile create --clone-all`` (skips them from the
 # default profile) so the two lists cannot drift apart.
 LOCAL_RUNTIME_ROOT_DIRS: frozenset[str] = frozenset({"models", "runtimes", "node"})
 
@@ -383,14 +383,14 @@ def get_default_hermes_root(*, home: str | Path | None = None) -> Path:
 
 # Tombstone lives beside the profile dir (not inside) so a stale mkdir or rmtree cannot erase it.
 _DELETED_PROFILES_DIR = ".deleted"
-# Files marking a real Hermes home; arbitrary dirs with a ``profiles`` segment lack them.
+# Files marking a real Bear home; arbitrary dirs with a ``profiles`` segment lack them.
 _HERMES_HOME_MARKERS = ("config.yaml", ".env", "state.db")
 
 
 def _is_hermes_profiles_root(profiles_dir: Path) -> bool:
     """True when *profiles_dir* is provably ``<hermes-home>/profiles``.
 
-    Accepts the classic ``~/.hermes`` layout, a root carrying Hermes-home marker files, a
+    Accepts the classic ``~/.bear`` layout, a root carrying Bear-home marker files, a
     ``profiles/.deleted`` tombstone dir (only ``profile delete`` creates it), or the default root.
     """
     root = profiles_dir.parent
@@ -412,7 +412,7 @@ def _is_hermes_profiles_root(profiles_dir: Path) -> bool:
 def named_profile_home(path: str | Path) -> Path | None:
     """Return ``<root>/profiles/<name>`` when *path* is that home or under it.
 
-    Requires ``<name>`` not to start with ``.`` and the ``profiles`` parent to be a real Hermes home;
+    Requires ``<name>`` not to start with ``.`` and the ``profiles`` parent to be a real Bear home;
     a default home whose path merely contains a ``profiles`` segment is not a named profile.
     """
     current = Path(path)
@@ -428,8 +428,8 @@ def named_profile_home(path: str | Path) -> Path | None:
 def profile_name_for_home(path: str | Path | None) -> str | None:
     """Return the canonical profile id owning *path*, or ``None`` when it is not a profile home.
 
-    The default home is the Hermes root itself, so its basename is an installation detail (``.hermes``
-    on POSIX and commonly ``hermes`` on Windows), not the profile id ``default``.
+    The default home is the Bear root itself, so its basename is an installation detail (``.hermes``
+    on POSIX and commonly ``bear`` on Windows), not the profile id ``default``.
     """
     if path is None or not str(path).strip():
         return None
@@ -479,7 +479,7 @@ def named_profile_has_servable_identity(profile_home: str | Path) -> bool:
     """Stricter than :func:`named_profile_has_identity`: is this dir a profile a host should change
     its own posture for?
 
-    An EMPTY ``.env`` is all a crashed ``hermes profile create`` leaves behind, and it is enough for
+    An EMPTY ``.env`` is all a crashed ``bear profile create`` leaves behind, and it is enough for
     ``named_profile_has_identity``. Listing such a shell is harmless; counting it as a second tenant
     is not — it flips the whole host's credential reads fail-closed at the next boot. Every other
     marker, and a non-empty or symlinked ``.env``, still counts.
@@ -607,7 +607,7 @@ def get_bundled_skills_dir(default: Path | None = None) -> Path:
 
 
 def get_hermes_dir(new_subpath: str, old_name: str, *, home: Path | None = None) -> Path:
-    """Resolve a Hermes subdirectory, honouring a populated legacy ``<old_name>/`` (no migration).
+    """Resolve a Bear subdirectory, honouring a populated legacy ``<old_name>/`` (no migration).
 
     An empty legacy dir does NOT count (install scaffolds, manual mkdir) so it cannot shadow the new path.
 
@@ -653,7 +653,7 @@ def _run_version_probe(argv: list[str], **kwargs):
 
 
 def _version_probe_ok(path: str) -> bool:
-    """True when ``<path> --version`` exits 0 under the Hermes-managed Node PATH."""
+    """True when ``<path> --version`` exits 0 under the Bear-managed Node PATH."""
     result = _run_version_probe([path, "--version"], env=with_hermes_node_path())
     return result is not None and result.returncode == 0
 
@@ -757,14 +757,14 @@ def _legacy_path_has_content(path: Path) -> bool:
 
 
 def display_hermes_home(home: Path | None = None) -> str:
-    """User-facing ``~/`` display string for HERMES_HOME (``~/.hermes/profiles/coder``).
+    """User-facing ``~/`` display string for HERMES_HOME (``~/.bear/profiles/coder``).
 
     ``home`` overrides the lookup for callers that run before the CLI has applied the sticky
     ``active_profile`` (``get_hermes_home()`` would emit the wrong-profile fallback warning there).
     """
     if home is None:
         home = get_hermes_home()
-    try:  # as_posix(): str() on Windows yields chimeras like ~/AppData\Local\hermes/skills/
+    try:  # as_posix(): str() on Windows yields chimeras like ~/AppData\Local\bear/skills/
         return "~/" + home.relative_to(Path.home()).as_posix()
     except ValueError:
         return str(home)
@@ -772,7 +772,7 @@ def display_hermes_home(home: Path | None = None) -> str:
 
 def profile_cli_selector() -> str:
     """``-p <name> `` (trailing space) pinning copy-pasteable ``hermes ...`` guidance to the
-    active profile: a bare ``hermes`` follows the sticky ``active_profile`` file, which can name a
+    active profile: a bare ``bear`` follows the sticky ``active_profile`` file, which can name a
     different database than the one that failed (#105887). A named profile gets ``-p <name> ``;
     the root home (``default``, including a custom HERMES_HOME root) gets ``-p default `` only
     while another profile is sticky, else ``""``. A home outside any root's profile tree gets
@@ -801,7 +801,7 @@ def secure_parent_dir(path: Path) -> None:
         logging.getLogger(__name__).warning(
             "Not restricting permissions on %s: it is inside the "
             "hermes-agent install directory (%s). Credential files are "
-            "normally stored under the hermes home directory instead.", parent, _INSTALL_ROOT,
+            "normally stored under the bear home directory instead.", parent, _INSTALL_ROOT,
         )
         return
     with contextlib.suppress(OSError):
@@ -855,7 +855,7 @@ def _iter_real_home_candidates(env: dict[str, str] | None = None) -> list[str]:
 
 
 def get_real_home(env: dict[str, str] | None = None) -> str:
-    """The OS user's real home, avoiding the Hermes profile HOME.
+    """The OS user's real home, avoiding the Bear profile HOME.
 
     ``HOME`` belongs to the OS account and external CLIs keeping credentials under ``~``; a parent
     already running with ``HOME={HERMES_HOME}/home`` is repaired back when possible.
@@ -920,7 +920,7 @@ def get_subprocess_home(env: dict[str, str] | None = None) -> str | None:
 
 
 def apply_subprocess_home_env(env: MutableMapping[str, str]) -> None:
-    """Apply Hermes' subprocess HOME contract to *env* in-place: ``HOME``/``HERMES_REAL_HOME``
+    """Apply Bear's subprocess HOME contract to *env* in-place: ``HOME``/``HERMES_REAL_HOME``
     per the home mode, and the temp vars re-pointed at ``env["HERMES_HOME"]``'s scratch dir."""
     real_home = get_real_home(env)
     if real_home:
@@ -931,9 +931,9 @@ def apply_subprocess_home_env(env: MutableMapping[str, str]) -> None:
     apply_scratch_tmp_env(env)
 
 
-# --- Scratch dir: Hermes' own temp space, never the system /tmp ---
+# --- Scratch dir: Bear's own temp space, never the system /tmp ---
 # System temp is tmpfs on most Linux distros and containers, so browser profiles, PTY probes,
-# download spools and every ``tempfile.mkdtemp()`` a Hermes-launched script performs eat RAM
+# download spools and every ``tempfile.mkdtemp()`` a Bear-launched script performs eat RAM
 # and vanish on reboot. ``HERMES_HOME/cache/scratch`` is real storage with an IDLE retention:
 # an entry lives while anything inside it is still being written and goes 24h after the last
 # write anywhere in its subtree. A fixed age was wrong both ways — a directory's own mtime only
@@ -975,10 +975,10 @@ def socket_safe_tmpdir() -> str:
 
 # ---- Launch-only env vars ----
 # Only the real launch environment (service unit ``Environment=``, container image, operator
-# export) may set these. Every Hermes user-writable layer skips them, so a user ``.env`` or a
+# export) may set these. Every Bear user-writable layer skips them, so a user ``.env`` or a
 # user-configured secret source cannot repoint a deployment bootstrap value. ``HERMES_MANAGED_DIR``
 # would void administrator policy at a directory the user controls (#135200); ``HERMES_HOME``
-# moves identity, policy and plugin scope wholesale — one write to ``~/.hermes/.env`` would
+# moves identity, policy and plugin scope wholesale — one write to ``~/.bear/.env`` would
 # otherwise relocate SOUL.md, config.yaml, plugins, skills and cron on the next start (#144685).
 # ``GATEWAY_STATUS_REPORT_URL`` turns on gateway status reports to a URL the hosting deployment
 # chose (``gateway/status_report``): the launch stamp is its opt-in, so no user-writable layer may
@@ -1011,7 +1011,7 @@ _LEGACY_MANAGED_SYSTEM = "nixos"
 # detection instead of blocking config writes.
 _IGNORED_MANAGED_VALUES = frozenset({"brew", "homebrew"})
 # Explicit opt-out (``HERMES_MANAGED=false``): without this a bool-shaped value became a package
-# manager literally named "false" and is_managed() blocked `hermes update` (#12864).
+# manager literally named "false" and is_managed() blocked `bear update` (#12864).
 _MANAGED_FALSE_VALUES = frozenset({"false", "0", "no", "off"})
 
 
@@ -1056,7 +1056,7 @@ def _resolve_hermes_uid_gid() -> tuple[int | None, int | None]:
     The entrypoint chowns HERMES_HOME once, but subdirs created at runtime (``profiles/<name>/``)
     need the same chown or they land root:root and block later uid-mapped workers.
 
-    Docker containers running Hermes commonly set these to map the in-container user to a host user so
+    Docker containers running Bear commonly set these to map the in-container user to a host user so
     volume-mounted state files end up with the right ownership. See #34107.
     """
     if sys.platform == "win32":
@@ -1088,7 +1088,7 @@ def _chown_to_hermes_uid(path) -> None:
 
 
 def apply_secure_dir_policy(path, *, home: str | Path | None = None) -> None:
-    """Apply the canonical Hermes home-directory permission policy to *path*.
+    """Apply the canonical Bear home-directory permission policy to *path*.
 
     Owner-only ``0700`` by default, but the operator's explicit and managed sharing choices
     win (#117347): managed installs are left exactly as the package manager / activation
@@ -1155,9 +1155,9 @@ def ensure_private_store(path: str | Path, *, home: str | Path | None = None) ->
 
 
 def get_scratch_dir(home: str | Path | None = None, *, prune: bool = True) -> Path:
-    """``<home>/cache/scratch`` (created, owner-only); *home* defaults to the active Hermes home.
+    """``<home>/cache/scratch`` (created, owner-only); *home* defaults to the active Bear home.
 
-    Every Hermes process and child gets ``TMPDIR``/``TMP``/``TEMP`` pointed here at boot (see
+    Every Bear process and child gets ``TMPDIR``/``TMP``/``TEMP`` pointed here at boot (see
     :func:`export_scratch_tmp_env`), so ``tempfile`` defaults land here without call sites
     knowing. Each scratch root's idle entries (idle for ``SCRATCH_MAX_IDLE_HOURS``) are pruned at
     most once per hour across processes (stamp file), and a process asks at most once per root
@@ -1166,7 +1166,7 @@ def get_scratch_dir(home: str | Path | None = None, *, prune: bool = True) -> Pa
     The pass itself runs in a detached child process (``hermes_constants_scratch_detach``): the
     directory is created and permissioned before this returns, no caller (the boot hook
     included) waits on the idle scan or the ``rmtree`` of a multi-GB entry, and the pass still
-    finishes when the caller is a ``hermes`` command that exits a moment later.
+    finishes when the caller is a ``bear`` command that exits a moment later.
 
     Permissions follow :func:`apply_secure_dir_policy`, so an explicit ``HERMES_HOME_MODE`` or
     a managed/shared home is honored instead of a blanket ``0700`` (#117347).
@@ -1237,7 +1237,7 @@ def _prune_scratch_dir_once(scratch: Path) -> None:
 
 
 def scratch_dir_usage_bytes(scratch: Path | None = None) -> int:
-    """Total bytes under the scratch dir (for ``hermes doctor``); 0 when unreadable."""
+    """Total bytes under the scratch dir (for ``bear doctor``); 0 when unreadable."""
     root = scratch if scratch is not None else get_scratch_dir(prune=False)
     total = 0
     for dirpath, _dirnames, filenames in os.walk(root, onerror=lambda _e: None):
@@ -1251,7 +1251,7 @@ def apply_scratch_tmp_env(env: MutableMapping[str, str]) -> bool:
     """Point ``TMPDIR``/``TMP``/``TEMP`` in *env* at the scratch dir of ``env["HERMES_HOME"]``.
 
     A temp var the user (or the OS: macOS ``/var/folders``, Windows ``%TEMP%``) set is
-    respected and nothing changes. A value Hermes itself exported earlier — recognisable
+    respected and nothing changes. A value Bear itself exported earlier — recognisable
     because it equals ``HERMES_SCRATCH_DIR`` — is re-derived, so a child running under another
     profile's home gets that home's scratch dir rather than its parent's. Returns True when
     the vars were (re)written.
@@ -1286,7 +1286,7 @@ def export_scratch_tmp_env() -> bool:
     elif sys.platform != "win32":
         # A temp var the user or the OS already set is left alone (macOS exports TMPDIR to every
         # process), so the scratch dir was never asked for above, and nothing else on the boot
-        # path asks for it. Hermes still works in it (the system prompt names it), so an existing
+        # path asks for it. Bear still works in it (the system prompt names it), so an existing
         # one gets its prune here; a home without one is not touched.
         # Not on Windows, where every process lands in this branch (the OS always sets TEMP): a
         # pass holds a file in the home while it runs, and Windows then refuses to rename or
@@ -1482,7 +1482,7 @@ def wsl_unc_path_to_posix(path: str) -> str | None:
 
 
 def translate_cwd_for_wsl_backend(cwd: str) -> str:
-    """Map a Windows-host cwd (drive path or ``\\\\wsl.localhost\\`` UNC) to POSIX when Hermes runs in WSL.
+    """Map a Windows-host cwd (drive path or ``\\\\wsl.localhost\\`` UNC) to POSIX when Bear runs in WSL.
 
     No-op off WSL and for paths already POSIX.
     """
@@ -1604,7 +1604,7 @@ def project_venv_dir(project_root) -> Path | None:
     Installers that keep the interpreter out of the checkout (``$HERMES_HOME/venvs/<name>``, the layout the
     shipped Windows launchers assume) have neither, and the ``project_venv_dir(root) or root / "venv"``
     idiom those call sites share then handed ``uv`` a ``VIRTUAL_ENV`` that does not exist: that one invented
-    path skipped the import probe, reclassified every ``hermes tools`` dependency as missing and failed the
+    path skipped the import probe, reclassified every ``bear tools`` dependency as missing and failed the
     reinstall with interpreter errors (#116148). The interpreter running this module is the only truthful
     answer to "which venv is live", so fall back to it — but only for the checkout it was loaded from. A
     foreign root (test temp dir, another clone) still resolves to ``None``: handing it someone else's venv
@@ -1668,7 +1668,7 @@ FIRST_PARTY_MODULE_ROOTS = frozenset({
 
 
 def is_first_party_module(name: str | None) -> bool:
-    """True when *name* ships with Hermes (exact first segment; ``startswith`` would claim ``agentops``)."""
+    """True when *name* ships with Bear (exact first segment; ``startswith`` would claim ``agentops``)."""
     root = str(name).split(".")[0] if name else ""
     return bool(root) and (root in FIRST_PARTY_MODULE_ROOTS or root.startswith("hermes_"))
 
@@ -1684,8 +1684,8 @@ def partial_update_hint(exc: BaseException) -> list[str]:
         "This looks like a partially-updated install: one module was refreshed "
         "and a related one was not.",
         "Re-run the update to bring the whole tree to the same version:",
-        "    hermes update",
-        "If that also fails, reinstall: https://hermes-agent.nousresearch.com",
+        "    bear update",
+        "If that also fails, reinstall: https://github.com/RPxGoon/bear-agent",
     ]
 
 

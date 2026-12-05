@@ -1,7 +1,7 @@
 """A finished cron run is recorded even when the tree moved under the process.
 
 Why: the completion tail (bookkeeping, ledger, incident, failure copy) runs minutes after a job
-began. A restart-safe worker or gateway that spans an in-place ``hermes update`` resolves a
+began. A restart-safe worker or gateway that spans an in-place ``bear update`` resolves a
 first-time import there against the NEW file on disk while its cached siblings are OLD ->
 ``ImportError: cannot import name ...``; the job's output is written but never recorded or
 delivered. ``import cron`` loads the tail's modules so the whole path stays on one generation.

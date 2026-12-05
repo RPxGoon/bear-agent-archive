@@ -1,4 +1,4 @@
-"""`hermes gateway install` from a macOS bundle leaves the signed app untouched.
+"""`bear gateway install` from a macOS bundle leaves the signed app untouched.
 
 Anything written into ``Hermes.app`` breaks its code seal, and macOS then holds the next update
 on a Gatekeeper prompt. The service runs the app's own signed ``bin/hermes`` instead.

@@ -11,11 +11,11 @@ valid profile config). The full register → start → supervised-restart
 → unregister cycle is covered by Phase 4 once profile create/delete
 hooks land.
 
-Every ``docker exec`` here runs as the unprivileged ``hermes`` user
+Every ``docker exec`` here runs as the unprivileged ``bear`` user
 (via :func:`docker_exec` in conftest); see the conftest module
 docstring. The gateway scandir ``/run/hermes-service`` is created
 hermes-owned by the ``02-reconcile-profiles`` cont-init.d script and
-watched by a hermes s6-svscan, so register/unregister operations work
+watched by a bear s6-svscan, so register/unregister operations work
 under UID 10000 while the root ``/run/service`` stays root-owned.
 """
 from __future__ import annotations

@@ -45,7 +45,7 @@ export interface PayloadCopyHost {
   freeBytes?: (dir: string) => Promise<number>
   /** Paths live processes run from or hold open (/proc/<pid>/exe and /proc/<pid>/fd). */
   livePaths?: () => Promise<string[]>
-  /** Where `hermes gateway install` writes systemd units (see gatewayUnitDirs). */
+  /** Where `bear gateway install` writes systemd units (see gatewayUnitDirs). */
   serviceUnitDirs?: string[]
   isAlive?: (pid: number) => boolean
   pid?: number
@@ -364,7 +364,7 @@ async function copyBuild(host: PayloadCopyHost, build: string, partial: string):
     throw new Error(`the copy needs ${gib(needed)} GiB free in ${root}, which has ${gib(free)} GiB`)
   }
 
-  await host.progress?.('backend.payload', 'Preparing this Hermes version (first launch only)…', 28)
+  await host.progress?.('backend.payload', 'Preparing this Bear version (first launch only)…', 28)
   host.log(`[payload] unpacking the AppImage payload (${gib(expected.bytes)} GiB) to ${build}`)
   const started: number = Date.now()
   const target: string = path.join(partial, PAYLOAD_DIR)
@@ -413,7 +413,7 @@ export async function preparePayloadCopy(host: PayloadCopyHost): Promise<string 
 
   try {
     if (fs.existsSync(build)) {
-      throw new Error(`${build} exists without a completion marker; remove it to let Hermes copy the payload again`)
+      throw new Error(`${build} exists without a completion marker; remove it to let Bear copy the payload again`)
     }
 
     await fs.promises.mkdir(partial, { recursive: true })

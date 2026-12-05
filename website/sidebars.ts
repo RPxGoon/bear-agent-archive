@@ -5,7 +5,7 @@ const sidebars: SidebarsConfig = {
     'user-stories',
     // The Marketplace lives in the navbar. On mobile Docusaurus opens the drawer on the doc sidebar,
     // with the navbar a "Back to main menu" tap away, so without this link it is undiscoverable on a phone.
-    {type: 'link', label: 'Browse the Marketplace', href: 'https://hermes-agent.nousresearch.com/marketplace'},
+    {type: 'link', label: 'Browse the Marketplace', href: 'https://github.com/RPxGoon/bear-agent/marketplace'},
     {
       type: 'category',
       label: 'Getting Started',
@@ -23,7 +23,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Using Hermes',
+      label: 'Using Bear',
       collapsed: true,
       items: [
         'user-guide/cli',
@@ -891,8 +891,8 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'link',
-      label: 'Compare Hermes Agent',
-      href: 'https://hermes-agent.nousresearch.com/compare',
+      label: 'Compare Bear Agent',
+      href: 'https://github.com/RPxGoon/bear-agent/compare',
     },
   ],
 };

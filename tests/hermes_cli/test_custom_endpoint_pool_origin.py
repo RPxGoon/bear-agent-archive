@@ -2,7 +2,7 @@
 
 Every acquisition of an entry's pool (main runtime, auxiliary clients, a delegated child, the
 primary restored after a fallback) takes the same origin-bound view, so a key added through
-``hermes auth add`` or the dashboard, or a built-in's seeded account, never follows the entry to a
+``bear auth add`` or the dashboard, or a built-in's seeded account, never follows the entry to a
 new host.
 """
 

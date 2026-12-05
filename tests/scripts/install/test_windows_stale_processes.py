@@ -72,14 +72,14 @@ function Get-CimInstance {{ [CmdletBinding()] param([string]$ClassName)
     result, proof = _run_checker(tmp_path, fake_cim, settle_seconds=3, poll_ms=25)
 
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "pid=4112 ppid=1044 name=Hermes Agent.exe" in result.stdout
+    assert "pid=4112 ppid=1044 name=Bear Agent.exe" in result.stdout
     assert "old payload processes exited within" in result.stdout
     report = json.loads((proof / "stale-processes.json").read_text(encoding="utf-8-sig"))
     assert report["settled"] is True
     assert report["oldInstallLocation"] == OLD_LOC
     assert [p["ProcessId"] for p in report["initial"]] == [4112]
     assert report["initial"][0]["ParentProcessId"] == 1044
-    assert report["initial"][0]["CommandLine"] == '"Hermes Agent.exe" --type=utility'
+    assert report["initial"][0]["CommandLine"] == '"Bear Agent.exe" --type=utility'
     assert report["remaining"] == []
 
 

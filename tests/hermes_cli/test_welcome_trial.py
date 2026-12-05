@@ -58,7 +58,7 @@ def test_the_trial_is_never_claimed_outside_a_first_desktop_install(portal, monk
 
 
 def _person_at_terminal(mp):
-    """A person answering ``hermes setup``: a TTY stdin, no container, no CI, not spawned."""
+    """A person answering ``bear setup``: a TTY stdin, no container, no CI, not spawned."""
     import io
     import sys
 
@@ -80,7 +80,7 @@ CLI_BLOCKED = {
 
 @pytest.mark.parametrize("case", [None, *CLI_BLOCKED])
 def test_cli_setup_claims_only_for_a_person_at_a_terminal_once(portal, monkeypatch, case):
-    """First-run ``hermes setup`` may claim the trial when a person answers it in a real terminal;
+    """First-run ``bear setup`` may claim the trial when a person answers it in a real terminal;
     scripted, CI and container runs cannot, and the once-per-user rule still holds."""
     _person_at_terminal(monkeypatch)
     if case:
@@ -409,7 +409,7 @@ def test_a_configured_model_beats_the_trial_for_cron_jobs_and_kanban_workers(por
 
 
 def test_a_claimed_cli_trial_counts_as_a_configured_provider(portal, monkeypatch):
-    """After "Free, start now", ``hermes`` chats instead of sending the user back to setup, even on a
+    """After "Free, start now", ``bear`` chats instead of sending the user back to setup, even on a
     home with no copied model template."""
     from hermes_cli.main import _has_any_provider_configured
 

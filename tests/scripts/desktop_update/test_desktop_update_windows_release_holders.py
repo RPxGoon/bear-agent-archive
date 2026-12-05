@@ -1,6 +1,6 @@
-"""#101789 on the real Windows hand-off script: a Desktop swap blocked by a program outside Hermes.
+"""#101789 on the real Windows hand-off script: a Desktop swap blocked by a program outside Bear.
 
-A real ``windows.ps1`` drives a published launcher whose ``hermes update`` is a scripted stand-in
+A real ``windows.ps1`` drives a published launcher whose ``bear update`` is a scripted stand-in
 printing exactly what ``hermes_cli.desktop_release_holders`` prints when Windows refused the
 promotion rename. The result the relaunched Desktop reads must name that program (message and a
 structured ``release_holders`` list), so the Desktop can offer to close exactly it, and the retry
@@ -78,7 +78,7 @@ def test_blocked_swap_result_names_the_holder_for_the_desktop(tmp_path: Path) ->
     ], result
     assert not consent.exists(), 'a consent the run never used ends with the run'
     assert 'SogouCloud.exe (pid 4242)' in result['message'], result
-    assert 'not part of Hermes' in result['message'], result
+    assert 'not part of Bear' in result['message'], result
 
 
 # The Desktop that clicked "Close X and retry": it quits once the hand-off has adopted its bridge.

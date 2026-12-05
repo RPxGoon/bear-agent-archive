@@ -9,7 +9,7 @@ run a profile a plugin runs elsewhere.
 - an agent built before the profile was marked (a cached gateway or dashboard session agent)
   runs later turns without being constructed again;
 - the dashboard's deferred agent build starts the profile's MCP discovery before it builds the
-  agent, and ``hermes gateway run`` starts plugin and hook discovery before the gateway refuses.
+  agent, and ``bear gateway run`` starts plugin and hook discovery before the gateway refuses.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ PLUGIN = "sandbox-plugin"
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root (the default profile) with the named profiles ``ops`` and ``dev``; none marked."""
+    """A Bear root (the default profile) with the named profiles ``ops`` and ``dev``; none marked."""
     home = tmp_path / ".hermes"
     home.mkdir()
     (home / "config.yaml").write_text("{}\n", encoding="utf-8")
@@ -99,7 +99,7 @@ def test_tick_leaves_a_marked_profile_store_alone(root, monkeypatch):
 
 
 def test_gateway_ticker_does_not_tick_its_marked_launch_profile(root, monkeypatch):
-    """``hermes -p ops gateway run`` already running when ``ops`` is marked: the ticker adds its
+    """``bear -p ops gateway run`` already running when ``ops`` is marked: the ticker adds its
     launch profile back to the served set and its gate only looks for another gateway process."""
     from cron.scheduler_provider import InProcessCronScheduler
     from gateway.run import _cron_profile_gate, _cron_tick_profile_homes
@@ -268,7 +268,7 @@ def test_dashboard_build_of_an_unmarked_profile_starts_discovery_and_builds(root
     assert discovered == [True] and len(built) == 1 and errors == []
 
 
-# ── hermes gateway run ─────────────────────────────────────────────────────────────────────────
+# ── bear gateway run ─────────────────────────────────────────────────────────────────────────
 
 
 def _gateway_run_args():

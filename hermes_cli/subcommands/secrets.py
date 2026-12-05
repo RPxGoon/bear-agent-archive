@@ -1,4 +1,4 @@
-"""``hermes secrets`` subcommand parser."""
+"""``bear secrets`` subcommand parser."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ def build_secrets_parser(subparsers) -> None:
     secrets_parser = subparsers.add_parser(
         "secrets", help="Manage external secret sources (Bitwarden, 1Password)",
         description="Pull API keys from an external secret manager at process startup "
-            "instead of storing them in ~/.hermes/.env.  Supports Bitwarden "
+            "instead of storing them in ~/.bear/.env.  Supports Bitwarden "
             "Secrets Manager and 1Password.  See: "
             "https://github.com/RPxGoon/bear-agent/blob/main/website/docs/user-guide/secrets/index.md")
     secrets_subparsers = secrets_parser.add_subparsers(dest="secrets_command")

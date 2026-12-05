@@ -10,7 +10,7 @@ import hermes_cli.main as hermes_main
 
 
 def _drive_cli_custom_flow(monkeypatch, url: str, secret_answers: list[str]) -> list[str]:
-    """Run ``hermes model`` → Custom endpoint against the real temp HERMES_HOME; return the
+    """Run ``bear model`` → Custom endpoint against the real temp HERMES_HOME; return the
     keys the endpoint probe was handed."""
     probed_keys: list[str] = []
 
@@ -230,7 +230,7 @@ def test_desktop_move_of_a_legacy_custom_providers_row_keeps_its_key_home(_isola
 
 @pytest.mark.parametrize("pool_key", ["myep", "custom:myep"])
 def test_desktop_move_never_resolves_a_pooled_key_recorded_for_the_old_origin(_isolate_hermes_home, pool_key):
-    """A ``hermes auth add myep`` row lives in auth.json with the origin it was added for; after the
+    """A ``bear auth add myep`` row lives in auth.json with the origin it was added for; after the
     entry moves, neither ``custom:myep`` nor a bare ``custom`` route may pick it at the new host."""
     from starlette.testclient import TestClient
 

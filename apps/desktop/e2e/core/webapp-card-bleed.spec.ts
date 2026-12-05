@@ -385,7 +385,7 @@ test('HADESK-379: shared bleeding borderless cards and one text edge across widt
     mkdirSync(secondProfile, { recursive: true })
     writeFileSync(join(secondProfile, 'config.yaml'), 'model:\n  default: mock-model\n')
     writeFileSync(join(secondProfile, 'SOUL.md'), 'You are a focused research assistant.\n')
-    writeFileSync(join(sandbox.hermesHome, 'SOUL.md'), 'You are Hermes, a careful engineering partner.\n')
+    writeFileSync(join(sandbox.hermesHome, 'SOUL.md'), 'You are Bear, a careful engineering partner.\n')
 
     // Seed two cron routines (one active, one paused) so Routines & Agent Settings › Routines have real rows.
     const cronDir = join(sandbox.hermesHome, 'cron')
@@ -426,7 +426,7 @@ test('HADESK-379: shared bleeding borderless cards and one text edge across widt
     )
 
     provider.script('U1-lib', [
-      { text: ['LIBRARY_SEED_OK see https://hermes-agent.nousresearch.com/docs and `/tmp/notes.md`.'] }
+      { text: ['LIBRARY_SEED_OK see https://github.com/RPxGoon/bear-agent/tree/main/website/docs and `/tmp/notes.md`.'] }
     ])
 
     const context = await browser.newContext({ colorScheme: 'dark', viewport: { width: 1440, height: 900 } })

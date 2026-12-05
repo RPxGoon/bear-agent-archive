@@ -64,8 +64,8 @@ def strip_supervisor_markers(env: dict) -> dict:
 # Installing the task is not offered: registered through the UAC hand-off it can start the gateway
 # elevated too (#152218).
 CLIENT_ELEVATED_REMEDY = (
-    "Hermes is running as administrator, and a gateway it started would run as administrator too, "
-    "which locks every normal Hermes window out of it. Start Hermes from a normal (non-administrator) window")
+    "Bear is running as administrator, and a gateway it started would run as administrator too, "
+    "which locks every normal Bear window out of it. Start Bear from a normal (non-administrator) window")
 
 
 def _daemon_python(root: Path, home: Path) -> str:
@@ -124,7 +124,7 @@ def spawn_unmanaged_gateway(profile_home: Path, *, deadline: float, idle_exit: b
     selector = [] if home.parent.name == "profiles" else ["--profile", "default"]
     command = [_daemon_python(root, home), "-m", "hermes_cli.main", *selector, "gateway", "run",
                *(ON_DEMAND_RUN_FLAGS if idle_exit else ON_DEMAND_RUN_FLAGS[:1]), *(["--force"] if force else [])]
-    # The target profile's own secrets, never the launching client's: a `hermes -p work` client's
+    # The target profile's own secrets, never the launching client's: a `bear -p work` client's
     # dotenv would otherwise become the default daemon's frozen launch env (host_gateway_child_env).
     from terminal_backends.local import gateway_child_env
     env = gateway_child_env(home, base=dict(os.environ))

@@ -1,5 +1,5 @@
 """Every ``webapp.host`` that works on main behaves as it does there: what the gateway serves, what it
-reports, the address native clients dial, the Host header it accepts and what ``hermes webapp --status``
+reports, the address native clients dial, the Host header it accepts and what ``bear webapp --status``
 and Web Access print. Pinned as literals, so the same file passes against main.
 
 Covered: ``127.0.0.1``, ``::1``, ``localhost``, ``0.0.0.0``, ``::``, a ``webapp:`` block that is off
@@ -138,7 +138,7 @@ def test_the_settings_dial_address_and_host_check_of_a_host_main_accepts_are_mai
         "192.168.1.20:9120": False, "rebound.example.net": False})
 
 
-STATUS_OUTPUT = {  # ``hermes webapp --status`` against a gateway serving the Webapp on each host (all of it)
+STATUS_OUTPUT = {  # ``bear webapp --status`` against a gateway serving the Webapp on each host (all of it)
     "127.0.0.1": "Serving at http://127.0.0.1:9120\n",
     "::1": "Serving at http://[::1]:9120\n",
     "localhost": "Serving at http://localhost:9120\n",

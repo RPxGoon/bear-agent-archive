@@ -44,7 +44,7 @@ const emptySessionsResponse = {
   total: 0
 }
 
-describe('Hermes REST helpers', () => {
+describe('Bear REST helpers', () => {
   let api: ReturnType<typeof vi.fn>
 
   beforeEach(() => {

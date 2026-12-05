@@ -130,7 +130,7 @@ async function main() {
   await updateNow.click()
   log('clicked: Update now')
 
-  // The "Updating Hermes — this window will close" overlay should appear,
+  // The "Updating Bear — this window will close" overlay should appear,
   // then the app quits (hand-off dwell). Screenshot the overlay while the
   // window is still alive.
   // The app can close during the dwell. This wait must outlive its page.
@@ -155,7 +155,7 @@ async function main() {
   // and then the desktop quits. We do NOT rely on Playwright's app 'close'
   // event: when the app self-quits for the hand-off that event is
   // unreliable (attempt 8 timed out on it even though the hand-off log
-  // proved the desktop had exited and `hermes update` was already running).
+  // proved the desktop had exited and `bear update` was already running).
   //
   // The authoritative "hand-off started" signal is the marker file (or the
   // result JSON, if the whole update finished fast). Poll for either, and

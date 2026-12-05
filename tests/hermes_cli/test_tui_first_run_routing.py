@@ -1,7 +1,7 @@
 """First-run routing between the classic CLI guard, the TUI and the shared-metrics offer.
 
 A blank install (no provider) must reach the TUI's own "Setup Required" screen under
-``hermes --tui``; the classic "Run setup now? [Y/n]" guard only fronts the classic CLI, and the
+``bear --tui``; the classic "Run setup now? [Y/n]" guard only fronts the classic CLI, and the
 one-time shared-metrics offer waits until a provider exists (#128663).
 """
 
@@ -75,7 +75,7 @@ def test_blank_install_classic_cli_still_gets_the_guard(monkeypatch):
 
 
 def test_a_classic_chat_that_ignores_config_gets_no_setup_offer(monkeypatch):
-    """Under HERMES_IGNORE_USER_CONFIG=1 a provider saved only in config.yaml is invisible, and `hermes setup`
+    """Under HERMES_IGNORE_USER_CONFIG=1 a provider saved only in config.yaml is invisible, and `bear setup`
     is refused: the explicit route (--provider/--model/--base-url) goes on to the launch."""
     monkeypatch.setenv("HERMES_IGNORE_USER_CONFIG", "1")
     calls = _run_chat(monkeypatch, ["chat", "--cli", "--provider", "custom", "--base-url", "http://127.0.0.1:9/v1",

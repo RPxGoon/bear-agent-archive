@@ -139,7 +139,7 @@ test('each build gets its own copy key, and a stamp that cannot tell builds apar
   assert.equal(payloadCopyKey(stamp({ source: 'fallback' })), null)
 })
 
-test('cleanup looks for gateway units where `hermes gateway install` writes them', (): void => {
+test('cleanup looks for gateway units where `bear gateway install` writes them', (): void => {
   assert.deepEqual(gatewayUnitDirs({}, '/home/u'), ['/home/u/.config/systemd/user', '/etc/systemd/system'])
   assert.deepEqual(gatewayUnitDirs({ XDG_CONFIG_HOME: '/cfg' }, '/home/u'), [
     '/cfg/systemd/user',
@@ -198,7 +198,7 @@ test('installs that are not a mounted AppImage keep running the artifact payload
   for (const variant of [
     { ...host, platform: 'darwin' as NodeJS.Platform },
     { ...host, env: {} },
-    // A .deb Hermes started from a terminal AppImage inherits that image's APPIMAGE and APPDIR.
+    // A .deb Bear started from a terminal AppImage inherits that image's APPIMAGE and APPDIR.
     { ...host, execPath: '/opt/Hermes/hermes', env: { APPIMAGE: '/home/u/Term.AppImage', APPDIR: '/tmp/.mount_Term' } },
     { ...host, stamp: stamp({ payload: 'light' }) },
     { ...host, stamp: null }

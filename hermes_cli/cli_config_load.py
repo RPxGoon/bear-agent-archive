@@ -27,7 +27,7 @@ def _cli():
 def _load_prefill_messages(file_path: str, base_dir: Path | None = None) -> list[dict[str, Any]]:
     """Load prefill messages (JSON array) from *file_path*; missing/empty -> [].
 
-    Relative paths resolve against *base_dir*, defaulting to the CLI's hermes home.
+    Relative paths resolve against *base_dir*, defaulting to the CLI's bear home.
     """
     if not file_path:
         return []
@@ -161,7 +161,7 @@ def _mirror_config_to_env(config, user, file_has_terminal_config):
     # TERMINAL_CWD is force-exported (beats stale .env) except inside a gateway process,
     # whose config bridge already set it. Ask whether THIS process imported gateway.run:
     # its _HERMES_GATEWAY env marker is inherited by every shell the gateway's terminal
-    # tool spawns, so a `hermes chat` launched there would keep the gateway's directory.
+    # tool spawns, so a `bear chat` launched there would keep the gateway's directory.
     _is_gateway = "gateway.run" in sys.modules
     for config_key, env_var in _TERMINAL_ENV_MAPPINGS.items():
         if config_key not in terminal_config:
@@ -210,7 +210,7 @@ def _apply_cli_defaults(config: dict[str, Any], user: dict[str, Any]) -> None:
 
 
 def load_cli_config() -> dict[str, Any]:
-    """``load_config()`` (defaults, ~/.hermes/config.yaml, managed scope; ``--ignore-user-config``
+    """``load_config()`` (defaults, ~/.bear/config.yaml, managed scope; ``--ignore-user-config``
     skips the file) with the CLI's own defaults, mirrored into env vars.
     """
     from hermes_cli.config import load_config, read_raw_config_readonly

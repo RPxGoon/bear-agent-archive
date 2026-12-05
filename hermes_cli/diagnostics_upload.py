@@ -1,4 +1,4 @@
-"""Client for uploading ``hermes debug share`` bundles to a NAS-compatible diagnostics store (off by default).
+"""Client for uploading ``bear debug share`` bundles to a NAS-compatible diagnostics store (off by default).
 1. POST {nas_base()}/api/diagnostics/upload-url → {uploadUrl, viewUrl, id, ...}; the body carries ``sizeBytes``,
    which NAS signs into the presigned URL's ``ContentLength``, so the PUT must send exactly that many bytes.
 2. PUT <uploadUrl> (gzipped bundle, Content-Type application/gzip). NAS is stateless — no confirm step."""
@@ -10,7 +10,7 @@ import urllib.request
 from hermes_cli.debug_redaction import redact_debug_support_text
 
 NO_UPLOAD_TARGET = (
-    "Bear Agent does not upload diagnostics anywhere. Run `hermes debug share --local` to see the "
+    "Bear Agent does not upload diagnostics anywhere. Run `bear debug share --local` to see the "
     "report, then ask for help in the Bear Agent Discord: https://discord.gg/WQxUfj9X5x")
 _REQUEST_TIMEOUT = 30
 _UPLOAD_TIMEOUT = 120  # the PUT carries the gzipped log bundle, so a more generous window

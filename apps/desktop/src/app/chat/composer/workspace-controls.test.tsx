@@ -46,7 +46,7 @@ describe('ComposerWorkspaceControls', () => {
     $projectTree.set([
       {
         id: 'proj-1',
-        label: 'Hermes Desktop',
+        label: 'Bear Desktop',
         path: '/home/user/hermes-desktop',
         repos: [],
         sessionCount: 3
@@ -83,7 +83,7 @@ describe('ComposerWorkspaceControls', () => {
     )
 
     const trigger = screen.getByTestId('composer-project-pill')
-    expect(trigger.textContent).toContain('Hermes Desktop')
+    expect(trigger.textContent).toContain('Bear Desktop')
 
     fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false })
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Docs Site' }))
@@ -110,11 +110,11 @@ describe('ComposerWorkspaceControls', () => {
 
     fireEvent.pointerDown(screen.getByTestId('composer-project-pill'), { button: 0, ctrlKey: false })
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Rename…' }))
-    expect(openProjectRename).toHaveBeenCalledWith({ id: 'proj-1', name: 'Hermes Desktop' })
+    expect(openProjectRename).toHaveBeenCalledWith({ id: 'proj-1', name: 'Bear Desktop' })
 
     fireEvent.pointerDown(screen.getByTestId('composer-project-pill'), { button: 0, ctrlKey: false })
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Add folder' }))
-    expect(openProjectAddFolder).toHaveBeenCalledWith({ id: 'proj-1', name: 'Hermes Desktop' })
+    expect(openProjectAddFolder).toHaveBeenCalledWith({ id: 'proj-1', name: 'Bear Desktop' })
   })
 
   it('lazily refreshes the project tree on open when empty', () => {

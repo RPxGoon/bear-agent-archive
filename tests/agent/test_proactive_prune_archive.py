@@ -231,4 +231,4 @@ def test_compaction_on_a_synced_backend_names_the_remote_archive(home, monkeypat
     replacement = [{"role": "tool", "content": "shorter"}]
     rows, written, reverted = archive_compaction_drops(original, replacement, "s1")
     assert (len(written), reverted) == (1, 0)
-    assert "full result: ~/.hermes/cache/pruned/" in rows[0]["content"]
+    assert "full result: ~/.bear/cache/pruned/" in rows[0]["content"]

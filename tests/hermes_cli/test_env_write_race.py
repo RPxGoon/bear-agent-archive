@@ -1,7 +1,7 @@
 """Concurrent ``.env`` writers must not clobber each other (#77187).
 
 ``save_env_value`` / ``remove_env_value`` do a read-modify-write cycle on
-``~/.hermes/.env``. Without a lock serializing the whole cycle, two concurrent
+``~/.bear/.env``. Without a lock serializing the whole cycle, two concurrent
 writers both snapshot the file and the loser's atomic replace silently drops
 the winner's key.
 

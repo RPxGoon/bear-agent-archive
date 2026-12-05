@@ -162,9 +162,9 @@ export default function ChannelsPage() {
   const [platforms, setPlatforms] = useState<MessagingPlatform[]>([]);
   const [available, setAvailable] = useState<CatalogMessagingPlatform[]>([]);
   const [listSignature, setListSignature] = useState<string | null>(null);
-  const [envPath, setEnvPath] = useState("~/.hermes/.env");
+  const [envPath, setEnvPath] = useState("~/.bear/.env");
   const [gatewayStartCommand, setGatewayStartCommand] = useState(
-    "hermes gateway start",
+    "bear gateway start",
   );
   const [loading, setLoading] = useState(true);
   const { toast, showToast } = useToast();
@@ -212,8 +212,8 @@ export default function ChannelsPage() {
         setPlatforms(res.platforms);
         setAvailable(res.available ?? []);
         setListSignature(res.signature ?? null);
-        setEnvPath(res.env_path || "~/.hermes/.env");
-        setGatewayStartCommand(res.gateway_start_command || "hermes gateway start");
+        setEnvPath(res.env_path || "~/.bear/.env");
+        setGatewayStartCommand(res.gateway_start_command || "bear gateway start");
         return res.platforms;
       })
       .catch((e) => {
@@ -1351,7 +1351,7 @@ function TelegramOnboardingPanel({
     setNewAllowedId("");
   };
 
-  // restart_started only means the `hermes gateway restart` child spawned —
+  // restart_started only means the `bear gateway restart` child spawned —
   // not that the restart will succeed (e.g. systemd linger missing, service
   // manager failure). Poll the action status briefly and surface a non-zero
   // exit via the manual-restart banner. Note: in no-service installs the

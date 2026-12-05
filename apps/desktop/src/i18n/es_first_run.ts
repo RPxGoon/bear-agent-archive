@@ -5,7 +5,7 @@ export const esFirstRun: FirstRunCopy = {
     title: 'Configura Bear',
     resume: 'Reanudar la configuración',
     upgradeRequired:
-      'Bear en esta máquina necesita una actualización para configurar sin sesión. Ejecuta hermes update en esa máquina, reinicia Bear y vuelve a intentarlo. Tus chats no han cambiado.',
+      'Bear en esta máquina necesita una actualización para configurar sin sesión. Ejecuta bear update en esa máquina, reinicia Bear y vuelve a intentarlo. Tus chats no han cambiado.',
     intro: 'Unas preferencias opcionales y luego tu chat habitual. La configuración nunca crea una conversación.',
     appearance: 'Apariencia',
     model: 'Elige un modelo',

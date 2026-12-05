@@ -62,7 +62,7 @@ type Phase =
   | { kind: 'undone'; agent: DesktopCloudAgent }
   | { kind: 'error'; message: string; retry: () => void; undo?: () => void }
 
-/** `hermes backup` of the whole Hermes home, saved to a file the user picks. */
+/** `bear backup` of the whole Bear home, saved to a file the user picks. */
 function BackupCard({ copy, owner }: { copy: Copy; owner: TransferEndpoint }) {
   const [busy, setBusy] = useState(false)
   const [lastLine, setLastLine] = useState('')

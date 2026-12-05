@@ -349,12 +349,12 @@ describe('secondary connection timeout (#93454)', () => {
 
   it('surfaces a rejected shared-primary route lookup instead of retrying it as a secondary dial', async () => {
     const getConnection = vi.fn(async () => {
-      throw new Error('Hermes gateway did not start')
+      throw new Error('Bear gateway did not start')
     })
 
     installDesktop({ getConnection })
 
-    await expect(ensureGatewayForProfile('work')).rejects.toThrow('Hermes gateway did not start')
+    await expect(ensureGatewayForProfile('work')).rejects.toThrow('Bear gateway did not start')
     expect(getConnection).toHaveBeenCalledTimes(1)
     expect(gatewayMocks.instances).toHaveLength(0)
   })

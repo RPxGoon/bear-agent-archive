@@ -61,7 +61,7 @@ def test_foundry_model_api_key_wins_over_the_claude_code_login(home):
 
 
 def test_foundry_azure_env_key_wins_without_an_explicit_request(home, monkeypatch):
-    """``hermes chat`` passes no ``--provider``: the saved provider takes the same path."""
+    """``bear chat`` passes no ``--provider``: the saved provider takes the same path."""
     monkeypatch.setenv("AZURE_ANTHROPIC_KEY", "KAZ-ENV")
     write_home(home, base_url=FOUNDRY_URL)
     runtime = rp.resolve_runtime_provider()
@@ -96,7 +96,7 @@ def test_recovery_pool_attached_to_a_foundry_session_holds_only_foundry_rows(hom
 
 
 def test_pool_key_recorded_for_another_origin_never_follows_model_base_url_to_foundry(home):
-    """``hermes auth add anthropic`` records api.anthropic.com (an unrecorded row means it too):
+    """``bear auth add anthropic`` records api.anthropic.com (an unrecorded row means it too):
     a later Foundry ``model.base_url`` is another host."""
     write_home(home, base_url=FOUNDRY_URL, api_key="KAZ", rows=[
         {"access_token": "CONSOLE", "base_url": "https://api.anthropic.com"}, {"access_token": "UNRECORDED"}])

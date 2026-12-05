@@ -418,7 +418,7 @@ const PaletteRow = memo(function PaletteRow({
   )
 })
 
-// Hermes session ids: <YYYYMMDD>_<HHMMSS>_<6 hex>. Used to offer a direct
+// Bear session ids: <YYYYMMDD>_<HHMMSS>_<6 hex>. Used to offer a direct
 // "Go to session ‹id›" jump for ids that aren't in the recent-200 list.
 const SESSION_ID_RE = /^\d{8}_\d{6}_[a-f0-9]{6}$/
 
@@ -457,7 +457,7 @@ interface ConnectionsSearchTermsOptions {
 
 /**
  * The rows that talk about connections in the root palette. The redesign has two destinations:
- * Connections owns the word (apps, MCP, messaging) and Hermes Market owns skills and plugins; classic
+ * Connections owns the word (apps, MCP, messaging) and Bear Market owns skills and plugins; classic
  * keeps its single Capabilities row, whose Connectors tab is what "connections" has always found.
  * `title` names the destination's own row; `label` names the redesign's plain Connections page and
  * classic's deep-link row under the Capabilities heading.
@@ -916,7 +916,7 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
                   action: 'nav.capabilities' as const,
                   icon: Wrench,
                   id: 'nav-capabilities',
-                  keywords: ['skills', 'plugins', 'tools', 'capabilities', 'hermes market', 'market'],
+                  keywords: ['skills', 'plugins', 'tools', 'capabilities', 'bear market', 'market'],
                   label: REDESIGN_CAPABILITIES_LABEL,
                   run: go(CAPABILITIES_ROUTE)
                 }

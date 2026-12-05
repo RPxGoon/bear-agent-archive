@@ -1,6 +1,6 @@
-"""``hermes import --keep-host``: the backup replaces the agent, the host's own setup stays.
+"""``bear import --keep-host``: the backup replaces the agent, the host's own setup stays.
 
-Real ``hermes backup`` of a source home, real ``hermes import --keep-host`` into a destination home
+Real ``bear backup`` of a source home, real ``bear import --keep-host`` into a destination home
 that looks like a Hermes Cloud agent (Nous sign-in, platform config, NOUS_* keys), then the undo.
 """
 
@@ -103,7 +103,7 @@ def _tree(root: Path) -> dict[str, str]:
     out = {}
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root)
-        # profiles/.deleted/ holds `hermes profile delete`'s tombstones (an undo removes a profile that way).
+        # profiles/.deleted/ holds `bear profile delete`'s tombstones (an undo removes a profile that way).
         if (path.is_file() and rel.parts[0] not in {"backups", "logs"} and not path.name.endswith(".lock")
                 and rel.parts[:2] != ("profiles", ".deleted")):
             out[rel.as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -306,7 +306,7 @@ def test_a_transfer_brings_the_bots_switched_off_and_its_undo_brings_the_cloud_b
 
 
 def test_a_transfer_leaves_what_no_backup_carries_when_home_is_the_hermes_home(homes, monkeypatch):
-    """Hermes Cloud runs with HOME set to the Hermes home: the agent's workspace and the container's
+    """Hermes Cloud runs with HOME set to the Bear home: the agent's workspace and the container's
     dotfiles sit beside the agent's files, and a backup from another machine never carries them."""
     src, dst, tmp = homes
     monkeypatch.setattr(Path, "home", lambda: dst)
@@ -316,7 +316,7 @@ def test_a_transfer_leaves_what_no_backup_carries_when_home_is_the_hermes_home(h
         _write(dst, rel, text)
     _write(dst, "sessions/cloud.json", "{}\n")
     _write(dst, "skills/cloud-only/.hidden", "x\n")  # only the root's dot-entries are HOME's
-    for hermes_dotfile in (".op.env", ".anthropic_oauth.json"):  # Hermes' own: replaced as usual
+    for hermes_dotfile in (".op.env", ".anthropic_oauth.json"):  # Bear's own: replaced as usual
         _write(dst, hermes_dotfile, "stale login\n")
     _write(src, "plugins/mine/plugin.yaml", "name: mine\n")
 
@@ -332,7 +332,7 @@ def test_a_transfer_leaves_what_no_backup_carries_when_home_is_the_hermes_home(h
 def test_undo_removes_the_profile_the_transfer_brought_only_after_releasing_its_lock(homes, monkeypatch):
     """Removing a home whose gateway.lock the import still holds fails on Windows and frees the
     lock on POSIX: the undo tombstones it under the reservation, then deletes it like
-    ``hermes profile delete`` once the reservation is released."""
+    ``bear profile delete`` once the reservation is released."""
     from hermes_cli import profiles
     from gateway.runtime_ownership import held_by_this_process
     from hermes_constants import named_profile_is_deleted
@@ -502,7 +502,7 @@ def test_keep_host_transfer_succeeds_with_chmod_0000_portal_recovery_on_posix(ho
 
 
 def test_full_backup_excludes_portal_recovery_and_lost_and_found_at_the_hermes_root_only(tmp_path, monkeypatch):
-    """Only the Hermes root's portal-recovery/ and lost+found/ belong to the host. Same-named folders
+    """Only the Bear root's portal-recovery/ and lost+found/ belong to the host. Same-named folders
     in a skill or a named profile are user data: they stay in backups (and so in undo points)."""
     from hermes_cli.backup import _write_full_zip_backup
 

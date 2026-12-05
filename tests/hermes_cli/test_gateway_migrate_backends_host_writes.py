@@ -385,7 +385,7 @@ def test_the_backend_a_rollback_started_again_is_hand_started_for_this_home(tmp_
 
 @pytest.mark.parametrize("case", ["cloned-manifest", "scan-says-another-home"])
 def test_a_respawned_backend_is_never_claimed_for_another_home(tmp_path, monkeypatch, case):
-    """`hermes profile create --clone-all` copies backend_migration.json: the clone must not claim (and so
+    """`bear profile create --clone-all` copies backend_migration.json: the clone must not claim (and so
     later stop) the source profile's backend; and a backend the scan placed in another home stays there."""
     import json
 
@@ -413,7 +413,7 @@ def test_a_respawned_backend_is_never_claimed_for_another_home(tmp_path, monkeyp
 
 def _foreign_same_named_unit(tmp_path, monkeypatch):
     """A custom root's ``profiles/work`` beside a user unit ``hermes-gateway-work`` that pins the account's
-    own ``~/.hermes/profiles/work``: same unit name, another home."""
+    own ``~/.bear/profiles/work``: same unit name, another home."""
     from hermes_cli import gateway as gw
     account = tmp_path / "account"
     mine = tmp_path / "srv" / "team" / "profiles" / "work"
@@ -444,9 +444,9 @@ def test_a_same_named_unit_of_another_home_is_found_and_never_driven(tmp_path, m
 
     assert host.foreign_gateway_home() == other
     for verb in ("restart", "stop", "start"):
-        with pytest.raises(RuntimeError, match="belongs to another Hermes home"):
+        with pytest.raises(RuntimeError, match="belongs to another Bear home"):
             host.gateway_verb(verb)
-    with pytest.raises(RuntimeError, match="belongs to another Hermes home"):
+    with pytest.raises(RuntimeError, match="belongs to another Bear home"):
         host.uninstall_gateway()
     assert calls == []
 
@@ -481,9 +481,9 @@ def test_a_launchagent_of_another_home_is_found_and_never_driven(tmp_path, monke
 
     host = _Host(mine)
     assert host.foreign_gateway_home() == str(other)
-    with pytest.raises(RuntimeError, match="belongs to another Hermes home"):
+    with pytest.raises(RuntimeError, match="belongs to another Bear home"):
         host.gateway_verb("restart")
-    with pytest.raises(RuntimeError, match="belongs to another Hermes home"):
+    with pytest.raises(RuntimeError, match="belongs to another Bear home"):
         host.uninstall_gateway()
     assert called == []
 

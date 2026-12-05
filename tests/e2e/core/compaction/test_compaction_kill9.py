@@ -90,7 +90,7 @@ print("CHILD-FINISHED", result.status, flush=True)
 
 def _child_env(home: Path) -> dict:
     # Probe hygiene: tmp HOME/HERMES_HOME, no provider keys. The in-test db guard detects pytest by
-    # process ancestry and would read this tmp $HOME/.hermes as the production root; the documented
+    # process ancestry and would read this tmp $HOME/.bear as the production root; the documented
     # child-process escape hatch is safe because every path here lives under tmp_path.
     env = {k: v for k, v in os.environ.items() if not k.endswith("_API_KEY")}
     env.update(HOME=str(home), HERMES_HOME=str(home / ".hermes"), PYTHONPATH=str(REPO), PYTHONUNBUFFERED="1",

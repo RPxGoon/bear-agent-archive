@@ -128,7 +128,7 @@ def test_a_named_profile_client_renders_the_root_launcher_for_the_root(store_upd
 
 def test_the_repair_keeps_the_installed_home_spelling(store_update, monkeypatch):
     """Ensure passes the canonical (resolved) home, but install wrote the configured spelling, which may
-    be a link to the real directory (as ``%LOCALAPPDATA%\\hermes`` can be): the repair keeps that spelling."""
+    be a link to the real directory (as ``%LOCALAPPDATA%\\bear`` can be): the repair keeps that spelling."""
     link = store_update.home.parent / "hermes-link"
     try:
         link.symlink_to(store_update.home, target_is_directory=True)

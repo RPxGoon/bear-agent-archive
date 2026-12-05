@@ -12,7 +12,7 @@ from hermes_cli.auth import PROVIDER_REGISTRY
 
 
 @pytest.mark.parametrize("provider, expected, forbidden", [
-    ("minimax-oauth", "hermes auth add minimax-oauth", "MINIMAX-OAUTH_API_KEY"),
+    ("minimax-oauth", "bear auth add minimax-oauth", "MINIMAX-OAUTH_API_KEY"),
     ("alibaba", "Set the DASHSCOPE_API_KEY environment variable", "ALIBABA_API_KEY"),
 ])
 def test_aux_ladder_names_registry_remedy_for_explicit_provider(tmp_path, monkeypatch, provider, expected, forbidden):
@@ -70,7 +70,7 @@ def _write_exhausted_codex_pool(home, *, count: int, reset_at: float):
 
 
 def test_exhausted_oauth_pool_reports_cooldown_not_missing_credentials(tmp_path, monkeypatch):
-    """#56810: a valid OAuth grant in 429 cooldown is not "no credentials … hermes auth add".
+    """#56810: a valid OAuth grant in 429 cooldown is not "no credentials … bear auth add".
 
     Both raise sites (main-agent init and the auxiliary ladder) render the pool state: how many
     credentials are benched and when the next one resets.

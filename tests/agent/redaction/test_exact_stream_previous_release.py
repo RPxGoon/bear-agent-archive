@@ -1,6 +1,6 @@
 """The cut-site scrubber loads in a process whose exact-value registries predate it.
 
-``hermes update`` swaps the files under a running process. A kanban worker that booted on the
+``bear update`` swaps the files under a running process. A kanban worker that booted on the
 previous release, mid-turn across the update, first imports the tool executor (and through it
 ``tools.results`` and this scrubber) from the pulled tree on its next tool call, while its
 ``agent.redact_secret_sources`` / ``agent.redact_vault_values`` are still the ones it booted with.

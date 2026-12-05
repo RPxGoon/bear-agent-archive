@@ -108,7 +108,7 @@ def test_launch_profiles_own_worker_keeps_its_credentials(tmp_path, monkeypatch)
 
 
 def test_worker_for_another_profile_can_still_import_hermes(profile_b, tmp_path, monkeypatch):
-    """The routed-profile scrub strips Hermes-owned PYTHONPATH entries, but the worker IS Hermes
+    """The routed-profile scrub strips Bear-owned PYTHONPATH entries, but the worker IS Bear
     (`-m hermes_cli.kanban_worker_client`): a PYTHONPATH-launched dispatcher must hand it a tree
     it can import, or it dies on `No module named 'hermes_cli'` before reaching the owner."""
     repo_root = Path(kanban_db_dispatch.__file__).resolve().parent.parent
@@ -150,7 +150,7 @@ def test_worker_profile_scope_reports_the_assigned_profiles_home_mode(profile_b)
 
 
 def test_served_child_env_for_another_profile_drops_the_launch_home_mode(profile_b, monkeypatch):
-    """A child acting for B (``hermes -p b`` workers, ``key_cmd`` helpers, browser drivers) must not
+    """A child acting for B (``bear -p b`` workers, ``key_cmd`` helpers, browser drivers) must not
     inherit the LAUNCH profile's bridged ``TERMINAL_HOME_MODE``: B's child bridges its own
     ``terminal.home_mode``, and an inherited one wins wherever B's config leaves it unset (#146103)."""
     from terminal_backends.local import served_profile_child_env

@@ -33,7 +33,7 @@ export const enRedesign: RedesignOverlay = {
     },
     guide: {
       upgradeRequired:
-        'Bear on this machine needs an update for chatless setup. On that machine, run hermes update, restart Bear, then retry. Your chats are unchanged.'
+        'Bear on this machine needs an update for chatless setup. On that machine, run bear update, restart Bear, then retry. Your chats are unchanged.'
     }
   },
   connectors: {
@@ -133,15 +133,15 @@ export const enRedesign: RedesignOverlay = {
     },
     desktopCommands: {
       configFooter:
-        'Change settings in Settings, or edit config.yaml with `hermes config edit` on the machine running Bear.',
+        'Change settings in Settings, or edit config.yaml with `bear config edit` on the machine running Bear.',
       historyHermes: 'Agent',
       saveLegacyRefused:
         'Not saved: Bear on this machine cannot export a redacted, named or non-JSON copy. Update Bear, or run /save with no options to write raw JSON on that machine.',
       savedOnHost: path => `Saved on the machine running Bear: ${path}`,
       exportRemote:
-        '/export packages an agent from the machine running Bear, which is not this computer. Run `hermes profile export` on that machine.',
+        '/export packages an agent from the machine running Bear, which is not this computer. Run `bear profile export` on that machine.',
       importRemote:
-        '/import installs an agent on the machine running Bear, which is not this computer. Run `hermes profile import <archive>` on that machine.',
+        '/import installs an agent on the machine running Bear, which is not this computer. Run `bear profile import <archive>` on that machine.',
       checkpointsDisabled: 'Checkpoints are not enabled for this chat (set checkpoints.enabled in config.yaml).',
       backupUsage: 'usage: /backup export [agent] | /backup import — /backup snapshot runs in the terminal'
     }
@@ -223,7 +223,7 @@ export const enRedesign: RedesignOverlay = {
         'One file with everything: every agent, settings, memory, skills, routines, chat history and keys. Keep it private.',
       replaces: ['Memory', 'Persona', 'Skills', 'Conversations', 'Routines', 'Settings', 'API keys and logins'],
       gatewayDown: agent =>
-        `The files arrived, but ${agent} did not start again, so its bots and routines are not running. Restart it from the Bear Cloud portal, or run \`hermes gateway start\` on it.`
+        `The files arrived, but ${agent} did not start again, so its bots and routines are not running. Restart it from the Bear Cloud portal, or run \`bear gateway start\` on it.`
     },
     vault: {
       otpHint:
@@ -582,7 +582,7 @@ export const enRedesign: RedesignOverlay = {
     failedImport: 'Failed to import agent',
     failedExport: 'Failed to export agent',
     exportNeedsHost: name =>
-      `The browser can't save an agent archive. On the machine running Bear, run: hermes profile export ${name}`,
+      `The browser can't save an agent archive. On the machine running Bear, run: bear profile export ${name}`,
     allProfiles: 'All agents',
     showAllProfiles: 'Show all agents',
     manageProfiles: 'Manage agents…',
@@ -893,7 +893,7 @@ export const enRedesign: RedesignOverlay = {
       timedOutSystemLine:
         'Approval timed out — the command was not run. Ask the agent to try again, or raise the limit in Settings → Safety → Approval timeout.',
       alwaysDescription: pattern =>
-        `This adds the “${pattern}” pattern to your permanent allowlist (~/.hermes/config.yaml). The agent won’t ask again for commands like this — in this chat or any future one.`,
+        `This adds the “${pattern}” pattern to your permanent allowlist (~/.bear/config.yaml). The agent won’t ask again for commands like this — in this chat or any future one.`,
       allowSession: 'Allow for this chat'
     },
     themePicker: {

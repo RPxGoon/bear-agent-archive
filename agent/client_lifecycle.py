@@ -865,7 +865,7 @@ class ClientLifecycleMixin:
         return (base_url, api_key) != prev and current_base in {default_base, prev[0]} and not unchanged
 
     def _try_refresh_env_client_credentials(self) -> bool:
-        """Adopt ``~/.hermes/.env`` credential/base-url edits at the turn boundary (a Settings save updates ``.env``
+        """Adopt ``~/.bear/.env`` credential/base-url edits at the turn boundary (a Settings save updates ``.env``
         but a live worker keeps init-time values). Adoption rule: ``_should_adopt_env_credentials``.
 
         Covers api-key registry providers and named custom providers with a ``key_env`` (#67935) — the
@@ -1118,7 +1118,7 @@ class ClientLifecycleMixin:
             log = logger.debug if getattr(self, "_anthropic_pool_refresh_warned", False) else logger.warning
             self._anthropic_pool_refresh_warned = True
             log("Anthropic pool credential refresh failed (%s); keeping the current key. "
-                "Check the anthropic rows with `hermes auth list anthropic`.", exc, exc_info=True)
+                "Check the anthropic rows with `bear auth list anthropic`.", exc, exc_info=True)
             return False
         if entry is None or not getattr(entry, "runtime_api_key", None):
             return False

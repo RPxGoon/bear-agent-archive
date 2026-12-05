@@ -4,7 +4,7 @@ Regression test for https://github.com/NousResearch/hermes-agent/issues/18594.
 
 When HERMES_HOME is unset but an active_profile file indicates a non-default
 profile is active, get_hermes_home() should:
-  1. STILL return ~/.hermes (raising would brick 30+ module-level callers)
+  1. STILL return ~/.bear (raising would brick 30+ module-level callers)
   2. Emit a loud one-shot warning to stderr so operators can diagnose
      cross-profile data contamination after the fact.
 
@@ -34,7 +34,7 @@ class TestGetHermesHomeProfileWarning:
     def test_classic_mode_no_active_profile_no_warning(
         self, fresh_constants, tmp_path, capsys
     ):
-        """Classic mode: no active_profile file → silent, returns ~/.hermes."""
+        """Classic mode: no active_profile file → silent, returns ~/.bear."""
         result = fresh_constants.get_hermes_home()
         assert result == tmp_path / ".hermes"
         assert "HERMES_HOME fallback" not in capsys.readouterr().err
@@ -102,7 +102,7 @@ class TestBootReadersBeforeProfileOverride:
     import, and ``main._apply_profile_override`` re-homes the process a few lines later. A
     caller that already resolved its home must not send the policy back through
     ``get_hermes_home()``: for a sticky-profile user with ``HERMES_HOME`` unset in a plain
-    shell that lookup falls back to the default profile and warns, on every ``hermes``
+    shell that lookup falls back to the default profile and warns, on every ``bear``
     command, while nothing lands in the wrong place. Same fix the parser's ``_cfg_path()``
     carries for the ``--no-config`` help string.
     """
@@ -125,7 +125,7 @@ class TestBootReadersBeforeProfileOverride:
     def test_explicit_home_scratch_dir_never_reads_the_effective_home(
         self, fresh_constants, tmp_path, capsys
     ):
-        """A caller that passes a home (`hermes doctor` for another profile) stays silent."""
+        """A caller that passes a home (`bear doctor` for another profile) stays silent."""
         hermes_dir = tmp_path / ".hermes"
         profile_dir = hermes_dir / "profiles" / "coder"
         profile_dir.mkdir(parents=True)

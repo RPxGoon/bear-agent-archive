@@ -55,7 +55,7 @@ function pinnedAgentText(agents: SimplifiedAgent[], sessions: ReturnType<typeof 
 beforeEach(() => $portalPinnedSectionOpen.set(true))
 afterEach(cleanup)
 
-// HADESK-313: the same profile on two machines read "Hermes" on both pinned rows, so which agent a
+// HADESK-313: the same profile on two machines read "Bear" on both pinned rows, so which agent a
 // pinned chat belongs to could not be told apart.
 it('names the machine of each pinned chat once the agents span several machines', () => {
   const agents = [agent('laptop', 'Laptop'), agent('server', 'Build server')]

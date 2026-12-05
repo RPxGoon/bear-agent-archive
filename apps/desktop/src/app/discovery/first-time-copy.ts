@@ -5,7 +5,7 @@ import type { PortalAccent } from '@/store/portal-accent'
 
 import type { Artwork } from '../redesign/artwork'
 
-/** The redesign's first-run surfaces for someone new to Hermes (Figma "Prod - Desktop" › Onboarding,
+/** The redesign's first-run surfaces for someone new to Bear (Figma "Prod - Desktop" › Onboarding,
  *  01 Discover & sign in): the first-time splash and its "Make it yours" step, its tray entries, the
  *  empty chat's heading, the sidebar's sign-up card, and the reply to a message held
  *  until sign up. Only the redesign renders them. The destinations' names (Chats, Agents, ...) are the
@@ -45,7 +45,7 @@ export interface FirstTimeCopy {
     checkIn: { title: string; description: string; action: string }
   }
   landing: {
-    /** Over a newcomer's empty chat: Hermes' name where sign up is required (the hosted Portal), and
+    /** Over a newcomer's empty chat: Bear's name where sign up is required (the hosted Portal), and
      *  the splash's own eyebrow elsewhere. */
     eyebrowPortal: string
     title: string
@@ -61,7 +61,7 @@ export interface FirstTimeCopy {
     awayTitle: string
     awayLine: string
   }
-  /** "How's Hermes going so far?" (Onboarding C7 18677:28705) on the new chat's landing. */
+  /** "How's Bear going so far?" (Onboarding C7 18677:28705) on the new chat's landing. */
   checkIn: {
     eyebrow: string
     title: string

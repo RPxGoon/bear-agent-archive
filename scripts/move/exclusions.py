@@ -91,7 +91,7 @@ EXCLUDED: tuple[tuple[str, str, str], ...] = (
     ("scripts/desktop-update/runtime.ps1", "if (Test-Path -LiteralPath (Join-Path $InstallRoot 'hermes_cli/_launchers.py') -PathType Leaf) {", SHIPPED),
     ("scripts/desktop-update/windows.ps1", "$verifyCommand = @(Get-HermesRuntimeCommand -InstallRoot $InstallRoot -Module 'hermes_cli.desktop_update_verify')", SHIPPED),
     ("scripts/install.ps1", "$completionArgs = @('-I', '-B', '-X', 'utf8', 'hermes_cli/source_completion.py', '--source', $InstallDir)", SHIPPED),
-    ("scripts/install.ps1", 'Invoke-Logged "Publishing the hermes command" { & $bootPy -I -X utf8 hermes_cli/_launchers.py $binDir }', SHIPPED),
+    ("scripts/install.ps1", 'Invoke-Logged "Publishing the bear command" { & $bootPy -I -X utf8 hermes_cli/_launchers.py $binDir }', SHIPPED),
     ("scripts/install.sh", '"$boot_py" -I -B -X utf8 hermes_cli/source_completion.py "${args[@]}") \\', SHIPPED),
     ("setup-hermes.sh", 'if ! "$boot_py" -I -X utf8 hermes_cli/_launchers.py "$bin_dir"; then', SHIPPED),
     ("tests/hermes_cli/test_stale_root_module_bridge.py", "def pre_handoff_purge(", OLD_NAMES),

@@ -1,9 +1,9 @@
-"""The paragraph ``hermes update`` prints when this home still runs an old ``hermes dashboard`` /
-``hermes serve`` backend beside (or instead of) the gateway.
+"""The paragraph ``bear update`` prints when this home still runs an old ``bear dashboard`` /
+``bear serve`` backend beside (or instead of) the gateway.
 
 Only an update whose own pre-update inventory (or restart phase) already saw such a backend, other than
 a sibling profile's, looks further, so an update with none starts no process and prints exactly what it
-printed before. The detection is then the report ``hermes gateway migrate --backends`` prints (``gateway_migrate_backends``):
+printed before. The detection is then the report ``bear gateway migrate --backends`` prints (``gateway_migrate_backends``):
 it only reads (``ps``, ``/proc``, ``systemctl show``), never applies, stops, restarts or prompts. A failed
 detection is logged, never raised: the update's outcome does not depend on it.
 """
@@ -17,9 +17,9 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-#: After the profile-qualified ``hermes`` (``hermes -p NAME``), the way the migration prints its own steps.
+#: After the profile-qualified ``bear`` (``bear -p NAME``), the way the migration prints its own steps.
 PLAN_ARGS = "gateway migrate --backends --apply --dry-run"
-#: Backends Hermes Desktop owns are its own business, never offered for migration.
+#: Backends Bear Desktop owns are its own business, never offered for migration.
 _DESKTOP_OWNED = frozenset({"desktop-ssh", "desktop-local"})
 #: Overall wall-clock budget for waiting on the post-update old-backend scan; on timeout the notice is skipped.
 _SCAN_TIMEOUT_SECONDS = 5.0
@@ -52,7 +52,7 @@ def _serves_this_home(item, home: Path, host) -> bool:
 def _describe(item) -> str:
     from hermes_cli.main_dashboard import _parse_dashboard_runtime
     runtime = _parse_dashboard_runtime(shlex.join(item.argv)) if item.argv else None
-    command = f"hermes {runtime[0]}" if runtime else "hermes dashboard / hermes serve"
+    command = f"hermes {runtime[0]}" if runtime else "bear dashboard / bear serve"
     where = []
     if item.unit:
         where.append(f"{item.supervisor} {item.scope + ' ' if item.scope else ''}unit {item.unit}")
@@ -66,7 +66,7 @@ def _describe(item) -> str:
 
 def plan_command(home: Path) -> str:
     """The dry-run command for *home*, typed the way the migration prints its steps (``hermes_command``:
-    ``hermes -p NAME``, with the root pinned when it is not the standard one; PowerShell on Windows)."""
+    ``bear -p NAME``, with the root pinned when it is not the standard one; PowerShell on Windows)."""
     from hermes_cli.gateway_migrate_backends_plan import hermes_command
     return f"{hermes_command(str(home), powershell=os.name == 'nt')} {PLAN_ARGS}"
 
@@ -91,10 +91,10 @@ def old_backend_notice(home: Path | None = None) -> str | None:
     if not found:
         return None
     what = "; ".join(_describe(item) for item in found)
-    noun = "an old Hermes backend" if len(found) == 1 else f"{len(found)} old Hermes backends"
+    noun = "an old Bear backend" if len(found) == 1 else f"{len(found)} old Bear backends"
     return (f"Found {noun} for this profile: {what}. Phones and browsers connected to it use a second copy "
-            "of Hermes that runs its own chats, apart from the gateway. Moving it to the gateway makes its "
-            "address serve the Webapp (the browser version of Hermes Desktop); the Web Dashboard's pages are "
+            "of Bear that runs its own chats, apart from the gateway. Moving it to the gateway makes its "
+            "address serve the Webapp (the browser version of Bear Desktop); the Web Dashboard's pages are "
             "not served at that address. The dry run lists what changes. To see what moving it to the gateway "
             f"would do (this changes nothing): {plan_command(home)}")
 

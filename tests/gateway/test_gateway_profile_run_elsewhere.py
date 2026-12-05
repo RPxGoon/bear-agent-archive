@@ -1,6 +1,6 @@
 """The gateway process refuses to run a profile a plugin runs elsewhere.
 
-``hermes gateway run`` (and every service or client start that ends in it) reaches
+``bear gateway run`` (and every service or client start that ends in it) reaches
 ``gateway.run_bootstrap.start_gateway``, which exits 78 before it reads the profile's config
 when ``<root>/profiles_run_elsewhere/<profile>.json`` exists.
 """

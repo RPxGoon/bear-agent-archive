@@ -108,7 +108,7 @@ def test_multiplexed_auto_archive_tick_sweeps_every_served_profile_store(two_hom
     """The auto-archive sweep reaches each served profile's OWN state.db.
 
     ``profile_scope()`` resolves through ``get_hermes_home()``, so an unscoped tick archived the
-    launch profile's store only — and `hermes serve`/the dashboard defer to the gateway for
+    launch profile's store only — and `bear serve`/the dashboard defer to the gateway for
     every profile it owns, so a served secondary would have had no archiver at all.
     """
     import session_retention

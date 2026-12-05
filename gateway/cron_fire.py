@@ -148,7 +148,7 @@ def _admit(runner: Any, loop: Any, params: dict, profile: Optional[str], receive
             return _answer(400, error="missing job_id")
         from agent.estop import check_paused
         if check_paused("cron-webhook", logger):
-            return _answer(503, error="hermes is paused (ESTOP)", job_id=job_id)
+            return _answer(503, error="bear is paused (ESTOP)", job_id=job_id)
         # Parity with the built-in ticker: E2EE / relay-fronted platforms need the LIVE adapters.
         run_kwargs = {"adapters": _delivery_adapters(runner, profile), "loop": loop}
         if not provider_supports_split_fire(provider):

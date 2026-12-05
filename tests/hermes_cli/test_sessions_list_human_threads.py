@@ -1,9 +1,9 @@
-"""``hermes sessions`` lists the conversations you resume, not the automation around them.
+"""``bear sessions`` lists the conversations you resume, not the automation around them.
 
 A cron tick writes a ``local-<sha>`` row every run (most stay empty), and a compacted thread's
 title can live on a middle segment of its lineage (and a root that rotated before its first flush is
 empty while its tip is not). The list must show each human lineage once, as the tip you resume,
-under its title, ranked by its last message; bare ``hermes sessions`` off a terminal prints that
+under its title, ranked by its last message; bare ``bear sessions`` off a terminal prints that
 same list.
 """
 

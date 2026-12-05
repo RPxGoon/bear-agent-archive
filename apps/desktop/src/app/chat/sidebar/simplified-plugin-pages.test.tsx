@@ -190,7 +190,7 @@ it('applies nav preferences to the rail’s core destinations as classic does to
       en.profiles.title,
       'Board',
       en.simplifiedAgents.library,
-      // Connections and Hermes Market both host setup surfaces; Hermes Market is never hidden.
+      // Connections and Bear Market both host setup surfaces; Bear Market is never hidden.
       'Connections',
       'Bear Market',
       en.commandCenter.settings

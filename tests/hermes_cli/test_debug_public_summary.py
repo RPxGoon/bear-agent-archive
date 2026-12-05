@@ -1,7 +1,7 @@
 """The PUBLIC debug paste is an allowlisted summary; full logs only reach private storage (#46006).
 
 Subtractive redaction scrubs credentials but not IPs, room IDs, display names or message bodies,
-so every surface that publishes to the public paste (``hermes debug share``, the ``/debug`` gateway
+so every surface that publishes to the public paste (``bear debug share``, the ``/debug`` gateway
 command, the dashboard ``POST /api/ops/debug-share``) must upload no log line text at all. The
 private ``--nous`` bundle still carries the redacted tails.
 """
@@ -198,7 +198,7 @@ def test_known_module_prefix_does_not_launder_message_text():
 
 
 def test_exception_check_keeps_real_classes_and_runs_no_module_code():
-    """Hermes and dependency exception classes stay named; verifying a log-derived path must not
+    """Bear and dependency exception classes stay named; verifying a log-derived path must not
     import it (``acp_adapter.__main__`` starts the ACP server on import)."""
     import acp_adapter.entry
     from hermes_cli.debug_summary import _exception_label

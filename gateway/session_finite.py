@@ -26,13 +26,13 @@ def finite_clarify_reply():
 
 
 def unattended_turn():
-    # `hermes -z`: nobody can answer a prompt, so the classic one-shot contract auto-approves
+    # `bear -z`: nobody can answer a prompt, so the classic one-shot contract auto-approves
     # (legacy oneshot.py set HERMES_YOLO_MODE). `-q` stays single-query (approvals.single_query_mode).
     return _unattended_turn.get()
 
 
 def hermes_launched_turn():
-    """A finite turn a Hermes turn submitted (its ``chat -q`` ran under the terminal tool, or a Kanban
+    """A finite turn a Bear turn submitted (its ``chat -q`` ran under the terminal tool, or a Kanban
     worker): no person asked for it, so its remote repository writes are refused like the
     starting turn's (``approval.gate``). Admission only ever adds this, never clears it."""
     return _hermes_launched_turn.get()
@@ -59,7 +59,7 @@ def admit_finite(params, *, submitter=None):
         raise AuthorityRefusal('invalid_params')
     if params.get('unattended') and submitter is not None and not _may_run_unattended(*submitter):
         raise AuthorityRefusal('invalid_params')
-    # Any client may say a Hermes turn launched it: the flag only takes trust away, so it needs no
+    # Any client may say a Bear turn launched it: the flag only takes trust away, so it needs no
     # authority. ``false`` is its absence; ``true`` has a meaning only on a finite turn.
     if 'hermes_launched' in params and (type(params['hermes_launched']) is not bool
                                         or (params['hermes_launched'] and params.get('finite') is not True)):
@@ -73,7 +73,7 @@ def admit_finite(params, *, submitter=None):
 
 
 def _may_run_unattended(connection, ref):
-    """``hermes -z`` parity: main auto-approved only inside the one-shot's own process. Over the wire that
+    """``bear -z`` parity: main auto-approved only inside the one-shot's own process. Over the wire that
     is the private local bootstrap ticket (no dashboard / remote identity), the session's creator (no
     operator attach) and a CLI-surface session (never a Desktop, TUI, ACP or Bot Chat others watch)."""
     from gateway.session_policy import policy_for_source

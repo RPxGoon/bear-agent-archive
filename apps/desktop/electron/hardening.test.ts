@@ -925,7 +925,7 @@ test('resolveReadableFileForIpc blocks common sensitive files', async () => {
   }
 })
 
-test('resolveReadableFileForIpc blocks Hermes credential stores in the home and every profile', async () => {
+test('resolveReadableFileForIpc blocks Bear credential stores in the home and every profile', async () => {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-creds-'))
   const hermesHome = path.join(tempDir, 'hermes-home')
 
@@ -956,7 +956,7 @@ test('resolveReadableFileForIpc blocks Hermes credential stores in the home and 
       }
     }
 
-    // Ordinary Hermes files and same-named project files stay previewable.
+    // Ordinary Bear files and same-named project files stay previewable.
     const allowed = [path.join(hermesHome, 'config.yaml'), path.join(tempDir, 'project', 'auth.json')]
 
     for (const filePath of allowed) {
@@ -986,7 +986,7 @@ function trySymlink(target: string, link: string, type?: 'dir' | 'file' | 'junct
   }
 }
 
-test('resolveReadableFileForIpc blocks a link outside the home that resolves to a Hermes store', async () => {
+test('resolveReadableFileForIpc blocks a link outside the home that resolves to a Bear store', async () => {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-creds-link-'))
   const hermesHome = path.join(tempDir, 'hermes-home')
 
@@ -1008,7 +1008,7 @@ test('resolveReadableFileForIpc blocks a link outside the home that resolves to 
   }
 })
 
-test('resolveReadableFileForIpc blocks relocated Hermes stores read through their real path', async () => {
+test('resolveReadableFileForIpc blocks relocated Bear stores read through their real path', async () => {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-creds-moved-'))
   const hermesHome = path.join(tempDir, 'hermes-home')
   const workHome = path.join(tempDir, 'data', 'work-home')
@@ -1059,7 +1059,7 @@ test('resolveReadableFileForIpc blocks relocated Hermes stores read through thei
   }
 })
 
-test('sensitiveFileBlockReason re-resolves relocated Hermes stores at most once per window', () => {
+test('sensitiveFileBlockReason re-resolves relocated Bear stores at most once per window', () => {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-creds-ttl-'))
   const hermesHome = path.join(tempDir, 'hermes-home')
   const vaultDir = path.join(tempDir, 'data', 'vault')
@@ -1179,25 +1179,25 @@ test('resolveDirectoryForIpc accepts directory symlinks or junctions', async () 
 
 test('homeRelativeAttachmentCandidates tries the home dir and the HERMES_HOME attachments dir', () => {
   const candidates = homeRelativeAttachmentCandidates(
-    'AppData/Local/hermes/attachments/foo.xlsx',
+    'AppData/Local/bear/attachments/foo.xlsx',
     '/Users/alice',
-    '/Users/alice/AppData/Local/hermes'
+    '/Users/alice/AppData/Local/bear'
   )
 
   assert.deepEqual(candidates, [
-    path.join('/Users/alice', 'AppData/Local/hermes/attachments/foo.xlsx'),
-    path.join('/Users/alice/AppData/Local/hermes', 'attachments', 'foo.xlsx')
+    path.join('/Users/alice', 'AppData/Local/bear/attachments/foo.xlsx'),
+    path.join('/Users/alice/AppData/Local/bear', 'attachments', 'foo.xlsx')
   ])
 })
 
 test('homeRelativeAttachmentCandidates normalizes Windows backslashes before joining', () => {
   const candidates = homeRelativeAttachmentCandidates(
-    'AppData\\Local\\hermes\\attachments\\foo.xlsx',
+    'AppData\\Local\\bear\\attachments\\foo.xlsx',
     '/Users/alice',
     '/Users/alice/.hermes'
   )
 
-  assert.equal(candidates[0], path.join('/Users/alice', 'AppData/Local/hermes/attachments/foo.xlsx'))
+  assert.equal(candidates[0], path.join('/Users/alice', 'AppData/Local/bear/attachments/foo.xlsx'))
 })
 
 test('homeRelativeAttachmentCandidates returns nothing for an absolute path', () => {

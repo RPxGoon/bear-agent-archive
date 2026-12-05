@@ -2,7 +2,7 @@
 
 Only `reg delete` / `Remove-ItemProperty -Force` were gated; `reg add`, `setx` and
 `Set-ItemProperty` mutated persistent machine state with no prompt. Read verbs must stay quiet,
-and `hermes approvals suggest` must never propose a registry-write class for the allowlist.
+and `bear approvals suggest` must never propose a registry-write class for the allowlist.
 """
 
 import os

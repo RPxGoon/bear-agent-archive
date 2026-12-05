@@ -211,7 +211,7 @@ describe('spawnRelaunch', () => {
     }
   )
 
-  // Started from another app's AppImage (an AppImage terminal), Hermes inherits
+  // Started from another app's AppImage (an AppImage terminal), Bear inherits
   // that app's APPDIR/APPIMAGE and its mount on PATH and EDITOR; app.relaunch
   // kept them, so a restart must not strip half of that env.
   it.skipIf(process.platform !== 'linux')("keeps another app's AppImage env intact", async () => {
@@ -299,7 +299,7 @@ describe('mountFreeEnv', () => {
   })
 
   it('leaves a mount inherited from another AppImage alone', () => {
-    // A .deb Hermes started from a terminal AppImage inherits the terminal's APPIMAGE and APPDIR.
+    // A .deb Bear started from a terminal AppImage inherits the terminal's APPIMAGE and APPDIR.
     const terminal = {
       APPIMAGE: '/home/x/Term.AppImage',
       APPDIR: '/tmp/.mount_TermCd34',

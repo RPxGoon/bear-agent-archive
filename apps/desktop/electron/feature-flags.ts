@@ -11,7 +11,7 @@ const featureFlags = {
 
 export type FeatureFlags = { [K in keyof typeof featureFlags]: boolean }
 
-/** Desktop's SSH connections attach to the remote host's own gateway (`hermes gateway attach`,
+/** Desktop's SSH connections attach to the remote host's own gateway (`bear gateway attach`,
  *  ssh-gateway-attach.ts) instead of starting a private `serve --isolated` there. Off unless the
  *  launch argv carries `--ssh-gateway-attach`; main reads it once at startup. */
 export function sshGatewayAttachEnabled(argv: readonly string[]): boolean {

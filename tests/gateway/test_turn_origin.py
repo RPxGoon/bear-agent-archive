@@ -1,4 +1,4 @@
-"""``turn_origin()`` names a Hermes producer only where that producer said so.
+"""``turn_origin()`` names a Bear producer only where that producer said so.
 
 Execution trust (``internal``) is not an origin: a Bot Chat delivery, a restart's resume of a
 person's interrupted turn and a late /steer drained after a wake all run ``internal`` or under a
@@ -19,7 +19,7 @@ from tests.waiting import async_wait_until
 
 PERSON = {'id': 'uid:1000', 'name': 'Mark', 'is_bot': False}
 BOT = {'id': 'bot:cto', 'name': 'cto', 'is_bot': True}
-PEER_DM_TRANSPORT = 'api-peer-dm'  # the actor ``hermes peer dm`` is admitted as (``api_server_bot_chat``)
+PEER_DM_TRANSPORT = 'api-peer-dm'  # the actor ``bear peer dm`` is admitted as (``api_server_bot_chat``)
 
 
 @pytest_asyncio.fixture

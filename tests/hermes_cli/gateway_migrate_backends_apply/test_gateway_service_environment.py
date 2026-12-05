@@ -1,6 +1,6 @@
 """The environment the gateway's service will start with, which the ``.env`` sign-in template check compares
 against the old backend's. A first move installs the gateway's service, so the service the move creates is
-modelled: the user manager's environment plus the ``Environment=`` lines ``hermes gateway install`` writes
+modelled: the user manager's environment plus the ``Environment=`` lines ``bear gateway install`` writes
 (or the LaunchAgent's ``EnvironmentVariables``). An installed unit's own ``UnsetEnvironment=`` is applied last,
 as systemd does, on the gateway's side and the old backend's. Follow-up to #157403.
 """

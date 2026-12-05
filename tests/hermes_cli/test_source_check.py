@@ -146,7 +146,7 @@ def test_target_worktree_owns_admission_and_fork_comparison(installation, monkey
 
 def test_bare_git_off_path_reads_through_the_updaters_git(installation, monkeypatch, tmp_path):
     """Desktop passes a bare ``git`` when it found none; a Windows install's only git is PM's
-    store copy, off PATH outside ``hermes update``. The check must read HEAD through that git."""
+    store copy, off PATH outside ``bear update``. The check must read HEAD through that git."""
     import shutil
 
     from hermes_cli import update_pause_record
@@ -746,7 +746,7 @@ def test_an_unfetched_release_is_judged_from_github(installation, tmp_path, monk
 @pytest.mark.platforms("posix")
 def test_an_unfetched_release_costs_no_missing_object_lookup(installation, tmp_path, monkeypatch):
     """On a partial clone git 2.39-2.43 spends ~30 s walking every promisor pack before it reports
-    an object missing, lazy fetch disabled or not (#148759), so `hermes --version` took 40 s. The
+    an object missing, lazy fetch disabled or not (#148759), so `bear --version` took 40 s. The
     git here behaves that way for the unfetched release; the check, real release resolver included,
     still holds it, promptly."""
     from hermes_cli.source_check import check_for_updates

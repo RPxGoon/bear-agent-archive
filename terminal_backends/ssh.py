@@ -110,7 +110,7 @@ class SSHEnvironment(BaseEnvironment):
                  probe_only: bool = False, sync_files: bool = True, persistent: bool = True):
         from terminal_backends.config import coerce_ssh_remote_cwd
 
-        # cwd may be a raw terminal.cwd naming a directory on the machine running Hermes; coercion is
+        # cwd may be a raw terminal.cwd naming a directory on the machine running Bear; coercion is
         # idempotent, so callers that already coerced are unaffected.
         super().__init__(cwd=coerce_ssh_remote_cwd(cwd, "ssh"), timeout=timeout, persist_env=persistent)
         self.host, self.user, self.port, self.key_path = host, user, port, key_path
@@ -218,7 +218,7 @@ class SSHEnvironment(BaseEnvironment):
         return "/root" if self.user == "root" else f"/home/{self.user}"
 
     def _ensure_remote_dirs(self) -> None:
-        """Create base ~/.hermes directory tree on remote in one SSH call."""
+        """Create base ~/.bear directory tree on remote in one SSH call."""
         base = f"{self._remote_home}/.hermes"
         self._run_ssh(quoted_mkdir_command([base, f"{base}/skills", f"{base}/credentials", f"{base}/cache"]),
                       timeout=10)

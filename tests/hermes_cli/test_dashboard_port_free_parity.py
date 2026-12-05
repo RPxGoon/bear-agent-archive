@@ -1,4 +1,4 @@
-"""``hermes dashboard`` / ``hermes serve`` for a user who never moved to the gateway.
+"""``bear dashboard`` / ``bear serve`` for a user who never moved to the gateway.
 
 Naming this home's gateway as the holder of the requested port costs a round trip on the gateway's
 control socket (bounded at 2 s against a slow gateway), so it is asked only once the port is known
@@ -24,8 +24,8 @@ from tests.hermes_cli.live_gateway import (
 
 pytestmark = pytest.mark.platforms("linux")
 
-_OLD_HINT = ("  Port {port} on 127.0.0.1 is already in use — likely another 'hermes serve' / 'hermes dashboard' "
-             "backend or the Hermes gateway. Stop the other process, or pass --port <other> "
+_OLD_HINT = ("  Port {port} on 127.0.0.1 is already in use — likely another 'bear serve' / 'bear dashboard' "
+             "backend or the Bear gateway. Stop the other process, or pass --port <other> "
              "(--port 0 picks a free ephemeral port).")
 
 
@@ -41,7 +41,7 @@ def gateway(tmp_path_factory):
 
 @pytest.fixture
 def plain_env(tmp_path):
-    """A home that never ran a gateway, but holds the ``gateway.lock`` an older Hermes left (mode 0644)."""
+    """A home that never ran a gateway, but holds the ``gateway.lock`` an older Bear left (mode 0644)."""
     home, user = tmp_path / "state", tmp_path / "user"
     home.mkdir(mode=0o700)
     user.mkdir()
@@ -105,7 +105,7 @@ def test_status_with_its_port_free_never_asks_the_gateway(gateway, tmp_path):
                           env=gateway.env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=120,
                           check=False)
     assert proc.returncode == 0, proc.stdout
-    assert not any(line.startswith("The Hermes gateway") for line in proc.stdout.splitlines()), proc.stdout
+    assert not any(line.startswith("The Bear gateway") for line in proc.stdout.splitlines()), proc.stdout
     assert _control_socket(gateway) not in unix_connects(log)
 
 

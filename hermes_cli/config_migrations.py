@@ -47,7 +47,7 @@ def support_floor_message() -> str:
     return (
         f"This config predates version {SUPPORT_FLOOR_VERSION} (~2 years old) "
         "and can no longer be auto-migrated. Back up "
-        f"{display_hermes_home()}/config.yaml and run `hermes setup` to "
+        f"{display_hermes_home()}/config.yaml and run `bear setup` to "
         f"regenerate, or manually set _config_version: {SUPPORT_FLOOR_VERSION} "
         "after reviewing the changelog.")
 
@@ -363,7 +363,7 @@ def _migrate_to_21(results: dict[str, Any], quiet: bool) -> None:
         f"{len(grandfathered)} existing plugin(s) into plugins.enabled"
         if grandfathered else
         "  ✓ Plugins now opt-in: no existing plugins to grandfather. "
-        "Use `hermes plugins enable <name>` to activate.")
+        "Use `bear plugins enable <name>` to activate.")
     _commit(
         config, results, quiet,
         f"plugins.enabled (opt-in allow-list, {len(grandfathered)} grandfathered)", message)
@@ -371,7 +371,7 @@ def _migrate_to_21(results: dict[str, Any], quiet: bool) -> None:
 
 def _migrate_to_23(results: dict[str, Any], quiet: bool) -> None:
     # 22 → 23: seed curator defaults + create logs/curator/. Older configs never wrote the curator
-    # section; deep-merge made it work but users could not see/edit it and `hermes curator status`
+    # section; deep-merge made it work but users could not see/edit it and `bear curator status`
     # had no stable logs dir. Only keys the user hasn't set are written.
     _c = _cfg()
     DEFAULT_CONFIG = _c.DEFAULT_CONFIG
@@ -413,7 +413,7 @@ def _migrate_to_23(results: dict[str, Any], quiet: bool) -> None:
             if not quiet:
                 print(
                     f"  ✓ {'Curator' if label == 'curator' else label} settings now available "
-                    f"({', '.join(added)}) — edit via `hermes config set`")
+                    f"({', '.join(added)}) — edit via `bear config set`")
 
 
 def _migrate_to_29(results: dict[str, Any], quiet: bool) -> None:
@@ -571,7 +571,7 @@ def _migrate_to_39(results: dict[str, Any], quiet: bool) -> None:
             config, results, quiet,
             "removed retired 'bfl' toolset from saved toolset lists",
             "  ✓ Removed the retired BFL FLUX 3 toolset from saved toolset "
-            "lists — video generation now lives under `hermes tools` → "
+            "lists — video generation now lives under `bear tools` → "
             "Video Generation (Nous Subscription or FAL).")
 
 
@@ -645,14 +645,14 @@ def _migrate_to_45(results: dict[str, Any], quiet: bool) -> None:
         config, results, quiet,
         f"enabled the connections toolset for {platforms}",
         f"  ✓ Enabled the Connections toolset (Gmail, Linear, Notion, local MCP servers) for {platforms}. "
-        "Uncheck Connections in `hermes tools` to turn it off.")
+        "Uncheck Connections in `bear tools` to turn it off.")
 
 
 def _migrate_to_46(results: dict[str, Any], quiet: bool) -> None:
     # 45 → 46: the profile editor used to switch an MCP server off with `disabled: true`, a key no
     # runtime reader consults, so the server kept running. Carry that choice over to `enabled:
     # false` (the key every reader uses) and drop `disabled`, so the editor and runtime agree.
-    # `disabled: true` wins over an explicit `enabled: true`: `hermes mcp add` writes that, and the
+    # `disabled: true` wins over an explicit `enabled: true`: `bear mcp add` writes that, and the
     # old editor only added `disabled`, so letting `enabled` win would skip nearly every server.
     from tools.mcp.models import _parse_boolish
 
@@ -730,7 +730,7 @@ _migrate_to_44 = functools.partial(_rewrite_stale_defaults, section="curator", r
      "  ✓ curator.stale_after_days 30→14 — unused skills are flagged stale after two weeks."),
     ("archive_after_days", 90, 30, "curator.archive_after_days=30 (was: 90)", (
         "  ✓ curator.archive_after_days 90→30 — skills unused for a month are archived to skills/.archive/ "
-        "(recoverable with `hermes curator restore`). Set it back to 90 to keep the old window.")),
+        "(recoverable with `bear curator restore`). Set it back to 90 to keep the old window.")),
 ))
 
 
@@ -738,7 +738,7 @@ _RETIRED_TIRITH_KEYS = ("tirith_enabled", "tirith_path", "tirith_timeout", "tiri
 
 
 def _migrate_to_50(results: dict[str, Any], quiet: bool) -> None:
-    # 49 → 50: the bundled tirith scanner left Hermes. Nothing reads its keys now, so they are
+    # 49 → 50: the bundled tirith scanner left Bear. Nothing reads its keys now, so they are
     # dropped; nothing replaces them.
     config = read_raw_config()
     security = config.get("security")
@@ -750,11 +750,11 @@ def _migrate_to_50(results: dict[str, Any], quiet: bool) -> None:
     for key in present:
         del security[key]
     _commit(config, results, quiet, "removed security.tirith_* (scanner no longer bundled)",
-            "  ✓ Removed security.tirith_* — the tirith scanner is no longer bundled with Hermes.")
+            "  ✓ Removed security.tirith_* — the tirith scanner is no longer bundled with Bear.")
 
 
 #: The line cli-config.yaml.example seeded (9e6f34a76e24) into every installer/Docker config. Its
-#: trailing comment intact with the value is the only byte-level proof Hermes wrote a "5m": the
+#: trailing comment intact with the value is the only byte-level proof Bear wrote a "5m": the
 #: pre-c717be8ded71 migrations and pre-98488c4be49e save_config wrote the same bare value a user
 #: types to pin the tier, so a bare "5m" is kept.
 _TEMPLATE_CACHE_TTL_LINE = re.compile(
@@ -788,7 +788,7 @@ def _prompt_caching_child_lines(text: str) -> list[str]:
 
 def _migrate_to_54(results: dict[str, Any], quiet: bool) -> None:
     # 53 → 54: prompt_caching.cache_ttl defaults to "auto" (1h for human-paced sessions, 5m for
-    # machine-paced ones). A "5m" still on the template's seeded line is Hermes' copy, not a choice,
+    # machine-paced ones). A "5m" still on the template's seeded line is Bear's copy, not a choice,
     # and is dropped; any other "5m" may be the user's pin and stays (with a notice).
     config = read_raw_config()
     section = config.get("prompt_caching")
@@ -836,7 +836,7 @@ _MOA_CODEX_REPLACEMENT = "gpt-6.1-sol"
 def _migrate_to_56(results: dict[str, Any], quiet: bool) -> None:
     # 55 → 56: the default MoA preset's Codex advisor was gpt-5.5, which Codex with ChatGPT sign-in
     # retired on 2026-10-14 (HTTP 400 on every fan-out). The MoA editors save the whole preset map,
-    # so Hermes' copy sits in config.yaml files where it reads as a choice. A Codex slot naming it is
+    # so Bear's copy sits in config.yaml files where it reads as a choice. A Codex slot naming it is
     # dead whoever wrote it, so it moves to OpenAI's named replacement; every other slot is kept.
     from hermes_cli.model_retirement import model_retirement
     from hermes_cli.moa_config import _reference_slots
@@ -863,7 +863,7 @@ def _migrate_to_56(results: dict[str, Any], quiet: bool) -> None:
                 f"moa.presets reference openai-codex:{_MOA_CODEX_REPLACEMENT} ({', '.join(dict.fromkeys(moved))})",
                 f"  ✓ MoA preset(s) {', '.join(dict.fromkeys(moved))}: the openai-codex {_RETIRED_MOA_CODEX_DEFAULT} "
                 f"advisor (retired from Codex with ChatGPT sign-in) now uses {_MOA_CODEX_REPLACEMENT}. "
-                "On Free/Go plans pick gpt-6-luna with `hermes moa configure`.")
+                "On Free/Go plans pick gpt-6-luna with `bear moa configure`.")
 
 
 def disable_suspicious_mcp_servers(results: dict[str, Any], quiet: bool) -> None:
@@ -1018,7 +1018,7 @@ MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], bool], None]], ...] = (
     (49, _migrate_to_49),
     # 49 → 50: security.tirith_* dropped; the bundled scanner is gone (see _migrate_to_50).
     (50, _migrate_to_50),
-    # 50 → 51: cron.bot_chat_delivery_timeout_seconds is gone with the local `hermes chat`
+    # 50 → 51: cron.bot_chat_delivery_timeout_seconds is gone with the local `bear chat`
     # fallback lane it bounded. Bot Chat deliveries are admitted to the running gateway and
     # settle on its durable receipt; there is no cron-side turn left to time out.
     (51, functools.partial(
@@ -1053,7 +1053,7 @@ MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], bool], None]], ...] = (
 #: ``_config_version`` is current-schema content that was never stamped (installers seed it from
 #: cli-config.yaml.example; targeted writers never stamp), so it gets only these: every other step
 #: decides by a value or an absence that, in such a file, is the user's own choice. v13 is left
-#: out: it clears OPENAI_MODEL from .env, a generic name Hermes never reads but the user's tools may.
+#: out: it clears OPENAI_MODEL from .env, a generic name Bear never reads but the user's tools may.
 #: v41 is left out too: it rewrites profile SOUL.md on a heading match, an artifact whose
 #: provenance the config stamp says nothing about. v56 is in: a retired model id is dead whoever
 #: wrote it.
@@ -1105,7 +1105,7 @@ def run_migrations(
                     # creation, unattended update) discard ``results``: this log line is the
                     # pass's one warning.
                     warning = (f"config migration to v{target_ver} failed: {exc}. It and the steps after "
-                               "it run again on the next start (`hermes doctor` shows it)")
+                               "it run again on the next start (`bear doctor` shows it)")
                     results.setdefault("warnings", []).append(warning)
                     logger.warning("%s", warning)
                     if not quiet:

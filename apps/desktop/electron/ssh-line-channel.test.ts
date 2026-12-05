@@ -287,13 +287,13 @@ describe('SshConnection.openLines', () => {
 
     const conn: any = new SshConnection({ host: 'box', user: 'me' }, { spawnFn, mux: true, controlDir: '/tmp/d', sshBinary: '/usr/bin/ssh' })
     conn._posixRemote = true
-    const stream: RemoteLineStream = conn.openLines("hermes gateway tickets --serve --json")
+    const stream: RemoteLineStream = conn.openLines("bear gateway tickets --serve --json")
 
     expect(calls).toHaveLength(1)
     expect(calls[0].command).toBe('/usr/bin/ssh')
     expect(calls[0].options.stdio).toEqual(['pipe', 'pipe', 'pipe'])
     expect(calls[0].args).toContain(`ControlPath=${conn.controlPath}`)
-    expect(calls[0].args.at(-1)).toMatch(/^sh -c '.*hermes gateway tickets --serve --json.*'$/)
+    expect(calls[0].args.at(-1)).toMatch(/^sh -c '.*bear gateway tickets --serve --json.*'$/)
     expect(conn._lineStreams.size).toBe(1)
 
     const closes: any[] = []
@@ -307,7 +307,7 @@ describe('SshConnection.openLines', () => {
     const spawnFn = vi.fn(() => fakeChild())
     const conn: any = new SshConnection({ host: 'box', user: 'me' }, { spawnFn, mux: false })
     await conn.close()
-    expect(() => conn.openLines('hermes gateway tickets --serve --json')).toThrow('closed')
+    expect(() => conn.openLines('bear gateway tickets --serve --json')).toThrow('closed')
     expect(spawnFn).not.toHaveBeenCalled()
   })
 
@@ -316,7 +316,7 @@ describe('SshConnection.openLines', () => {
     const spawnFn = vi.fn(() => child)
     const conn: any = new SshConnection({ host: 'box', user: 'me' }, { spawnFn, mux: false })
     conn._posixRemote = false
-    conn.openLines('hermes gateway tickets --serve --json')
-    expect((spawnFn.mock.calls[0] as any)[1].at(-1)).toBe('hermes gateway tickets --serve --json')
+    conn.openLines('bear gateway tickets --serve --json')
+    expect((spawnFn.mock.calls[0] as any)[1].at(-1)).toBe('bear gateway tickets --serve --json')
   })
 })

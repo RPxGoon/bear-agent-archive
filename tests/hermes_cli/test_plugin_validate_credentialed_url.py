@@ -1,5 +1,5 @@
 """A plugin that sends credentials through ``open_credentialed_url`` — the redirect-safe opener the
-plugin docs point to — gets no private-import warning from ``hermes plugins validate``."""
+plugin docs point to — gets no private-import warning from ``bear plugins validate``."""
 
 from __future__ import annotations
 

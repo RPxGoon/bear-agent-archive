@@ -1,18 +1,18 @@
 ---
 title: Classic gateway client
-description: How hermes chat / --cli attach to the gateway authority
+description: How bear chat / --cli attach to the gateway authority
 ---
 
 # Classic gateway client (initial migration)
 
-Normal `hermes --cli`, `hermes chat`, `hermes chat -q '…' -Q`, and top-level
-`hermes -z '…'` use the gateway authority. Direct `cli.main` chat launches also
+Normal `bear --cli`, `bear chat`, `bear chat -q '…' -Q`, and top-level
+`bear -z '…'` use the gateway authority. Direct `cli.main` chat launches also
 hand off before constructing a local agent. Local bootstrap uses the canonical
 ensure lifecycle and a single-use private control ticket, not service installation.
-An explicit `HERMES_TUI_GATEWAY_URL` remains remote-only: failed connection or
+An explicit `BEAR_TUI_GATEWAY_URL` remains remote-only: failed connection or
 authentication never launches a local replacement.
 
-`hermes profile create` uses the same dial (`hermes_cli/profile_provision_gateway.py`): a ready
+`bear profile create` uses the same dial (`hermes_cli/profile_provision_gateway.py`): a ready
 owner for the terminal's profile (discovery only, never started for this) or the URL's gateway
 runs `profiles.create` in the connection's profile and returns the receipt the CLI prints
 (`report`). With no owner, or a local one that predates those fields (`-32601` / `4000`), the CLI
@@ -23,7 +23,7 @@ never by the gateway, and only when the profile the gateway made is the director
 on this machine (a loopback URL alone is not enough: a tunnel or container can serve another home).
 
 The client prints the persisted `Session:` ID to stderr. Resume with
-`hermes --cli chat --resume ID`. Input is admitted with a fresh `input_id`; events
+`bear --cli chat --resume ID`. Input is admitted with a fresh `input_id`; events
 and final replies come from the authority. `/quit`, `/exit`, `/detach`, EOF and
 closing the terminal detach only. `/stop` sends an execution-generation-fenced
 interrupt. Pending approvals display `/approve ID once|deny|…`; clarification
@@ -49,7 +49,7 @@ the `Resume this session with:` block (see Launch options); `-Q` prints the repl
 alone. Exit status is 0 for a completed
 admission, 1 for failed execution/connection, 2 for unsupported frontend options,
 3 for a pending control that requires interactive reattachment or a turn lost in a
-gateway crash (clear it with `hermes sessions discard <id> --yes`), and 130 for a
+gateway crash (clear it with `bear sessions discard <id> --yes`), and 130 for a
 keyboard detach. A pending control does not imply cancellation. `-z` no longer
 implicitly bypasses approval policy.
 
@@ -69,7 +69,7 @@ rejects.
 `hermes_cli/gateway_chat.py`): `--model`, `--provider`, `--base-url`, `--api-key`
 (memory-only, never persisted), `--reasoning`, `--toolsets`, `--max-turns`,
 `--skills` (rendered once into the frozen prompt), `--checkpoints`, `--yolo`,
-`--accept-hooks` (also `HERMES_ACCEPT_HOOKS=1`), `--pass-session-id`,
+`--accept-hooks` (also `BEAR_ACCEPT_HOOKS=1`), `--pass-session-id`,
 `--ignore-rules`, `--ignore-user-config` and `--safe-mode` (both need an explicit
 `--model`; safe mode runs the turn in an isolated worker that never reads the
 profile). Also accepted: `--source <label>`, `--resume <id-or-title>`, `-c <title>`,
@@ -78,21 +78,21 @@ stream-json`, `-z ... --usage-file`, bare `-c` (this terminal's breadcrumb sessi
 else the most recent CLI session), `--resume latest` (most recent CLI session, this
 workspace first; both resolved by the owner, `session.resume latest='cli'`) and
 `--list-tools` / `--list-toolsets` (print the catalog and exit; no session). `chat -q`
-without `-Q` ends with main's `Resume this session with: hermes --resume <id>` block.
+without `-Q` ends with main's `Resume this session with: bear --resume <id>` block.
 
 **Refused with exit 2** (`_UNSUPPORTED` plus the selection checks in
 `validate_options`); the error names where each capability lives now:
 
 | Option | Why | Use instead |
 |---|---|---|
-| `-w` / `--worktree` | Worktree creation is a launcher-side step the authority does not expose | `hermes --tui -w` |
-| `--image` | No client-side attachment staging on this path | attach in `hermes --tui` or Desktop |
+| `-w` / `--worktree` | Worktree creation is a launcher-side step the authority does not expose | `bear --tui -w` |
+| `--image` | No client-side attachment staging on this path | attach in `bear --tui` or Desktop |
 | `--run-budget` | No per-launch run budget in the creation contract | `agent.run_budget_seconds` in config.yaml |
-| `-v` / `--verbose` | Display-only; the client has no verbose renderer | `hermes logs --follow` (the refusal also names `hermes chat --tui -v`, whose canonical Ink path does not yet carry the flag) |
+| `-v` / `--verbose` | Display-only; the client has no verbose renderer | `bear logs --follow` (the refusal also names `bear chat --tui -v`, whose canonical Ink path does not yet carry the flag) |
 | `--no-restore-cwd` | The gateway keeps the session's frozen cwd | `--in <dir>` |
 | `--create-if-missing` without `-c <name>` | Nothing to create by name | `-c <name> --create-if-missing` |
 
-`--compact` is not a `hermes chat` option (argparse rejects it); a direct `cli.main`
+`--compact` is not a `bear chat` option (argparse rejects it); a direct `cli.main`
 hand-off refuses it and names `display.compact`.
 
 ## Current parity limits — not full classic CLI parity
@@ -105,7 +105,7 @@ it does not acquire or mint remote credentials.
 
 `tests/hermes_cli/test_gateway_chat_native.py` exercises native tmux/PTY classic
 fresh input, detach, persisted-ID resume and one-shot through the ordinary daemon
-with a loopback model, isolated HOME/HERMES_HOME and caller cwd. Constructor
+with a loopback model, isolated HOME/BEAR_HOME and caller cwd. Constructor
 instrumentation records no client AIAgent, writable session store or GatewayRunner. The test
 also denies an invalid approval choice, then reconnects and consents before a real
 terminal effect on an owned fixture. Stale-control/active-Stop native coverage and

@@ -27,7 +27,7 @@ def test_session_store_default_db_uses_runtime_hermes_home(tmp_path, monkeypatch
 
     Regression for an import-time default-path freeze: a store path resolved
     before a fixture redirected HERMES_HOME pinned every default store at the
-    developer's real ~/.hermes/state.db.
+    developer's real ~/.bear/state.db.
     """
     config = GatewayConfig()
     fake_home = tmp_path / "alt_hermes_home"

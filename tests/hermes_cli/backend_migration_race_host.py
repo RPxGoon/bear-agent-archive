@@ -1,4 +1,4 @@
-"""Run the real ``hermes`` CLI entry point in a real process against the engine tests' fake host.
+"""Run the real ``bear`` CLI entry point in a real process against the engine tests' fake host.
 
 ``python -m tests.hermes_cli.backend_migration_race_host gateway migrate --backends ...`` is ``hermes
 gateway migrate --backends ...`` with ``SystemHost`` replaced by ``FakeHost`` from

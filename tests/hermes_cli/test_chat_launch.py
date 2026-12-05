@@ -22,13 +22,13 @@ def test_exit_summary_names_the_launchers_command(tmp_path, monkeypatch, capsys)
                       {'role': 'assistant', 'content': 'a'})
         seed_session(db, '20261110_120001_empty0', 'tui')
 
-    print_exit_summary('20261110_120000_abc123', command='hermes demo')
+    print_exit_summary('20261110_120000_abc123', command='bear demo')
     out = capsys.readouterr().out
-    assert '  hermes demo --resume 20261110_120000_abc123\n' in out
-    assert '  hermes demo -c "Demo chat"\n' in out
+    assert '  bear demo --resume 20261110_120000_abc123\n' in out
+    assert '  bear demo -c "Demo chat"\n' in out
     assert '--tui' not in out
 
-    print_exit_summary('20261110_120001_empty0', command='hermes demo')
+    print_exit_summary('20261110_120001_empty0', command='bear demo')
     assert capsys.readouterr().out == ''
 
 

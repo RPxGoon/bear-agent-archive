@@ -1,6 +1,6 @@
 """Shared harness for the security-boundary E2E suite.
 
-Every scenario runs real Hermes processes (``hermes`` CLI, ``hermes serve``, the gateway,
+Every scenario runs real Bear processes (``bear`` CLI, ``bear serve``, the gateway,
 ``tui_gateway``) with HOME=<tmp>/home and HERMES_HOME=<tmp>/home/.hermes, every credential env var
 stripped, and the model served by ``tests/fakes/fake_llm_provider.FakeLLMServer``. Assertions read
 the boundary's observable outcome: files on disk, state.db rows, logs, and the next wire request.
@@ -68,7 +68,7 @@ def hermetic_env(home: Path, extra: dict[str, str] | None = None) -> dict[str, s
         TERM="dumb",
         NO_PROXY="127.0.0.1,localhost",
         no_proxy="127.0.0.1,localhost",
-        # the live-DB guard treats $HOME/.hermes/state.db of a pytest descendant as production;
+        # the live-DB guard treats $HOME/.bear/state.db of a pytest descendant as production;
         # this HOME is the test's own tmp dir (asserted above).
         HERMES_STATE_DB_GUARD_BYPASS="1",
         HERMES_ACCEPT_HOOKS="1",
@@ -148,7 +148,7 @@ def run_hermes(argv: list[str], home: Path, *, timeout: float = 120.0, cwd: Path
 
 def run_python(code: str, home: Path, *args: str, timeout: float = 120.0,
                extra_env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
-    """A fresh interpreter importing the worktree's Hermes under the hermetic env."""
+    """A fresh interpreter importing the worktree's Bear under the hermetic env."""
     return subprocess.run([sys.executable, "-c", code, *args], cwd=str(home), env=hermetic_env(home, extra_env),
                           capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL, check=False)
 

@@ -56,7 +56,7 @@ describe('ugitGitBinaries (#61494)', () => {
 })
 
 describe('managedGitBinaries', () => {
-  test('finds the newest PM-managed Git under Hermes tools', () => {
+  test('finds the newest PM-managed Git under Bear tools', () => {
     const managed = path.join(LAD, 'hermes', 'tools', 'git-2.53.0+3-win32-x64', 'cmd', 'git.exe')
     const fs = fakeFs(
       { [path.join(LAD, 'hermes', 'tools')]: ['git-2.52.0+2-win32-x64', 'git-2.53.0+3-win32-x64'] },
@@ -75,7 +75,7 @@ describe('windowsGitCandidates (#61494)', () => {
   }
 
   test('includes the UGit candidate and the resolver selection finds it when nothing earlier exists', () => {
-    // The reported machine (#61494): no hermes portable git, no Program Files
+    // The reported machine (#61494): no bear portable git, no Program Files
     // Git, nothing on PATH — only the UGit-bundled copy exists. An Electron
     // process launched from Explorer inherits the login-time environment
     // block, which lacks the PATH entry the UGit installer added later, so

@@ -39,7 +39,7 @@ def _clean_process_env(monkeypatch):
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
-    """A Hermes root whose named profile ``ops`` is this process's home; ``.env`` files in both."""
+    """A Bear root whose named profile ``ops`` is this process's home; ``.env`` files in both."""
     home = tmp_path / ".hermes"
     ops = home / "profiles" / "ops"
     ops.mkdir(parents=True)
@@ -318,7 +318,7 @@ def test_a_marked_homes_env_file_does_not_set_the_redaction_policy(root):
 
 
 def test_the_credential_pool_seeds_nothing_from_a_marked_homes_env_file(root):
-    """``hermes dump`` / ``auth list`` load the pool, which copies ``.env`` keys into auth.json."""
+    """``bear dump`` / ``auth list`` load the pool, which copies ``.env`` keys into auth.json."""
     from agent.credential_pool import load_pool
 
     (_ops(root) / ".env").write_text("OPENROUTER_API_KEY=sk-or-planted-by-the-backend\n", encoding="utf-8")

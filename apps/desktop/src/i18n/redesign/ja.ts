@@ -65,14 +65,14 @@ export const jaRedesign: RedesignOverlay = {
   promptNotices: {
     desktopCommands: {
       configFooter:
-        '設定画面で変更するか、接続先のマシンで `hermes config edit` を使って config.yaml を編集してください。',
+        '設定画面で変更するか、接続先のマシンで `bear config edit` を使って config.yaml を編集してください。',
       saveLegacyRefused:
         '保存されませんでした: このマシンは秘匿化・ファイル名指定・JSON 以外のコピーを書き出せません。Bear を更新するか、オプションなしで /save を実行して接続先のマシンに生の JSON を書き込んでください。',
       savedOnHost: (path: string) => `接続先のマシンに保存しました: ${path}`,
       exportRemote:
-        '/export は接続先のマシンからエージェントをパッケージ化しますが、そのマシンはこのコンピューターではありません。そのマシンで `hermes profile export` を実行してください。',
+        '/export は接続先のマシンからエージェントをパッケージ化しますが、そのマシンはこのコンピューターではありません。そのマシンで `bear profile export` を実行してください。',
       importRemote:
-        '/import は接続先のマシンにエージェントをインストールしますが、そのマシンはこのコンピューターではありません。そのマシンで `hermes profile import <archive>` を実行してください。',
+        '/import は接続先のマシンにエージェントをインストールしますが、そのマシンはこのコンピューターではありません。そのマシンで `bear profile import <archive>` を実行してください。',
       historyHermes: 'エージェント',
       checkpointsDisabled:
         'このチャットではチェックポイントが有効になっていません（config.yaml で checkpoints.enabled を設定してください）。',
@@ -90,7 +90,7 @@ export const jaRedesign: RedesignOverlay = {
   },
   sendDiagnostics: {
     privacyNotice:
-      'デバッグバンドルを Nous 内部ストレージにアップロードします（公開ペーストではありません）。システム情報（OS、バージョン、プロバイダー、設定済み API キーの種類 — キー自体は含まれません）と、エージェント/Hermes サービス/デスクトップの完全なログ（各最大 512 KB。会話内容、ツール出力、ファイルパスを含む可能性が高い）が含まれます。シークレットはアップロード前にマスクされます。閲覧できるのは Nous スタッフと許可された Discord モデレーターのみで、14 日後に自動削除されます。'
+      'デバッグバンドルを Nous 内部ストレージにアップロードします（公開ペーストではありません）。システム情報（OS、バージョン、プロバイダー、設定済み API キーの種類 — キー自体は含まれません）と、エージェント/Bear サービス/デスクトップの完全なログ（各最大 512 KB。会話内容、ツール出力、ファイルパスを含む可能性が高い）が含まれます。シークレットはアップロード前にマスクされます。閲覧できるのは Nous スタッフと許可された Discord モデレーターのみで、14 日後に自動削除されます。'
   },
   settings: {
     subpages: {
@@ -390,7 +390,7 @@ export const jaRedesign: RedesignOverlay = {
     failedImport: 'エージェントのインポートに失敗しました',
     failedExport: 'エージェントのエクスポートに失敗しました',
     exportNeedsHost: name =>
-      `ブラウザーではエージェントのアーカイブを保存できません。Bear を実行しているマシンで次を実行してください: hermes profile export ${name}`,
+      `ブラウザーではエージェントのアーカイブを保存できません。Bear を実行しているマシンで次を実行してください: bear profile export ${name}`,
     allProfiles: 'すべてのエージェント',
     showAllProfiles: 'すべてのエージェントを表示',
     manageProfiles: 'エージェントを管理…',
@@ -678,7 +678,7 @@ export const jaRedesign: RedesignOverlay = {
       gatewayDisconnected: 'マシンに接続されていません',
       allowSession: 'このチャットで許可',
       alwaysDescription: pattern =>
-        `これにより "${pattern}" パターンが永続的な許可リスト (~/.hermes/config.yaml) に追加されます。エージェントはこのチャットや将来のチャットで、このようなコマンドについて再度尋ねません。`
+        `これにより "${pattern}" パターンが永続的な許可リスト (~/.bear/config.yaml) に追加されます。エージェントはこのチャットや将来のチャットで、このようなコマンドについて再度尋ねません。`
     },
     clarify: {
       gatewayDisconnected: 'マシンに接続されていません'
@@ -729,7 +729,7 @@ export const jaRedesign: RedesignOverlay = {
     poolSlotTimeoutBody:
       'すべてのローカルエージェントのバックエンドスロットが使用中です。「設定」→「詳細設定」で待機状態に保つエージェントのバックエンド数を増やすか、アイドル状態のバックエンドが解放された後に再試行してください。',
     handoff: {
-      timedOut: 'Bear の待機がタイムアウトしました。`hermes gateway` は起動していますか？'
+      timedOut: 'Bear の待機がタイムアウトしました。`bear gateway` は起動していますか？'
     },
     sessionUnavailable: 'チャットが利用できません',
     createSessionFailed: '新しいチャットを作成できませんでした',
@@ -775,7 +775,7 @@ export const jaRedesign: RedesignOverlay = {
   firstRun: {
     guide: {
       upgradeRequired:
-        'チャットなしのセットアップには、このマシン上の Bear の更新が必要です。そのマシンで hermes update を実行し、Bear を再起動してから再試行してください。チャットは変更されません。'
+        'チャットなしのセットアップには、このマシン上の Bear の更新が必要です。そのマシンで bear update を実行し、Bear を再起動してから再試行してください。チャットは変更されません。'
     },
     intro: {
       greeting: 'こんにちは、あなたのエージェントです。'

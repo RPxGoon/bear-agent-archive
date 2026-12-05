@@ -185,7 +185,7 @@ def test_cached_client_lookup_never_selects_from_the_entry_pool(tmp_path, monkey
     class _Pool:
         provider = "custom:my-litellm"
 
-        def entries(self):  # an `hermes auth add` row the entry owns, bound to its origin (#130410)
+        def entries(self):  # an `bear auth add` row the entry owns, bound to its origin (#130410)
             return [SimpleNamespace(source="manual", base_url="https://proxy.example.test/v1")]
 
         def has_credentials(self):
@@ -237,7 +237,7 @@ def test_dual_surface_anthropic_entry_gets_its_own_key(tmp_path, monkeypatch):
 
 
 def test_named_entry_sends_the_main_turn_key_when_a_pool_row_and_key_env_both_exist(tmp_path, monkeypatch):
-    """Main resolution takes a pooled key (`hermes auth add`) before the entry's key_env; aux took
+    """Main resolution takes a pooled key (`bear auth add`) before the entry's key_env; aux took
     key_env first, so one provider/model/URL was billed to two different keys (#117743)."""
     from agent.credential_pool import PooledCredential, custom_provider_pool_key_candidates, load_pool
     from hermes_cli.runtime_provider import resolve_runtime_provider

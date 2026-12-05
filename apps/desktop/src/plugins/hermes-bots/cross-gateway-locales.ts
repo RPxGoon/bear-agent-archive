@@ -5,13 +5,13 @@ export interface CrossGatewayGroupMessages {
   gatewayMembership: string
   checkingPeers: string
   peerCheckFailed: (connection: string, local?: boolean) => string
-  /** The owner's Hermes cannot run group chats at all. */
+  /** The owner's Bear cannot run group chats at all. */
   ownerUpdateRequired: (place: string) => string
   /** The owner's gateway cannot seat bots from other computers. */
   ownerCannotSeatPeers: (place: string) => string
   /** A selected bot's own computer is not connected to this Desktop. */
   peerRouteMissing: string
-  /** A bot's connection now reaches another Hermes installation than the bot came from. */
+  /** A bot's connection now reaches another Bear installation than the bot came from. */
   peerGatewayChanged: (place: string) => string
   /** A bot's machine is offline: Manage groups cannot change its rooms. */
   groupsOffline: (connection: string, bot: string) => string
@@ -32,7 +32,7 @@ export const CROSS_GATEWAY_GROUP_LOCALES = {
     checkingPeers: 'Checking that every computer in this group chat is ready…',
     peerCheckFailed: (connection, local = false) => `Could not check ${local ? 'this device' : connection}. Make sure Bear is running there, then retry.`,
     ownerUpdateRequired: place => `Bear on ${place} is too old to run group chats. Update Bear there, then retry.`,
-    ownerCannotSeatPeers: place => `Bear on ${place} can’t seat bots from other computers yet. Update Bear there and run its gateway (hermes gateway run), then retry.`,
+    ownerCannotSeatPeers: place => `Bear on ${place} can’t seat bots from other computers yet. Update Bear there and run its gateway (bear gateway run), then retry.`,
     peerRouteMissing: 'A selected bot’s computer isn’t connected. Reconnect it, then retry.',
     peerGatewayChanged: place => `${place} now runs a different Bear installation than this bot came from. Reconnect it, then retry.`,
     groupsOffline: (connection, bot) => `${connection} is offline — reconnect to change ${bot}’s groups.`,
@@ -49,7 +49,7 @@ export const CROSS_GATEWAY_GROUP_LOCALES = {
     checkingPeers: 'このグループチャットのすべてのコンピューターの準備ができているか確認しています…',
     peerCheckFailed: (connection, local = false) => `${local ? 'このデバイス' : connection} を確認できませんでした。そこで Bear が動作していることを確認してから、再試行してください。`,
     ownerUpdateRequired: place => `${place} の Bear が古いため、グループチャットを実行できません。そこで Bear を更新してから、再試行してください。`,
-    ownerCannotSeatPeers: place => `${place} の Bear は、まだほかのコンピューターのボットを参加させられません。そこで Bear を更新し、ゲートウェイ（hermes gateway run）を実行してから、再試行してください。`,
+    ownerCannotSeatPeers: place => `${place} の Bear は、まだほかのコンピューターのボットを参加させられません。そこで Bear を更新し、ゲートウェイ（bear gateway run）を実行してから、再試行してください。`,
     peerRouteMissing: '選択したボットのコンピューターが接続されていません。再接続してから、再試行してください。',
     peerGatewayChanged: place => `${place} は、このボットとは別の Bear インストールで動作しています。再接続してから、再試行してください。`,
     groupsOffline: (connection, bot) => `${connection} はオフラインです。${bot} のグループを変更するには再接続してください。`,
@@ -66,7 +66,7 @@ export const CROSS_GATEWAY_GROUP_LOCALES = {
     checkingPeers: '正在检查此群聊中的每台电脑是否已就绪…',
     peerCheckFailed: (connection, local = false) => `无法检查 ${local ? '此设备' : connection}。请确认那里的 Bear 正在运行，然后重试。`,
     ownerUpdateRequired: place => `${place} 上的 Bear 版本太旧，无法运行群聊。请在那里更新 Bear，然后重试。`,
-    ownerCannotSeatPeers: place => `${place} 上的 Bear 暂时无法让其他电脑上的机器人加入。请在那里更新 Bear 并运行其网关（hermes gateway run），然后重试。`,
+    ownerCannotSeatPeers: place => `${place} 上的 Bear 暂时无法让其他电脑上的机器人加入。请在那里更新 Bear 并运行其网关（bear gateway run），然后重试。`,
     peerRouteMissing: '所选机器人的电脑未连接。请重新连接，然后重试。',
     peerGatewayChanged: place => `${place} 现在运行的 Bear 安装与此机器人来源的不同。请重新连接，然后重试。`,
     groupsOffline: (connection, bot) => `${connection} 已离线——重新连接后才能更改 ${bot} 的群组。`,
@@ -83,7 +83,7 @@ export const CROSS_GATEWAY_GROUP_LOCALES = {
     checkingPeers: '正在檢查此群組聊天中的每台電腦是否已就緒…',
     peerCheckFailed: (connection, local = false) => `無法檢查 ${local ? '此裝置' : connection}。請確認那裡的 Bear 正在執行，然後再試一次。`,
     ownerUpdateRequired: place => `${place} 上的 Bear 版本太舊，無法執行群組聊天。請在那裡更新 Bear，然後再試一次。`,
-    ownerCannotSeatPeers: place => `${place} 上的 Bear 暫時無法讓其他電腦上的機器人加入。請在那裡更新 Bear 並執行其閘道（hermes gateway run），然後再試一次。`,
+    ownerCannotSeatPeers: place => `${place} 上的 Bear 暫時無法讓其他電腦上的機器人加入。請在那裡更新 Bear 並執行其閘道（bear gateway run），然後再試一次。`,
     peerRouteMissing: '所選機器人的電腦未連線。請重新連線，然後再試一次。',
     peerGatewayChanged: place => `${place} 現在執行的 Bear 安裝與此機器人來源的不同。請重新連線，然後再試一次。`,
     groupsOffline: (connection, bot) => `${connection} 已離線——重新連線後才能變更 ${bot} 的群組。`,
@@ -100,7 +100,7 @@ export const CROSS_GATEWAY_GROUP_LOCALES = {
     checkingPeers: 'جارٍ التحقق من جاهزية كل جهاز في محادثة المجموعة هذه…',
     peerCheckFailed: (connection, local = false) => `تعذّر التحقق من ${local ? 'هذا الجهاز' : connection}. تأكد من أن Bear يعمل هناك، ثم أعد المحاولة.`,
     ownerUpdateRequired: place => `إصدار Bear على ${place} قديم جدًا لتشغيل محادثات المجموعة. حدّث Bear هناك، ثم أعد المحاولة.`,
-    ownerCannotSeatPeers: place => `لا يستطيع Bear على ${place} بعدُ ضمّ روبوتات من أجهزة أخرى. حدّث Bear هناك وشغّل بوابته (hermes gateway run)، ثم أعد المحاولة.`,
+    ownerCannotSeatPeers: place => `لا يستطيع Bear على ${place} بعدُ ضمّ روبوتات من أجهزة أخرى. حدّث Bear هناك وشغّل بوابته (bear gateway run)، ثم أعد المحاولة.`,
     peerRouteMissing: 'جهاز أحد الروبوتات المحددة غير متصل. أعد الاتصال به، ثم أعد المحاولة.',
     peerGatewayChanged: place => `يعمل ${place} الآن بتثبيت Bear مختلف عن الذي جاء منه هذا الروبوت. أعد الاتصال به، ثم أعد المحاولة.`,
     groupsOffline: (connection, bot) => `${connection} غير متصل — أعد الاتصال لتغيير مجموعات ${bot}.`,
@@ -117,7 +117,7 @@ export const CROSS_GATEWAY_GROUP_LOCALES = {
     checkingPeers: 'Проверяем, готов ли каждый компьютер этого группового чата…',
     peerCheckFailed: (connection, local = false) => `Не удалось проверить ${local ? 'это устройство' : connection}. Убедитесь, что там запущен Bear, и повторите.`,
     ownerUpdateRequired: place => `Bear на ${place} слишком старый для групповых чатов. Обновите там Bear и повторите.`,
-    ownerCannotSeatPeers: place => `Bear на ${place} пока не может принимать ботов с других компьютеров. Обновите там Bear, запустите его шлюз (hermes gateway run) и повторите.`,
+    ownerCannotSeatPeers: place => `Bear на ${place} пока не может принимать ботов с других компьютеров. Обновите там Bear, запустите его шлюз (bear gateway run) и повторите.`,
     peerRouteMissing: 'Компьютер одного из выбранных ботов не подключён. Переподключите его и повторите.',
     peerGatewayChanged: place => `На ${place} теперь работает другая установка Bear, не та, из которой этот бот. Переподключите его и повторите.`,
     groupsOffline: (connection, bot) => `${connection} не в сети — переподключитесь, чтобы изменить группы ${bot}.`,
@@ -134,7 +134,7 @@ export const CROSS_GATEWAY_GROUP_LOCALES = {
     checkingPeers: 'Vérification que chaque ordinateur de cette discussion de groupe est prêt…',
     peerCheckFailed: (connection, local = false) => `Impossible de vérifier ${local ? 'cet appareil' : connection}. Vérifiez que Bear y fonctionne, puis réessayez.`,
     ownerUpdateRequired: place => `Bear sur ${place} est trop ancien pour les discussions de groupe. Mettez-y Bear à jour, puis réessayez.`,
-    ownerCannotSeatPeers: place => `Bear sur ${place} ne peut pas encore accueillir de bots d’autres ordinateurs. Mettez-y Bear à jour et lancez sa passerelle (hermes gateway run), puis réessayez.`,
+    ownerCannotSeatPeers: place => `Bear sur ${place} ne peut pas encore accueillir de bots d’autres ordinateurs. Mettez-y Bear à jour et lancez sa passerelle (bear gateway run), puis réessayez.`,
     peerRouteMissing: 'L’ordinateur d’un bot sélectionné n’est pas connecté. Reconnectez-le, puis réessayez.',
     peerGatewayChanged: place => `${place} exécute maintenant une autre installation de Bear que celle de ce bot. Reconnectez-le, puis réessayez.`,
     groupsOffline: (connection, bot) => `${connection} est hors ligne — reconnectez-le pour modifier les groupes de ${bot}.`,
@@ -151,7 +151,7 @@ export const CROSS_GATEWAY_GROUP_LOCALES = {
     checkingPeers: 'Es wird geprüft, ob jeder Computer dieses Gruppenchats bereit ist…',
     peerCheckFailed: (connection, local = false) => `${local ? 'Dieses Gerät' : connection} konnte nicht geprüft werden. Prüfen Sie, ob Bear dort läuft, und versuchen Sie es erneut.`,
     ownerUpdateRequired: place => `Bear auf ${place} ist zu alt für Gruppenchats. Aktualisieren Sie Bear dort und versuchen Sie es erneut.`,
-    ownerCannotSeatPeers: place => `Bear auf ${place} kann noch keine Bots anderer Computer aufnehmen. Aktualisieren Sie Bear dort, starten Sie sein Gateway (hermes gateway run) und versuchen Sie es erneut.`,
+    ownerCannotSeatPeers: place => `Bear auf ${place} kann noch keine Bots anderer Computer aufnehmen. Aktualisieren Sie Bear dort, starten Sie sein Gateway (bear gateway run) und versuchen Sie es erneut.`,
     peerRouteMissing: 'Der Computer eines ausgewählten Bots ist nicht verbunden. Verbinden Sie ihn neu und versuchen Sie es erneut.',
     peerGatewayChanged: place => `Auf ${place} läuft jetzt eine andere Hermes-Installation als die, von der dieser Bot stammt. Verbinden Sie ihn neu und versuchen Sie es erneut.`,
     groupsOffline: (connection, bot) => `${connection} ist offline – verbinde es neu, um die Gruppen von ${bot} zu ändern.`,
@@ -168,7 +168,7 @@ export const CROSS_GATEWAY_GROUP_LOCALES = {
     checkingPeers: 'Comprobando que cada equipo de este chat de grupo está listo…',
     peerCheckFailed: (connection, local = false) => `No se pudo comprobar ${local ? 'este dispositivo' : connection}. Comprueba que Bear se esté ejecutando allí y vuelve a intentarlo.`,
     ownerUpdateRequired: place => `Bear en ${place} es demasiado antiguo para los chats de grupo. Actualiza Bear allí y vuelve a intentarlo.`,
-    ownerCannotSeatPeers: place => `Bear en ${place} todavía no puede incorporar bots de otros equipos. Actualiza Bear allí, ejecuta su pasarela (hermes gateway run) y vuelve a intentarlo.`,
+    ownerCannotSeatPeers: place => `Bear en ${place} todavía no puede incorporar bots de otros equipos. Actualiza Bear allí, ejecuta su pasarela (bear gateway run) y vuelve a intentarlo.`,
     peerRouteMissing: 'El equipo de un bot seleccionado no está conectado. Vuelve a conectarlo y vuelve a intentarlo.',
     peerGatewayChanged: place => `${place} ejecuta ahora otra instalación de Bear distinta de la de este bot. Vuelve a conectarlo y vuelve a intentarlo.`,
     groupsOffline: (connection, bot) => `${connection} está sin conexión: vuelve a conectarlo para cambiar los grupos de ${bot}.`,

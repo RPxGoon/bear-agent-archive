@@ -1,4 +1,4 @@
-"""``hermes sessions refresh-prompts`` reaches an agent that writes through a storage interface handle, as the
+"""``bear sessions refresh-prompts`` reaches an agent that writes through a storage interface handle, as the
 messaging gateway's agents do: the next turn rebuilds the stored prompt once and persists it with the epoch."""
 
 from __future__ import annotations
