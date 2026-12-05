@@ -1865,7 +1865,7 @@ def test_oauth_system_prompt_sanitizer_preserves_docs_url():
 
     system_text = "\n".join(block["text"] for block in kwargs["system"])
     assert "Claude Code by Anthropic uses claude-code skills." in system_text
-    assert "https://hermes-agent.nousresearch.com/docs" in system_text
+    assert "https://github.com/RPxGoon/bear-agent/tree/main/website/docs" in system_text
     # Paths and repo slugs are addresses too: a subagent told to run
     # ``~/.bear/claude-code/venv/bin/python`` fails on a file that does not exist.
     assert "~/.bear/hermes-agent/venv/bin/python" in system_text

@@ -42,7 +42,7 @@ def test_main_init_shares_helper_and_no_registry_provider_gets_an_invented_env_v
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
     agent = SimpleNamespace(provider="minimax-oauth", model="m", base_url=None, api_key=None,
                             _fallback_activated=False, _explicit_provider="minimax-oauth")
-    with pytest.raises(RuntimeError, match=r"hermes auth add minimax-oauth"):
+    with pytest.raises(RuntimeError, match=r"bear auth add minimax-oauth"):
         _routed_client_kwargs(agent, None, 60)
 
     for pid, pconfig in PROVIDER_REGISTRY.items():

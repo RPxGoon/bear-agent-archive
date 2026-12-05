@@ -122,7 +122,7 @@ def test_a_missing_plugin_command_under_host_isolation_names_the_setting(tmp_pat
     home = _home(tmp_path, config=f"plugins:\n  enabled: [google-meet]\n  isolation: {isolation}\n")
     (home / "plugins" / "google-meet").mkdir(parents=True)
     monkeypatch.setenv("HERMES_HOME", str(home))
-    hint = lcm.moved_command_hint("hermes", "meet")
+    hint = lcm.moved_command_hint("bear", "meet")
     if isolation == "host":
         assert "set plugins.isolation: in_process" in hint and "Enable it" not in hint
     else:
@@ -154,5 +154,5 @@ def test_a_malformed_profile_config_still_honours_a_pinned_host_isolation(tmp_pa
     home = _home(tmp_path, config="plugins: [unclosed\n")
     (home / "plugins" / "google-meet").mkdir(parents=True)
     monkeypatch.setenv("HERMES_HOME", str(home))
-    hint = lcm.moved_command_hint("hermes", "meet")
+    hint = lcm.moved_command_hint("bear", "meet")
     assert "your administrator pins plugins.isolation: host" in hint and "Enable it" not in hint

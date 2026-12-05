@@ -25,7 +25,7 @@ class StorageFailure:
     action: str     # what to do, one sentence naming the exact command
 
 
-_DOCTOR = "Run `hermes {profile_arg}doctor --fix` to diagnose and repair."
+_DOCTOR = "Run `bear {profile_arg}doctor --fix` to diagnose and repair."
 
 # cause -> (code, gloss, action). "disk" is split by is_disk_full_error at lookup time.
 _STORAGE_FAILURES: dict[str, tuple[str, str, str]] = {
@@ -33,7 +33,7 @@ _STORAGE_FAILURES: dict[str, tuple[str, str, str]] = {
         "storage_locked",
         "the session database is locked by another Bear process",
         "Wait a moment and try again; if it persists, stop the other Bear process "
-        "(`hermes {profile_arg}gateway stop`).",
+        "(`bear {profile_arg}gateway stop`).",
     ),
     "disk_full": (
         "disk_full",
@@ -48,22 +48,22 @@ _STORAGE_FAILURES: dict[str, tuple[str, str, str]] = {
     "corrupt": (
         "storage_corrupt",
         "the session database file is damaged",
-        _DOCTOR + " Recovery: `hermes {profile_arg}sessions recover --source <state.db> --inspect-only`.",
+        _DOCTOR + " Recovery: `bear {profile_arg}sessions recover --source <state.db> --inspect-only`.",
     ),
     "session_row_missing": (
         "storage_session_missing",
         "this session's database row was deleted while the chat was still open and could not be recreated",
-        "Try again; if it persists, run `hermes {profile_arg}doctor`.",
+        "Try again; if it persists, run `bear {profile_arg}doctor`.",
     ),
     "fts_index": (
         "storage_index_corrupt",
         "the session search index is damaged (the messages themselves are intact)",
-        "Run `hermes {profile_arg}doctor --fix` (or `hermes {profile_arg}sessions repair`) to rebuild it.",
+        "Run `bear {profile_arg}doctor --fix` (or `bear {profile_arg}sessions repair`) to rebuild it.",
     ),
     "replaced": (
         "storage_replaced",
         "the session database file was replaced while Bear was running",
-        "Stop Bear (`hermes {profile_arg}gateway stop`), run `hermes {profile_arg}doctor`, then start it again.",
+        "Stop Bear (`bear {profile_arg}gateway stop`), run `bear {profile_arg}doctor`, then start it again.",
     ),
     # Code stays `storage_replaced` (GUI clients key on it); the copy names the real remedy: every writer
     # on the profile must stop, doctor names the ones still holding the retired log.
@@ -72,7 +72,7 @@ _STORAGE_FAILURES: dict[str, tuple[str, str, str]] = {
         "another Bear process still holds an old copy of the session database's write-ahead log, "
         "so Bear stopped writing to keep the file safe",
         "Nothing is lost. Quit every Bear process on this profile (Desktop app, "
-        "`hermes {profile_arg}gateway stop`, dashboard, cron), run `hermes {profile_arg}doctor` — it names "
+        "`bear {profile_arg}gateway stop`, dashboard, cron), run `bear {profile_arg}doctor` — it names "
         "any process still holding the log — then start Bear again. Do not run `doctor --fix` or delete "
         "any state.db files while they run. Guide: " + STORAGE_RECOVERY_DOCS_URL,
     ),
@@ -138,7 +138,7 @@ _SESSION_DB_CONSEQUENCE = "Sessions will not be saved until this is fixed."
 _NETWORK_DRIVE_HINT = " If the database lives on a network drive, move it to a local disk."
 _NETWORK_DRIVE_GLOSS = "the session database could not be opened; it may be on a network or unsupported drive"
 _NETWORK_DRIVE_ACTION = (
-    "Move it to a local disk (`hermes {profile_arg}doctor` shows where it is), then start Bear again."
+    "Move it to a local disk (`bear {profile_arg}doctor` shows where it is), then start Bear again."
 )
 
 
@@ -179,7 +179,7 @@ def format_session_db_unavailable(
     cause = get_last_init_error()
     if not cause:
         return (
-            f"{prefix}. {_SESSION_DB_CONSEQUENCE} Run `hermes {profile_arg}doctor` to check the "
+            f"{prefix}. {_SESSION_DB_CONSEQUENCE} Run `bear {profile_arg}doctor` to check the "
             "storage location."
         )
     failure = describe_storage_failure(cause)

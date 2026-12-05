@@ -67,7 +67,7 @@ def test_the_launcher_names_come_from_the_payload(monkeypatch):
     monkeypatch.setattr(environments, "cli_command_name", lambda _root: "hermes-canary")
     environments.cli_launcher_names.cache_clear()
     try:
-        assert environments.cli_launcher_names() == {"hermes", "hermes.exe", "hermes-canary", "hermes-canary.exe"}
+        assert environments.cli_launcher_names() == {"bear", "bear.exe", "hermes", "hermes.exe", "hermes-canary", "hermes-canary.exe"}
     finally:
         environments.cli_launcher_names.cache_clear()
 
@@ -82,7 +82,7 @@ def test_an_unreadable_manifest_keeps_the_stable_names(monkeypatch, error):
     environments.cli_launcher_names.cache_clear()
     gateway_status._gateway_command_subcommand.cache_clear()
     try:
-        assert environments.cli_launcher_names() == {"hermes", "hermes.exe"}
+        assert environments.cli_launcher_names() == {"bear", "bear.exe", "hermes", "hermes.exe"}
         assert gateway_status.looks_like_gateway_command_line("bear gateway run")
     finally:
         environments.cli_launcher_names.cache_clear()

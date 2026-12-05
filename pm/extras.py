@@ -213,7 +213,7 @@ def suppress_interactive_install_prompts():
 
 def install_hint(extra: str) -> str:
     """The one command users are told to run for a missing extra."""
-    return f"hermes pm install --extra {extra}"
+    return f"bear pm install --extra {extra}"
 
 
 def ensure_import(extra: str) -> None:

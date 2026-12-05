@@ -322,10 +322,10 @@ def _find_our_wrapper(alias: str) -> Optional[Path]:
 
 
 def _is_our_wrapper(path: Path) -> bool:
-    """True when *path* reads as a Bear-generated wrapper (``bear -p`` in its head)."""
+    """True when *path* reads as a Bear-generated wrapper (``hermes -p`` or ``bear -p`` in its head)."""
     try:
         with open(path, encoding="utf-8-sig") as f:
-            return "bear -p" in f.read(_WRAPPER_READ_LIMIT)
+            return _WRAPPER_PROFILE_RE.search(f.read(_WRAPPER_READ_LIMIT)) is not None
     except Exception:
         return False
 
@@ -534,7 +534,7 @@ def check_alias_collision(name: str) -> Optional[str]:
         return f"'{canon}' conflicts with a bear subcommand"
     from plugins.memory import list_memory_provider_names
     if canon in list_memory_provider_names():  # a memory provider registers `hermes <name>`
-        return f"'{canon}' conflicts with the `hermes {canon}` memory provider command"
+        return f"'{canon}' conflicts with the `bear {canon}` memory provider command"
     try:
         result = subprocess.run(
             ["where" if sys.platform == "win32" else "which", canon],
@@ -612,6 +612,8 @@ def find_alias_for_profile(profile_name: str) -> Optional[str]:
 # dir commonly also holds large binaries (ffmpeg, node, …) whose whole-file reads, N times,
 # dominated ``list_profiles`` (~4.5s).
 _WRAPPER_READ_LIMIT = 8192
+# Wrappers written before and after the rename exec `hermes -p <profile>` or `bear -p <profile>`.
+_WRAPPER_PROFILE_RE = re.compile(r"(?:hermes|bear) -p (\S+)")
 
 
 def build_alias_map() -> dict[str, str]:
@@ -625,7 +627,6 @@ def build_alias_map() -> dict[str, str]:
     if not wrapper_dir.is_dir():
         return result
     is_windows = sys.platform == "win32"
-    prefix = "bear -p "
     for entry in sorted(wrapper_dir.iterdir()):
         if not entry.is_file():
             continue
@@ -637,12 +638,9 @@ def build_alias_map() -> dict[str, str]:
                 content = f.read(_WRAPPER_READ_LIMIT)
         except (OSError, UnicodeDecodeError):
             continue  # UnicodeDecodeError = a binary on PATH, not a wrapper
-        idx = content.find(prefix)
-        if idx == -1:
-            continue
-        rest = content[idx + len(prefix):]
         # Profile id is the first whitespace-delimited token after the flag.
-        canon = rest.split(None, 1)[0].strip() if rest.strip() else ""
+        match = _WRAPPER_PROFILE_RE.search(content)
+        canon = match.group(1) if match else ""
         if not canon:
             continue
         canon = normalize_profile_name(canon)

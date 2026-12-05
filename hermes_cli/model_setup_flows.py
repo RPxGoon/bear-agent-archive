@@ -963,7 +963,7 @@ def _auth_add_args(provider_id: str):
 
     from hermes_cli.subcommands.auth import build_auth_parser
 
-    parser = argparse.ArgumentParser(prog="hermes")
+    parser = argparse.ArgumentParser(prog="bear")
     build_auth_parser(parser.add_subparsers(dest="command"), cmd_auth=lambda _args: None)
     return parser.parse_args(["auth", "add", provider_id])
 
