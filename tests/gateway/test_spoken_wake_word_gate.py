@@ -321,7 +321,7 @@ async def test_photon_gate_stt_never_holds_the_inbound_reader(tmp_path, monkeypa
     voice = {"type": "voice", "name": "v.ogg", "mimeType": "audio/ogg", "data": base64.b64encode(OGG).decode()}
     with patch("speech.transcription.transcriber.transcribe_audio", side_effect=slow):
         await asyncio.wait_for(adapter._on_inbound_line(line("v1", group, voice)), 2)
-        await asyncio.wait_for(adapter._on_inbound_line(line("t1", group, {"type": "text", "text": "bear later"})), 2)
+        await asyncio.wait_for(adapter._on_inbound_line(line("t1", group, {"type": "text", "text": "hermes later"})), 2)
         await asyncio.wait_for(adapter._on_inbound_line(line("s1", dm, {"type": "text", "text": "/stop"})), 2)
         assert seen == ["s1"]
         release.set()
@@ -509,7 +509,7 @@ async def test_a_group_control_command_never_waits_on_an_earlier_voice_check(tmp
     voice = {"type": "voice", "name": "v.ogg", "mimeType": "audio/ogg", "data": base64.b64encode(OGG).decode()}
     with patch("speech.transcription.transcriber.transcribe_audio", side_effect=slow):
         await asyncio.wait_for(adapter._on_inbound_line(line("v1", voice)), 2)
-        await asyncio.wait_for(adapter._on_inbound_line(line("t1", {"type": "text", "text": "bear later"})), 2)
+        await asyncio.wait_for(adapter._on_inbound_line(line("t1", {"type": "text", "text": "hermes later"})), 2)
         # Photon's group mention gate needs the wake word on a command too.
         await asyncio.wait_for(adapter._on_inbound_line(line("s1", {"type": "text", "text": "/stop hermes"})), 2)
         assert seen == ["s1"]
@@ -582,7 +582,7 @@ async def test_a_session_command_keeps_its_place_behind_an_earlier_voice_note(tm
     with patch("speech.transcription.transcriber.transcribe_audio", side_effect=slow):
         await asyncio.wait_for(adapter._on_inbound_line(line("v1", voice)), 2)
         await asyncio.wait_for(adapter._on_inbound_line(line("c1", {"type": "text", "text": command})), 2)
-        await asyncio.wait_for(adapter._on_inbound_line(line("t1", {"type": "text", "text": "bear later"})), 2)
+        await asyncio.wait_for(adapter._on_inbound_line(line("t1", {"type": "text", "text": "hermes later"})), 2)
         assert seen == []  # an inline dispatch would have landed during _on_inbound_line
         release.set()
         for _ in range(200):

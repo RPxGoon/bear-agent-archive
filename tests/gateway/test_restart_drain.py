@@ -677,14 +677,14 @@ async def test_posix_detached_restart_logs_helper_output_and_exit_status(monkeyp
     log_path = tmp_path / "logs" / "detached-restart.log"
     assert log_path.parent.is_dir()
     log_arg = shlex.quote(str(log_path))
-    assert "bear gateway restart" in shell_cmd
+    assert "hermes gateway restart" in shell_cmd
     assert f">> {log_arg} 2>&1" in shell_cmd
     assert f'echo "detached restart exited with status $?" >> {log_arg}' in shell_cmd
 
     # A log that cannot be opened must still run the helper: bash skips a command whose redirect fails.
     monkeypatch.undo()  # the real Popen runs the probe
     log_path.mkdir()  # a directory at the log path cannot be opened for append, even by root
-    probe = shell_cmd.replace("bear gateway restart", "echo helper-ran")
+    probe = shell_cmd.replace("hermes gateway restart", "echo helper-ran")
     out = subprocess.run(["bash", "-c", probe], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30, check=False)  # noqa: ASYNC221 -- the probe shell must finish before the assert
     assert "helper-ran" in out.stdout
 
