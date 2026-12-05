@@ -9,6 +9,7 @@ import { exposePluginSDK } from "./plugins";
 import { ThemeProvider } from "./themes";
 import { HERMES_BASE_PATH } from "./lib/api";
 import { startChunkLoadRecovery } from "./lib/chunk-load-recovery";
+import { WelcomeScreen } from "./components/welcome/WelcomeScreen";
 
 // Before the first render, so the first lazy route is covered too. The dev
 // server has no hashed build to go stale.
@@ -26,6 +27,7 @@ createRoot(document.getElementById("root")!).render(
           {/* Above App, so its plugin loader follows the selected profile. */}
           <ProfileProvider>
             <App />
+            <WelcomeScreen />
           </ProfileProvider>
         </SystemActionsProvider>
       </ThemeProvider>

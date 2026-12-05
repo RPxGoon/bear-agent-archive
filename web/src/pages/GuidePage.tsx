@@ -19,6 +19,7 @@ import { BearLogo } from "@/components/BearLogo";
 import { FreePrivateTag } from "@/components/LocalModelCard";
 import { DiscordGlyph } from "@/components/DiscordGlyph";
 import { DISCORD_INVITE_URL } from "@/lib/community";
+import { openWelcome } from "@/lib/welcome-state";
 import { BUILTIN_THEMES, useTheme } from "@/themes";
 
 type Icon = ComponentType<{ className?: string }>;
@@ -257,6 +258,9 @@ export default function GuidePage() {
             Your own AI agent: it chats, codes, browses, remembers, runs on a schedule and answers
             you on every messaging app. Four steps and you&apos;re up and running.
           </p>
+          <button type="button" onClick={openWelcome} className="bear-guide-cta">
+            <Sparkles className="h-3.5 w-3.5" /> Replay the welcome screen
+          </button>
         </div>
       </div>
 
