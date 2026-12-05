@@ -27,7 +27,7 @@ def windows_default_home(monkeypatch):
     monkeypatch.setenv("HOME", _PROFILE)
     monkeypatch.setenv("USERPROFILE", _PROFILE)
     monkeypatch.setenv("LOCALAPPDATA", _PROFILE + r"\AppData\Local")
-    monkeypatch.setenv("HERMES_HOME", _PROFILE + r"\AppData\Local\hermes")
+    monkeypatch.setenv("HERMES_HOME", _PROFILE + r"\AppData\Local\bear")
 
 
 class TestSpellingsOfTheHermesHome:
@@ -36,7 +36,8 @@ class TestSpellingsOfTheHermesHome:
         assert _is_dangerous("sed -i s/a/b/ C:/Users/tester/AppData/Local/bear/config.yaml") is True
 
     @pytest.mark.parametrize("target", [
-        "/c/Users/tester/AppData/Local/hermes/config.yaml",  # Git Bash drive form
+        "/c/Users/tester/AppData/Local/bear/config.yaml",  # Git Bash drive form
+        "/c/Users/tester/AppData/Local/hermes/config.yaml",  # the pre-rename name, a link to the same folder
         "/C/Users/tester/AppData/Local/hermes/config.yaml",
         "~/AppData/Local/bear/config.yaml",  # home-relative
         "$HOME/AppData/Local/bear/config.yaml",

@@ -160,7 +160,7 @@ export function migrateCommand(
 ): string {
   const given = commands?.[flag === "--status" ? "status" : "restore"];
   if (given) return given;
-  return `hermes ${profile ? `-p ${profile} ` : ""}gateway migrate --backends ${flag}`;
+  return `bear ${profile ? `-p ${profile} ` : ""}gateway migrate --backends ${flag}`;
 }
 
 /** The finding, in plain words. */
@@ -184,7 +184,7 @@ export function webappCommand(profile: string | null | undefined, commands?: Mig
   const tail = " gateway migrate --backends --restore";
   const older = commands?.restore;
   if (older?.endsWith(tail)) return `${older.slice(0, -tail.length)} webapp`;
-  return `hermes ${profile ? `-p ${profile} ` : ""}webapp`;
+  return `bear ${profile ? `-p ${profile} ` : ""}webapp`;
 }
 
 // The binds the gateway's sign-in gate leaves open as local-only.

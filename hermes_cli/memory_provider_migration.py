@@ -228,7 +228,7 @@ def _profile_command(command: str, home: Path) -> str:
     from hermes_constants import profile_name_for_home
     profile = profile_name_for_home(home)
     if profile is None or (profile == "default" and get_active_profile() == "default"):
-        return f"hermes {command}"
+        return f"bear {command}"
     return f"bear -p {profile} {command}"
 
 

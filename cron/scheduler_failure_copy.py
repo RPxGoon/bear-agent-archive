@@ -118,7 +118,7 @@ def _inherited_discontinued_login() -> tuple[str, str]:
     slug = cron_slug or str(model.get("provider") or "").strip()
     if not discontinued_login_remedy(slug):
         return "", ""
-    hermes = f"hermes {profile_cli_selector()}"
+    hermes = f"bear {profile_cli_selector()}"
     return slug, (f"{hermes}config set cron.model_provider <provider>` and its model with "
                   f"`{hermes}config set cron.model <model>" if cron_slug else "")
 

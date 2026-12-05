@@ -52,7 +52,7 @@ def _serves_this_home(item, home: Path, host) -> bool:
 def _describe(item) -> str:
     from hermes_cli.main_dashboard import _parse_dashboard_runtime
     runtime = _parse_dashboard_runtime(shlex.join(item.argv)) if item.argv else None
-    command = f"hermes {runtime[0]}" if runtime else "bear dashboard / bear serve"
+    command = f"bear {runtime[0]}" if runtime else "bear dashboard / bear serve"
     where = []
     if item.unit:
         where.append(f"{item.supervisor} {item.scope + ' ' if item.scope else ''}unit {item.unit}")

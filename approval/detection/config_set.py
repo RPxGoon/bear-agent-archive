@@ -18,11 +18,11 @@ _SHELL_WORD = r'''(?:[^\s'"]++|'[^']*+'|"[^"]*+")*+'''
 # the text (`grep -r 'bear config set' docs`) stays ungated. Option runs are ATOMIC/possessive:
 # nested `(?:\s+...)*` backtracked exponentially on long flag runs (0.34s at 30 flags).
 _HERMES_CONFIG_SET_APPROVAL_POLICY = (
-    # The program: the `bear` binary (or the macOS `ai.hermes`), or the module form
+    # The program: the `bear` launcher or the `hermes` binary it wraps (or the macOS `ai.hermes`), or the module form
     # `python -m hermes_cli.main` that the updater and the cron lifecycle guard invoke.
     # Optional leading `VAR=value` assignments (`HERMES_HOME=... bear config set ...`).
     r'(?>(?:\w++=' + _SHELL_WORD + r'[ \t]+)*)'
-    r'(?:(?:(?:[a-z]:)?[^\s:]*?/)?(?:ai\.)?hermes(?:\.exe)?\b'
+    r'(?:(?:(?:[a-z]:)?[^\s:]*?/)?(?:(?:ai\.)?hermes|bear)(?:\.exe|\.cmd)?\b'
     r'|(?:(?:[a-z]:)?[^\s:]*?/)?python[0-9.]*(?:\.exe)?\b[ \t]+(?:-[^\s]+[ \t]+)*?-m[ \t]*hermes_cli\.main\b)'
     r'(?>(?:[ \t]+(?:' + _HERMES_TOP_LEVEL_VALUE_FLAGS + r'[ \t]+[^\s]++'
     r'|--?[\w-]++(?:=[^\s]++)?))*)'  # global options before the subcommand

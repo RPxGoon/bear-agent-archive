@@ -162,6 +162,16 @@ def _rewrite_resolved_user_home(command: str) -> str:
     return _fold_home_prefixes(command, paths, "~")
 
 
+def _legacy_home_spellings(home) -> list[str]:
+    """The pre-rename name of a default data folder (``~/.hermes``, ``%LOCALAPPDATA%\\hermes``): the
+    first launch leaves it as a link to ``~/.bear``, so a write through it reaches the same files."""
+    from hermes_constants import HOME_DIR_NAME, LEGACY_HOME_DIR_NAME
+    # By string, not Path.name: a Windows home must fold on any host (the tests and remote shells).
+    spelled = str(home)
+    legacy = re.sub(rf"(?<=[\\/])(\.?){HOME_DIR_NAME}$", rf"\g<1>{LEGACY_HOME_DIR_NAME}", spelled)
+    return [legacy] if legacy != spelled else []
+
+
 def _rewrite_resolved_hermes_home(command: str) -> str:
     """Resolved HERMES_HOME -> ``~/.bear/`` so the _HERMES_CONFIG_PATH / _HERMES_ENV_PATH rules
     match Docker/gateway deployments and the platform default in every spelling a shell uses for it
@@ -169,7 +179,7 @@ def _rewrite_resolved_hermes_home(command: str) -> str:
     try:
         from hermes_constants import get_hermes_home
         home = get_hermes_home().expanduser()
-        paths = _home_spellings([str(home), str(home.resolve(strict=False))], command)
+        paths = _home_spellings([str(home), str(home.resolve(strict=False)), *_legacy_home_spellings(home)], command)
     except Exception:
         return command
     command = _fold_home_prefixes(command, paths, "~/.bear")

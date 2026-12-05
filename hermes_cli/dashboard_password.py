@@ -325,7 +325,7 @@ def _hermes_command(home) -> str:
     if Path(home).resolve() == get_default_hermes_root().resolve():
         return "bear -p default"
     profile_arg = _profile_arg(str(home))
-    return f"hermes {profile_arg}" if profile_arg else f"HERMES_HOME={shlex.quote(str(home))} hermes"
+    return f"bear {profile_arg}" if profile_arg else f"HERMES_HOME={shlex.quote(str(home))} bear"
 
 
 def _profile_scope_lines(home) -> list[str]:

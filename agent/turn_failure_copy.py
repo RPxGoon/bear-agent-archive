@@ -480,17 +480,17 @@ def oauth_relogin_command(provider: Any) -> str:
 
     slug = str(provider or "").strip().lower()
     if slug == "nous":
-        return f"hermes {profile_cli_selector()}portal"
+        return f"bear {profile_cli_selector()}portal"
     if slug == QWEN_OAUTH_PROVIDER:
         # `auth add` only re-reads the discontinued login's token file; `bear model` picks a replacement.
-        return f"hermes {profile_cli_selector()}model"
+        return f"bear {profile_cli_selector()}model"
     if _login_owned_by_external_cli(slug):
         # `auth add` refuses a plugin with no auth_handler. The plugin's own CLI login comes first:
         # `bear model` runs it too, but then saves the provider as the default.
         from hermes_cli.auth_plugin_providers import plugin_profile
 
-        return declared_login_command(plugin_profile(slug)) or f"hermes {profile_cli_selector()}model"
-    return f"hermes {profile_cli_selector()}auth add {slug} --type oauth"
+        return declared_login_command(plugin_profile(slug)) or f"bear {profile_cli_selector()}model"
+    return f"bear {profile_cli_selector()}auth add {slug} --type oauth"
 
 
 # Qwen OAuth was discontinued upstream (2026-04-15): no sign-in renews its token, so every
@@ -554,7 +554,7 @@ def auth_add_command(slug: str, *, auth_type: Optional[str] = None) -> str:
     """``hermes [-p <profile> ]auth add <slug>[ --type <auth_type>]`` for the active profile's store."""
     from hermes_constants import profile_cli_selector
 
-    return f"hermes {profile_cli_selector()}auth add {slug}" + (f" --type {auth_type}" if auth_type else "")
+    return f"bear {profile_cli_selector()}auth add {slug}" + (f" --type {auth_type}" if auth_type else "")
 
 
 def relogin_command_hint(provider: Any, agent: Any = None) -> str:
