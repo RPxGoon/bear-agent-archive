@@ -93,7 +93,7 @@ function turnFailure(payload: GatewayEventPayload | undefined, finalText: string
   }
 
   return {
-    error: coerceGatewayText(payload.error).trim() || finalText || 'Hermes reported an error',
+    error: coerceGatewayText(payload.error).trim() || finalText || 'Bear reported an error',
     partial: Boolean(payload.partial),
     surface: parseErrorSurface(payload.error_surface)
   }

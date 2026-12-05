@@ -54,13 +54,13 @@ describe('useCyclingPlaceholder', () => {
 
     const { result } = renderHook(() => useCyclingPlaceholder({ scopeKey: 'a', stopped: false }), { wrapper })
 
-    expect(result.current).toMatchObject({ animated: false, leaving: null, phrase: 'Ask Hermes anything' })
+    expect(result.current).toMatchObject({ animated: false, leaving: null, phrase: 'Ask Bear anything' })
 
     act(() => void vi.advanceTimersByTime(3_200))
 
     expect(result.current.animated).toBe(true)
-    expect(result.current.leaving).toBe('Ask Hermes anything')
-    expect(result.current.phrase).toBe('Give Hermes a task')
+    expect(result.current.leaving).toBe('Ask Bear anything')
+    expect(result.current.phrase).toBe('Give Bear a task')
 
     act(() => void vi.advanceTimersByTime(300))
     expect(result.current.leaving).toBeNull()
@@ -77,7 +77,7 @@ describe('useCyclingPlaceholder', () => {
     rerender({ stopped: true })
     act(() => void vi.advanceTimersByTime(10_000))
 
-    expect(result.current).toMatchObject({ animated: false, leaving: null, phrase: 'Ask Hermes anything' })
+    expect(result.current).toMatchObject({ animated: false, leaving: null, phrase: 'Ask Bear anything' })
   })
 
   it('restarts on another scope', () => {
@@ -89,10 +89,10 @@ describe('useCyclingPlaceholder', () => {
     )
 
     act(() => void vi.advanceTimersByTime(3_200))
-    expect(result.current.phrase).toBe('Give Hermes a task')
+    expect(result.current.phrase).toBe('Give Bear a task')
 
     rerender({ scopeKey: 'b' })
-    expect(result.current).toMatchObject({ leaving: null, phrase: 'Ask Hermes anything' })
+    expect(result.current).toMatchObject({ leaving: null, phrase: 'Ask Bear anything' })
   })
 
   it('stays static under prefers-reduced-motion', () => {
@@ -120,19 +120,19 @@ describe('useCyclingPlaceholder', () => {
 
 describe('PortalPlaceholder', () => {
   it('keeps word spaces and stays out of the accessibility tree', () => {
-    const view = render(<PortalPlaceholder animated={false} leaving={null} phrase="Ask Hermes anything" />)
+    const view = render(<PortalPlaceholder animated={false} leaving={null} phrase="Ask Bear anything" />)
     const overlay = view.container.querySelector('[data-slot="portal-composer-placeholder"]')
 
     expect(overlay?.getAttribute('aria-hidden')).toBe('true')
-    expect(overlay?.textContent).toBe('Ask Hermes anything')
+    expect(overlay?.textContent).toBe('Ask Bear anything')
     expect(overlay?.hasAttribute('data-animated')).toBe(false)
   })
 
   it('marks only an animated cycle for the enter animation', () => {
-    const view = render(<PortalPlaceholder animated leaving="Ask Hermes anything" phrase="Give Hermes a task" />)
+    const view = render(<PortalPlaceholder animated leaving="Ask Bear anything" phrase="Give Bear a task" />)
     const overlay = view.container.querySelector('[data-slot="portal-composer-placeholder"]')
 
     expect(overlay?.hasAttribute('data-animated')).toBe(true)
-    expect(view.container.querySelector('.is-leaving')?.textContent).toBe('Ask Hermes anything')
+    expect(view.container.querySelector('.is-leaving')?.textContent).toBe('Ask Bear anything')
   })
 })

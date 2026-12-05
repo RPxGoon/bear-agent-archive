@@ -19,7 +19,7 @@ export const ruDelegationRouting: DelegationRoutingTranslations = {
   plugin: 'Плагин',
   pluginMissing: 'Маршруты моделей и маршруты профилей предоставляет плагин Advanced Delegation.',
   pluginDisabled: 'Advanced Delegation установлен, но отключён для этого профиля.',
-  pluginNotLoaded: 'Advanced Delegation включён, но Hermes ещё не загрузил его. Перезапустите Hermes, чтобы завершить.',
+  pluginNotLoaded: 'Advanced Delegation включён, но Bear ещё не загрузил его. Перезапустите Bear, чтобы завершить.',
   installPlugin: 'Установить плагин',
   installUnavailable:
     'Advanced Delegation пока нет в каталоге плагинов. Установите его в разделе Возможности › Плагины.',
@@ -29,11 +29,11 @@ export const ruDelegationRouting: DelegationRoutingTranslations = {
   loadFailed: 'Не удалось загрузить маршрутизацию субагентов',
   blockedPill: 'Не работает',
   blockedDetail:
-    'Этот режим сохранён, поэтому Hermes отклоняет каждого субагента, а не переходит молча на «По умолчанию».',
+    'Этот режим сохранён, поэтому Bear отклоняет каждого субагента, а не переходит молча на «По умолчанию».',
   blockedMissing: 'Субагенты не запустятся, пока не установлен Advanced Delegation.',
   blockedDisabled: 'Субагенты не запустятся, пока Advanced Delegation не включён для этого профиля.',
   blockedNotLoaded:
-    'Субагенты не запустятся, пока Hermes не загрузит Advanced Delegation. Перезапустите Hermes, чтобы завершить.',
+    'Субагенты не запустятся, пока Bear не загрузит Advanced Delegation. Перезапустите Bear, чтобы завершить.',
   blockedUnavailable: label =>
     `Субагенты не запустятся, пока ${label} не сможет работать здесь. Его плагин сообщает, что не может.`,
   blockedUnregistered: name =>

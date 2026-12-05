@@ -963,7 +963,7 @@ describe('PluginsTab catalog UX', () => {
         '/capabilities?tab=plugins&agentProfile=workbot&connection=local'
       )
       // An installed list advertises nothing above itself.
-      expect(screen.queryByText('Extend Hermes with plugins')).toBeNull()
+      expect(screen.queryByText('Extend Bear with plugins')).toBeNull()
     })
 
     it('keeps Install from Git for an agent on another machine, which the Capabilities page cannot reach', async () => {
@@ -1302,8 +1302,8 @@ describe('PluginsTab restart-required state (HADESK-215)', () => {
   }
 
   it.each([
-    { label: 'Portal Agent Settings', redesigned: true, agentLayout: true, installedOnly: true, restartBtn: 'Restart Hermes' },
-    { label: 'Portal Capabilities cards', redesigned: true, agentLayout: false, installedOnly: false, restartBtn: 'Restart Hermes' },
+    { label: 'Portal Agent Settings', redesigned: true, agentLayout: true, installedOnly: true, restartBtn: 'Restart Bear' },
+    { label: 'Portal Capabilities cards', redesigned: true, agentLayout: false, installedOnly: false, restartBtn: 'Restart Bear' },
     { label: 'Classic List detail', redesigned: false, agentLayout: false, installedOnly: false, restartBtn: 'Restart gateway' }
   ])(
     'surfaces restart-required badge and banner in $label, clears on toggle-off, and stays scoped to its profile',
@@ -1648,7 +1648,7 @@ describe('PluginsTab restart-required state (HADESK-215)', () => {
       </I18nProvider>
     )
 
-    await restartFromBanner(rendered.container, 'Restart Hermes')
+    await restartFromBanner(rendered.container, 'Restart Bear')
 
     expect(runGatewayRestart).toHaveBeenCalledWith(owner)
   })

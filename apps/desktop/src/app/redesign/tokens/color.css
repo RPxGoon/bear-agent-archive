@@ -7,7 +7,7 @@
      clears it so its own theme supplies an untinted surface (see [data-custom-skin] below). Keeping it
      a token is what lets the default dark mode stay mathematically identical to Figma while every
      other theme paints clean. */
-  --portal-surface-tint: var(--portal-raw-blue);
+  --portal-surface-tint: var(--portal-raw-honey-tint);
   /* Brand, in the accent (blue unless the person picked another). The fill is the same in every theme
      and mode, and so is the ink on it (white, or the navy on a bright accent); thin rings, underlines
      and small brand text use the brand ink, which lightens on dark canvases and darkens on light ones

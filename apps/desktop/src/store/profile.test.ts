@@ -90,9 +90,9 @@ afterEach(() => {
   $connection.set(null)
 })
 
-it('labels the untouched default profile as Hermes without changing its id', () => {
-  expect(profileLabel({ name: 'default' })).toBe('Hermes')
-  expect(profileLabel({ display_name: '   ', name: 'default' })).toBe('Hermes')
+it('labels the untouched default profile as Bear without changing its id', () => {
+  expect(profileLabel({ name: 'default' })).toBe('Bear')
+  expect(profileLabel({ display_name: '   ', name: 'default' })).toBe('Bear')
   expect(profileLabel({ display_name: 'Home', name: 'default' })).toBe('Home')
   expect(profileLabel({ name: 'research' })).toBe('research')
 })

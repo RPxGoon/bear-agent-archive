@@ -26,17 +26,17 @@ const SYSTEM_SANS =
 const SYSTEM_MONO =
   'ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace';
 
-/** Mona Sans is loaded by index.html; the system stack is its fallback. */
+/** Inter is loaded by index.html; the system stack is its fallback. */
 const DEFAULT_TYPOGRAPHY: ThemeTypography = {
-  fontSans: `"Mona Sans", ${SYSTEM_SANS}`,
-  fontMono: SYSTEM_MONO,
+  fontSans: `"Inter", ${SYSTEM_SANS}`,
+  fontMono: `"JetBrains Mono", ${SYSTEM_MONO}`,
   baseSize: "15px",
   lineHeight: "1.55",
-  letterSpacing: "0",
+  letterSpacing: "-0.006em",
 };
 
 const DEFAULT_LAYOUT: ThemeLayout = {
-  radius: "0.5rem",
+  radius: "0.75rem",
   density: "comfortable",
 };
 
@@ -68,18 +68,18 @@ export function webPresetFromShared(
 
 export const defaultTheme: DashboardTheme = {
   name: "default",
-  label: "Hermes Teal",
-  description: "Classic dark teal — the canonical Hermes look",
+  label: "Bear Honey",
+  description: "Warm honey on deep umber — the canonical Bear look",
   palette: {
-    background: { hex: "#041c1c", alpha: 1 },
-    midground: { hex: "#ffe6cb", alpha: 1 },
+    background: { hex: "#110d0a", alpha: 1 },
+    midground: { hex: "#f6e7d4", alpha: 1 },
     foreground: { hex: "#ffffff", alpha: 0 },
-    warmGlow: "rgba(255, 189, 56, 0.35)",
-    noiseOpacity: 1,
+    warmGlow: "rgba(245, 165, 36, 0.35)",
+    noiseOpacity: 0,
   },
   typography: DEFAULT_TYPOGRAPHY,
   layout: DEFAULT_LAYOUT,
-  terminalBackground: "#000000",
+  terminalBackground: "#0b0806",
 };
 
 export const midnightTheme: DashboardTheme = {
@@ -230,8 +230,8 @@ export const nousBlueTheme: DashboardTheme = {
  */
 export const defaultLargeTheme: DashboardTheme = {
   name: "default-large",
-  label: "Hermes Teal (Large)",
-  description: "Hermes Teal with bigger fonts and roomier spacing",
+  label: "Bear Honey (Large)",
+  description: "Bear Honey with bigger fonts and roomier spacing",
   palette: defaultTheme.palette,
   typography: {
     ...DEFAULT_TYPOGRAPHY,

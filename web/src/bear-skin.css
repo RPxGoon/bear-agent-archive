@@ -1,0 +1,217 @@
+/* ------------------------------------------------------------------ */
+/* Bear Agent skin                                                     */
+/*                                                                     */
+/* The page code renders through the inherited design-system package   */
+/* (@nous-research/ui), whose look is all-caps, wide-tracked, square   */
+/* and monospaced. Rather than fork the package, this layer restyles   */
+/* its published classes: sentence case, rounded corners, soft         */
+/* surfaces and the theme's sans for inputs. Every theme inherits it;  */
+/* colours always come from the theme tokens (--midground, etc.).      */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --bear-honey: #f5a524;
+  --bear-honey-deep: #e0761a;
+  --bear-honey-soft: color-mix(in srgb, var(--bear-honey) 14%, transparent);
+  --bear-surface: color-mix(in srgb, var(--midground-base) 4%, var(--background-base));
+  --bear-surface-raised: color-mix(in srgb, var(--midground-base) 7%, var(--background-base));
+  --bear-hairline: color-mix(in srgb, var(--midground-base) 10%, transparent);
+  --bear-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+/* Typography: the DS "display" style is uppercase + wide tracking. Bear is sentence case. */
+html .text-display {
+  text-transform: none;
+  letter-spacing: -0.005em;
+}
+html [class*='tracking-[0.'],
+html .tracking-wider,
+html .tracking-widest {
+  letter-spacing: 0;
+}
+html .uppercase:not(kbd):not(.bear-keep-case) {
+  text-transform: none;
+}
+html .font-courier {
+  font-family: var(--theme-font-sans);
+}
+html h1,
+html h2,
+html h3,
+html .font-expanded,
+html .font-compressed {
+  font-family: 'Plus Jakarta Sans', var(--theme-font-sans);
+  letter-spacing: -0.015em;
+}
+
+/* Small section labels keep a quiet small-caps feel. */
+html .font-mondwest.text-xs:not([class*='bg-midground']):not([role='radio']) {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--midground-base) 70%, transparent);
+}
+
+/* Buttons: rounded, soft bevel-free fills. */
+html button.group.relative.grid {
+  border-radius: calc(var(--theme-radius) - 2px);
+  font-weight: 600;
+  box-shadow: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 120ms ease;
+}
+html button.group.relative.grid,
+html button.group.relative.grid * {
+  font-family: var(--theme-font-sans);
+}
+html button.group.relative.grid:active {
+  filter: none;
+  transform: translateY(1px);
+}
+html button.group.relative.grid.bg-midground {
+  background: linear-gradient(180deg, var(--bear-honey) 0%, var(--bear-honey-deep) 100%);
+  color: #1a120b;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 6px 16px color-mix(in srgb, var(--bear-honey) 22%, transparent);
+}
+html button.group.relative.grid.bg-midground:hover {
+  filter: brightness(1.06);
+}
+html button.group.relative.grid[class*='shadow-midground'],
+html button.group.relative.grid[class*='bg-midground/15'] {
+  box-shadow: inset 0 0 0 1px var(--bear-hairline);
+}
+
+/* Inputs, selects, textareas: rounded fields with a honey focus ring. */
+html input[class*='border-midground'],
+html textarea[class*='border-midground'],
+html button[class*='border-midground/15'][class*='h-9'],
+html [class*='border'][class*='bg-background/40'] {
+  border-radius: calc(var(--theme-radius) - 4px);
+  border-color: var(--bear-hairline);
+  background-color: color-mix(in srgb, var(--midground-base) 3%, var(--background-base));
+}
+html input:focus-visible,
+html textarea:focus-visible,
+html select:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--bear-honey) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bear-honey) 18%, transparent);
+}
+
+/* Cards and bordered panels: rounded, soft, raised. */
+html [class*='border-midground/15'][class*='bg-background-base/80'],
+html .rounded-none.border {
+  border-radius: var(--theme-radius);
+}
+html [class*='border-midground/15'][class*='bg-background-base/80'] {
+  border-color: var(--bear-hairline);
+  background: var(--bear-surface);
+  box-shadow: var(--bear-shadow);
+  overflow: hidden;
+}
+
+/* Segmented controls (role=radiogroup): a rounded track with a honey thumb. */
+html [role='radiogroup'] {
+  border-radius: calc(var(--theme-radius) - 2px);
+  overflow: hidden;
+  border-color: var(--bear-hairline);
+}
+html [role='radio'].bg-midground {
+  background: linear-gradient(180deg, var(--bear-honey), var(--bear-honey-deep));
+  color: #1a120b;
+  font-weight: 600;
+}
+
+/* Switches: pills, honey when on. */
+html button[role='switch'] {
+  border-radius: 999px;
+  border-color: var(--bear-hairline);
+}
+html button[role='switch'] > span {
+  border-radius: 999px;
+}
+html button[role='switch'][aria-checked='true'] {
+  background: linear-gradient(180deg, var(--bear-honey), var(--bear-honey-deep));
+  border-color: transparent;
+}
+html button[role='switch'][aria-checked='true'] > span {
+  background: #fffaf2;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+/* Badges: pills. */
+html span[class*='border'][class*='bg-midground/8'],
+html span[class*='border'][class*='bg-success/15'],
+html span[class*='border'][class*='bg-warning/15'],
+html span[class*='border'][class*='bg-destructive/15'],
+html span[class*='border-midground/30'][class*='bg-transparent'] {
+  border-radius: 999px;
+  padding-inline: 0.55rem;
+  font-weight: 600;
+}
+
+/* Popovers, menus, dialogs. */
+html [role='dialog'] > div[class*='border'],
+html [role='menu'],
+html [role='listbox'] {
+  border-radius: var(--theme-radius);
+  border-color: var(--bear-hairline);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+}
+
+/* Tables: quieter rules. */
+html table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+html th {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--midground-base) 65%, transparent);
+}
+
+/* Scrollbars. */
+html * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--midground-base) 18%, transparent) transparent;
+}
+
+/* Soft ambient glow behind the app canvas (the theme's warm glow). */
+.bear-canvas {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, color-mix(in srgb, var(--bear-honey) 7%, transparent), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, color-mix(in srgb, var(--bear-honey-deep) 5%, transparent), transparent 60%),
+    var(--background-base);
+}
+
+/* Sidebar navigation (App.tsx). */
+.bear-nav-link {
+  position: relative;
+  margin: 1px 0.625rem;
+  border-radius: calc(var(--theme-radius) - 2px);
+}
+.bear-nav-link[aria-current='page'] {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bear-honey) 16%, transparent), color-mix(in srgb, var(--bear-honey) 4%, transparent));
+  color: var(--midground);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bear-honey) 18%, transparent);
+}
+.bear-nav-link[aria-current='page'] svg {
+  color: var(--bear-honey);
+}
+.bear-nav-link:not([aria-current='page']):hover {
+  background: color-mix(in srgb, var(--midground-base) 6%, transparent);
+}
+
+.bear-wordmark {
+  font-family: 'Plus Jakarta Sans', var(--theme-font-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.bear-wordmark-accent {
+  background: linear-gradient(135deg, var(--bear-honey), var(--bear-honey-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

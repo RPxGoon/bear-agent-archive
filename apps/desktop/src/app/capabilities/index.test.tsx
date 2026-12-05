@@ -207,12 +207,12 @@ describe('CapabilitiesView tabs', { timeout: 60_000 }, () => {
     }
   }
 
-  it('gives the redesign two destinations: Hermes Market opens Plugins · Skills', async () => {
+  it('gives the redesign two destinations: Bear Market opens Plugins · Skills', async () => {
     expect(await tabsAt('/capabilities')).toEqual({
       order: ['Plugins', 'Skills'],
       selected: 'Plugins'
     })
-    expect(screen.getByRole('heading', { name: 'Hermes Market' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Bear Market' })).toBeTruthy()
   })
 
   it('gives Apps · Messaging to Connections, in that order (HADESK-236)', async () => {
@@ -1186,7 +1186,7 @@ describe('CapabilitiesView plugins and tab counts', { timeout: 60_000 }, () => {
 
 // HADESK-336: Hermes Market keeps the tab row page-level (tabs + view toggle) and gives each tab
 // its own tools row directly below it.
-describe('Hermes Market two-row header (HADESK-336)', { timeout: 60_000 }, () => {
+describe('Bear Market two-row header (HADESK-336)', { timeout: 60_000 }, () => {
   const slot = (name: string) => document.querySelector<HTMLElement>(`[data-slot="${name}"]`)
 
   beforeEach(() => {

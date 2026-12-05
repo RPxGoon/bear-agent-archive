@@ -68,7 +68,7 @@ function mount(route = '/', page?: ReactNode) {
 it.each([
   [en.profiles.title, '/profiles'],
   [CONNECTIONS, '/connections'],
-  ['Hermes Market', '/capabilities'],
+  ['Bear Market', '/capabilities'],
   [en.simplifiedAgents.library, '/artifacts'],
   [en.cron.title, '/cron']
 ])('opens %s using its existing destination', (label, route) => {
@@ -96,19 +96,19 @@ it('keeps the six redesign destinations in order, each with its own glyph', () =
     en.simplifiedAgents.chats,
     en.profiles.title,
     CONNECTIONS,
-    'Hermes Market',
+    'Bear Market',
     en.simplifiedAgents.library,
     en.cron.title
   ])
   expect(screen.getByRole('button', { name: CONNECTIONS }).querySelector('.codicon-symbol-misc')).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Hermes Market' }).querySelector('.codicon-plug')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Bear Market' }).querySelector('.codicon-plug')).toBeTruthy()
 })
 
 it.each(['skills', 'plugins'])(
-  'keeps Hermes Market active for its %s tab without a dropdown',
+  'keeps Bear Market active for its %s tab without a dropdown',
   tab => {
     const navigate = mount(`/capabilities?tab=${tab}`)
-    const button = screen.getByRole('button', { name: 'Hermes Market' })
+    const button = screen.getByRole('button', { name: 'Bear Market' })
     expect(button.getAttribute('aria-current')).toBe('page')
     expect(screen.queryByRole('button', { name: 'Skills' })).toBeNull()
     fireEvent.click(button)
@@ -121,7 +121,7 @@ it.each(['connectors', 'messaging'])('keeps Connections active for its %s tab', 
   const navigate = mount(`/connections?tab=${tab}`)
   const button = screen.getByRole('button', { name: CONNECTIONS })
   expect(button.getAttribute('aria-current')).toBe('page')
-  expect(screen.getByRole('button', { name: 'Hermes Market' }).hasAttribute('aria-current')).toBe(false)
+  expect(screen.getByRole('button', { name: 'Bear Market' }).hasAttribute('aria-current')).toBe(false)
   fireEvent.click(button)
   expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ route: '/connections' }))
 })
@@ -179,7 +179,7 @@ it('follows the focused chat tile instead of the workspace page underneath it', 
   )
   noteActiveTreeGroup('workspace-group')
   mount('/capabilities?tab=skills')
-  const capabilities = screen.getByRole('button', { name: 'Hermes Market' })
+  const capabilities = screen.getByRole('button', { name: 'Bear Market' })
   const chats = screen.getByRole('button', { name: 'Chats' })
   expect(capabilities.getAttribute('aria-current')).toBe('page')
   act(() => noteActiveTreeGroup('chat-group'))
@@ -274,7 +274,7 @@ describe('the open destination folds its own panel (Figma 1054:20985 / 1054:2166
   it('re-picks non-chat destinations directly without a page panel (HADESK-265)', () => {
     $widthClass.set('wide')
     const navigate = mount('/capabilities', <PanelPage />)
-    const capabilities = screen.getByRole('button', { name: 'Hermes Market' })
+    const capabilities = screen.getByRole('button', { name: 'Bear Market' })
 
     expect(capabilities.hasAttribute('aria-expanded')).toBe(false)
     fireEvent.click(capabilities)

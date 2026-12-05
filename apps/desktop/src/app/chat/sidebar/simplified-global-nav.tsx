@@ -13,7 +13,7 @@ import {
 } from 'react'
 import { useLocation } from 'react-router'
 
-import catalogWingRetro from '@/assets/catalog-wing-retro.svg'
+import bearGlyph from '@/assets/bear-glyph.svg'
 import figmaRobot from '@/assets/figma-rail-robot.svg'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
@@ -232,8 +232,9 @@ function GlobalNavWingBadge() {
       <span
         className="portal-nav-wing-glyph"
         style={{
-          WebkitMaskImage: `url(${catalogWingRetro})`,
-          maskImage: `url(${catalogWingRetro})`
+          // Quoted: a small SVG is inlined as a data URL with spaces in it.
+          WebkitMaskImage: `url("${bearGlyph}")`,
+          maskImage: `url("${bearGlyph}")`
         }}
       />
     </span>
@@ -912,7 +913,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
     },
     {
       id: 'capabilities',
-      label: 'Hermes Market',
+      label: 'Bear Market',
       icon: 'plug',
       area: 'capabilities',
       route: CAPABILITIES_ROUTE,
@@ -1049,7 +1050,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
     >
       <div className="portal-nav-header" data-slot="global-nav-header">
         <GlobalNavWingBadge />
-        <span className="portal-nav-brand">Hermes Agent</span>
+        <span className="portal-nav-brand">Bear Agent</span>
         <Tip label={t.titlebar.search}>
           <Button
             aria-hidden={progress < 1 ? true : undefined}

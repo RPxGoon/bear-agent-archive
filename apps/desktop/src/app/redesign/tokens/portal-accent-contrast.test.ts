@@ -104,12 +104,13 @@ const contrast = (a: Rgb, b: Rgb) => {
 const { accents, resolve } = readPrimitives()
 const pureWhite = rgb(resolve('--portal-raw-pure-white'))
 const black = rgb(resolve('--portal-raw-black'))
-const blue = rgb(resolve('--portal-raw-blue'))
+// The tint color.css mixes into dark surfaces (--portal-surface-tint).
+const tint = rgb(resolve('--portal-raw-honey-tint'))
 const dark = portalTheme.darkColors!
 const light = portalTheme.colors
 
 // The panels a brand mark sits on. Dark: the skin's window, stage, card and floating seeds, and the
-// conversation stage as color.css flattens it (white .05 / black .85 / blue .60 over the window).
+// conversation stage as color.css flattens it (white .05 / black .85 / tint .60 over the window).
 const darkWindow = rgb('#0a0a1a')
 
 const darkPanels: Rgb[] = [
@@ -118,7 +119,7 @@ const darkPanels: Rgb[] = [
   rgb(dark.popover),
   rgb(dark.sidebarBackground!),
   darkWindow,
-  mix(pureWhite, mix(black, mix(blue, darkWindow, 0.6), 0.85), 0.05)
+  mix(pureWhite, mix(black, mix(tint, darkWindow, 0.6), 0.85), 0.05)
 ]
 
 // Light: the canvas, its window, white veils and cards.
