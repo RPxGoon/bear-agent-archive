@@ -70,7 +70,7 @@ def _expand_hermes_home(path: str) -> Path:
 
 
 # The data folder: ``~/.bear`` (``%LOCALAPPDATA%\bear`` on Windows). Installs from before the Bear
-# rename used ``bear``; ``migrate_legacy_home`` moves that folder and leaves a link at the old name.
+# rename used ``hermes``; ``migrate_legacy_home`` moves that folder and leaves a link at the old name.
 HOME_DIR_NAME = "bear"
 LEGACY_HOME_DIR_NAME = "hermes"
 
@@ -86,15 +86,22 @@ def _platform_home_pair(environ: Mapping[str, str], user_home: Callable[[], Path
     return home / ("." + HOME_DIR_NAME + suffix), home / ("." + LEGACY_HOME_DIR_NAME + suffix)
 
 
+# (data folder, pre-rename folder) → the answer, decided once per process: every secret-file check
+# resolves it, and a hosted read must not stat this host. A remembered pre-rename folder stays right
+# after another process moves it (the move leaves a link); ``migrate_legacy_home`` forgets them all.
+_HOME_CHOICE: dict[tuple[Path, Path], Path] = {}
+
+
 def _platform_default_hermes_home(environ: Mapping[str, str], user_home: Callable[[], Path]) -> Path:
     """The platform default that *environ* names, with the literal data-directory suffix.
 
     A pre-rename folder that has not been moved yet (another process held it open on Windows, or no
     entry point has run since the update) stays the default, so its data is never stranded."""
-    home, legacy = _platform_home_pair(environ, user_home)
-    if not home.exists() and legacy.is_dir():
-        return legacy
-    return home
+    pair = _platform_home_pair(environ, user_home)
+    if pair not in _HOME_CHOICE:
+        home, legacy = pair
+        _HOME_CHOICE[pair] = legacy if not home.exists() and legacy.is_dir() else home
+    return _HOME_CHOICE[pair]
 
 
 def platform_default_home_under(user_home: str | Path) -> Path:
@@ -118,6 +125,7 @@ def migrate_legacy_home() -> None:
     Only for the platform default: an explicit HERMES_HOME (or BEAR_HOME) is the user's choice, and a
     suffixed home is an isolated side-by-side run. A failed move leaves the folder where it was, and
     ``_platform_default_hermes_home`` keeps using it. Never raises."""
+    _HOME_CHOICE.clear()
     if os.environ.get("HERMES_HOME", "").strip() or os.environ.get("HERMES_DATA_DIR_SUFFIX"):
         return
     try:

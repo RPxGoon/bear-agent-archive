@@ -208,7 +208,7 @@ def test_a_root_other_than_the_default_is_pinned_and_the_printed_line_runs_as_on
     assert line.startswith("HERMES_HOME=") and line.endswith(f" bear -p {profile} {PLAN}"), line
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    fake = bin_dir / "hermes"  # records what the shell hands `bear`
+    fake = bin_dir / "bear"  # records what the shell hands `bear`
     fake.write_text('#!/bin/sh\nprintf "%s\\n" "$HERMES_HOME" "$@"\n', encoding="utf-8")
     fake.chmod(0o755)
     env = {"PATH": f"{bin_dir}:/usr/bin:/bin"}  # the shell that types it has no HERMES_HOME of its own

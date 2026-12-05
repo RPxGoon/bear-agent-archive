@@ -2936,13 +2936,12 @@ def _hermes_home_for_target_user(target_home_dir: str) -> str:
     current_hermes_raw = os.environ.get("HERMES_HOME", "").strip()
     current_hermes = Path(current_hermes_raw).expanduser() if current_hermes_raw else get_hermes_home()
     # Keep paths lexical: resolving a non-existent path can bake a different HERMES_HOME into the unit.
-    current_default = platform_default_home_under(Path.home())
     target_default = platform_default_home_under(target_home_dir)
-    try:
-        # Default ~/.bear or a profile/subdir of it → preserve the relative structure under the target.
-        return str(target_default / current_hermes.relative_to(current_default))
-    except ValueError:
-        return str(current_hermes)  # Completely custom path (not under ~/.bear) — keep as-is
+    # Default ~/.bear (or a pre-rename ~/.hermes) or a profile/subdir of it → the same structure under the target.
+    for current_default in (platform_default_home_under(Path.home()), Path.home() / ".hermes"):
+        if current_hermes.is_relative_to(current_default):
+            return str(target_default / current_hermes.relative_to(current_default))
+    return str(current_hermes)  # Completely custom path (not under ~/.bear) — keep as-is
 
 
 def _build_service_path_dirs(project_root: Path | None = None) -> list[str]:
