@@ -709,6 +709,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-raw-blue` | `#f5a524` | ″ | Bear Agent: the brand is honey. The name stays `blue` so every role that reads it follows. |
 | `--portal-raw-honey-deep` | `#e0761a` | ″ | The honey's deep end (the brand badge gradient) and its soft glow. |
 | `--portal-raw-brand-glow` | `rgb(245 165 36 / 0.28)` | ″ |  |
+| `--portal-raw-honey-tint` | `#8a4a10` | ″ | The tint the dark surfaces mix in: a deep amber, so the umber stays warm without lifting the panels enough to cost any accent its AA contrast (portal-accent-contrast.test.ts). |
 | `--portal-raw-blue-ink-dark` | `#ffbf5c` | ″ | The blue lightened to AA for thin marks (rings, links, counts) on navy. |
 | `--portal-raw-honey-ink-light` | `#8f5200` | ″ | The honey darkened to AA for brand text on light panels. |
 | `--portal-raw-violet` | `#6d28d9` | ″ | "Make it yours" (Onboarding 18695:18059): the seven other colours the brand gesture can wear, in the swatches' order. Each is a fill, the ink on it, the brand ink on light and the brand ink on navy. Deep fills (violet, pink, red, orange) take white ink and are their own light ink; bright ones (yellow, green, cyan: Figma's secondary colours as drawn) take the navy ink and a darkened light ink. Every set keeps the blue's contrast duties: 4.5:1 for the on-brand ink, the brand ink on every light and dark panel, and the text on a brand selection (portal-accent-contrast.test.ts). |
@@ -797,7 +798,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 
 | Token | Dark | Light | Note |
 |---|---|---|---|
-| `--portal-surface-tint` | `var(--portal-raw-blue)` | ″ | The one tint the dark surfaces mix in. The Portal skin paints Figma's navy with it; a custom skin clears it so its own theme supplies an untinted surface (see [data-custom-skin] below). Keeping it a token is what lets the default dark mode stay mathematically identical to Figma while every other theme paints clean. |
+| `--portal-surface-tint` | `var(--portal-raw-honey-tint)` | ″ | The one tint the dark surfaces mix in. The Portal skin paints Figma's navy with it; a custom skin clears it so its own theme supplies an untinted surface (see [data-custom-skin] below). Keeping it a token is what lets the default dark mode stay mathematically identical to Figma while every other theme paints clean. |
 | `--portal-surface-brand` | `var(--portal-raw-accent)` | ″ | Brand, in the accent (blue unless the person picked another). The fill is the same in every theme and mode, and so is the ink on it (white, or the navy on a bright accent); thin rings, underlines and small brand text use the brand ink, which lightens on dark canvases and darkens on light ones for contrast. |
 | `--portal-text-on-brand` | `var(--portal-raw-accent-on)` | ″ |  |
 | `--portal-surface-brand-hover` | `color-mix(in srgb, var(--portal-surface-brand) 86%, var(--ui-base))` | ″ | A brand-filled card under the pointer (the sidebar's Create an Account): a step toward the ink. |
@@ -1235,7 +1236,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-sidebar-machine-radius` | `12px` | ″ |  |
 | `--portal-sidebar-machine-pad` | `0.3125rem` | ″ |  |
 | `--portal-sidebar-machine-head` | `3.25rem` | ″ |  |
-| `--portal-sidebar-agent-inset` | `0.25rem` | ″ | Agent cards (16292:15592): radius 9, 6px leading pad (12 to the name past the 32px tile), 16px trailing, 12px over and under, a soft drop shadow. The open agent is the brand slab, white .10 / black .40 / blue (#2E2EA8); the others white .10 / black .60 / blue .30 (16292:15630). Both carry the CRT texture at 5% colour-dodge. Light draws both as blue .10 on white .80 under a 1px brand rule, the open one solid brand, the others brand .10 (16292:25188, 16292:25226), the texture at 90%. |
+| `--portal-sidebar-agent-inset` | `0.25rem` | ″ | Agent cards (16292:15592): radius 9, 6px leading pad (12 to the name past the 32px tile), 16px trailing, 12px over and under, a soft drop shadow. The open agent is the brand slab, white .10 / black .64 / honey (deep enough that its white name holds AA); the others white .10 / black .60 / blue .30 (16292:15630). Both carry the CRT texture at 5% colour-dodge. Light draws both as blue .10 on white .80 under a 1px brand rule, the open one solid brand, the others brand .10 (16292:25188, 16292:25226), the texture at 90%. |
 | `--portal-sidebar-agent-radius` | `9px` | ″ |  |
 | `--portal-sidebar-agent-pad-block` | `0.75rem` | ″ |  |
 | `--portal-sidebar-agent-pad-start` | `0.375rem` | ″ |  |
@@ -1246,7 +1247,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-sidebar-agent-avatar-radius` | `var(--portal-radius-round)` | ″ |  |
 | `--portal-sidebar-agent-shadow` | `0 1px 4px var(--portal-raw-shadow-20)` | `0 0 transparent` |  |
 | `--portal-sidebar-agent-fill` | `color-mix( in srgb, var(--portal-raw-pure-white) 10%, color-mix(in srgb, var(--portal-raw-black) 60%, color-mix(in srgb, var(--portal-raw-blue) 30%, transparent)) )` | `color-mix( in srgb, var(--portal-raw-blue) 10%, color-mix(in srgb, var(--portal-raw-pure-white) 80%, transparent) )` |  |
-| `--portal-sidebar-agent-fill-open` | `color-mix( in srgb, var(--portal-raw-pure-white) 10%, color-mix(in srgb, var(--portal-raw-black) 40%, var(--portal-raw-blue)) )` | `var(--portal-sidebar-agent-fill)` |  |
+| `--portal-sidebar-agent-fill-open` | `color-mix( in srgb, var(--portal-raw-pure-white) 10%, color-mix(in srgb, var(--portal-raw-black) 64%, var(--portal-raw-blue)) )` | `var(--portal-sidebar-agent-fill)` |  |
 | `--portal-sidebar-agent-rule` | `transparent` | `color-mix(in srgb, var(--portal-raw-blue) 10%, transparent)` |  |
 | `--portal-sidebar-agent-rule-open` | `transparent` | `var(--portal-raw-blue)` |  |
 | `--portal-sidebar-agent-hover` | `var(--portal-raw-ink-4)` | ″ |  |
