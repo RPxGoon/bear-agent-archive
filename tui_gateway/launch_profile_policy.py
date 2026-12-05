@@ -26,6 +26,8 @@ import threading
 from pathlib import Path
 from typing import Dict, Iterator, Optional
 
+from hermes_constants import _get_platform_default_hermes_home
+
 logger = logging.getLogger(__name__)
 
 _lock = threading.Lock()
@@ -162,7 +164,7 @@ def _servable_profile_homes() -> set:
     homes = {Path(home).resolve() for name, home in profiles_to_serve(
                  multiplex=True, include_standalone=True, include_parked=True, include_run_elsewhere=True)
              if name == "default" or named_profile_has_servable_identity(home)}
-    homes.add(Path(os.environ.get("HERMES_HOME") or Path.home() / ".hermes").resolve())
+    homes.add(Path(os.environ.get("HERMES_HOME") or _get_platform_default_hermes_home()).resolve())
     return homes
 
 

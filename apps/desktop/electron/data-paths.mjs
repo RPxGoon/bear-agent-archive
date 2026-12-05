@@ -23,13 +23,34 @@ function normalizeHermesHomeRoot(hermesHome, pathModule) {
   return resolved
 }
 
-export function platformDefaultHermesHome(home, env = process.env, platform = process.platform) {
-  const suffix = env.HERMES_DATA_DIR_SUFFIX || ''
-  if (platform === 'win32') {
-    const base = (env.LOCALAPPDATA || '').trim() || path.win32.join(home, 'AppData', 'Local')
-    return path.win32.join(base, 'hermes') + suffix
+/** Bear Agent's settings are spelled BEAR_*; the app and its backend read them as HERMES_*. Move each
+ * BEAR_X onto HERMES_X unless that is set too, and drop the BEAR_X copy so a setting the app removes for
+ * a child stays removed (mirrors hermes_bootstrap.apply_bear_env_aliases; the Python backend hands
+ * BEAR_* copies to the scripts it runs). */
+export function applyBearEnvAliases(env = process.env) {
+  for (const [key, value] of Object.entries(env)) {
+    if (!key.startsWith('BEAR_') || key.length <= 'BEAR_'.length) {
+      continue
+    }
+    const name = `HERMES_${key.slice('BEAR_'.length)}`
+    if (value !== undefined && env[name] === undefined) {
+      env[name] = value
+    }
+    delete env[key]
   }
-  return path.posix.join(home, '.hermes') + suffix
+}
+
+/** The data folder: ~/.bear (%LOCALAPPDATA%\bear on Windows). A pre-rename `hermes` folder that the
+ * backend has not moved yet (hermes_constants.migrate_legacy_home) stays the default while it is the only
+ * one, when the caller can probe directories. */
+export function platformDefaultHermesHome(home, env = process.env, platform = process.platform, directoryExists = () => false) {
+  const suffix = env.HERMES_DATA_DIR_SUFFIX || ''
+  const [paths, base, dot] = platform === 'win32'
+    ? [path.win32, (env.LOCALAPPDATA || '').trim() || path.win32.join(home, 'AppData', 'Local'), '']
+    : [path.posix, home, '.']
+  const current = paths.join(base, `${dot}bear`) + suffix
+  const legacy = paths.join(base, `${dot}hermes`) + suffix
+  return !directoryExists(current) && directoryExists(legacy) ? legacy : current
 }
 
 export function resolveDesktopUserData(defaultPath, env = process.env) {
@@ -54,7 +75,7 @@ export function resolveDesktopHermesHome({ home, env = process.env, platform = p
       return normalizeHermesHomeRoot(registryHome, paths)
     }
   }
-  const defaultHome = platformDefaultHermesHome(home, env, platform)
+  const defaultHome = platformDefaultHermesHome(home, env, platform, directoryExists)
   // Keep the legacy migration for ordinary installs, not isolated suffix runs.
   if (platform === 'win32' && !env.HERMES_DATA_DIR_SUFFIX) {
     const legacy = paths.join(home, '.hermes')

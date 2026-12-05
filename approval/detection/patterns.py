@@ -44,7 +44,7 @@ from approval.detection.wmic import WmicShadowDeleteMatcher
 _SSH_SENSITIVE_PATH = r'(?:~|\$home|\$\{home\})/\.ssh(?:/|$)'
 # A Hermes home: the default root or a named profile under it (profiles/<name>/ has its own config.yaml/.env).
 _HERMES_HOME_DIR = (
-    r'(?:~\/\.hermes/|(?:\$home|\$\{home\})/\.hermes/|(?:\$hermes_home|\$\{hermes_home\})/)'
+    r'(?:~\/\.(?:bear|hermes)/|(?:\$home|\$\{home\})/\.(?:bear|hermes)/|(?:\$(?:hermes|bear)_home|\$\{(?:hermes|bear)_home\})/)'
     r'(?:profiles/[^/\s"\'`]+/)?'
 )
 _HERMES_ENV_PATH = (

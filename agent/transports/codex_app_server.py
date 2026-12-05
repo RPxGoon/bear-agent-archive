@@ -20,6 +20,7 @@ from typing import Any, Optional
 from agent.deadline import kill_process_tree
 from agent.transports.hermes_tools_mcp_server import HERMES_TOOLS_MCP_SERVER_NAME
 from terminal_backends.local import hermes_subprocess_env
+from hermes_constants import get_hermes_home
 
 MIN_CODEX_VERSION = (0, 125, 0)
 
@@ -128,7 +129,7 @@ class CodexAppServerClient:
         # workspace: keep the sandbox on, add the Kanban root as writable.
         if owned_task:
             kanban_db = spawn_env.get("HERMES_KANBAN_DB")
-            default_root = os.path.join(spawn_env.get("HERMES_HOME", os.path.expanduser("~/.hermes")), "kanban")
+            default_root = os.path.join(spawn_env.get("HERMES_HOME") or str(get_hermes_home()), "kanban")
             kanban_root = os.path.dirname(kanban_db) if kanban_db else spawn_env.get("HERMES_KANBAN_ROOT", default_root)
             cmd += [
                 "-c", 'sandbox_mode="workspace-write"',

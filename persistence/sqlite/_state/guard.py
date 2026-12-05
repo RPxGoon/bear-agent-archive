@@ -31,9 +31,13 @@ def _real_platform_state_root() -> Optional[Path]:
         home = Path(os.path.expanduser("~"))
         if sys.platform == "win32":
             base = os.environ.get("LOCALAPPDATA", "").strip()
-            root = Path(base) / "hermes" if base else home / "AppData" / "Local" / "hermes"
+            parent, names = (Path(base) if base else home / "AppData" / "Local"), ("bear", "hermes")
         else:
-            root = home / ".hermes"
+            parent, names = home, (".bear", ".hermes")
+        # The pre-rename folder until it has been moved (``hermes_constants.migrate_legacy_home``).
+        root = parent / names[0]
+        if not root.exists() and (parent / names[1]).is_dir():
+            root = parent / names[1]
         return root.resolve()
     except Exception:
         return None

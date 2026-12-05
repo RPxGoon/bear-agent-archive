@@ -25,8 +25,8 @@ param(
     [string]$Branch = "main",
     [string]$Commit = "",
     [string]$Channel = $(if ($env:HERMES_INSTALL_CHANNEL) { $env:HERMES_INSTALL_CHANNEL } else { "" }),
-    [string]$HermesHome = $(if ($env:HERMES_HOME) { $env:HERMES_HOME } else { "$env:LOCALAPPDATA\hermes" }),
-    [string]$InstallDir = $(if ($env:HERMES_HOME) { "$env:HERMES_HOME\hermes-agent" } else { "$env:LOCALAPPDATA\hermes\hermes-agent" }),
+    [string]$HermesHome = $(if ($env:HERMES_HOME) { $env:HERMES_HOME } elseif ($env:BEAR_HOME) { $env:BEAR_HOME } else { "$env:LOCALAPPDATA\bear" }),
+    [string]$InstallDir = $(if ($env:HERMES_HOME) { "$env:HERMES_HOME\hermes-agent" } elseif ($env:BEAR_HOME) { "$env:BEAR_HOME\hermes-agent" } else { "$env:LOCALAPPDATA\bear\hermes-agent" }),
     [switch]$Manifest,
     [string]$Stage,
     [switch]$ProtocolVersion,
@@ -314,6 +314,23 @@ $script:NormalizedPathRewrites = @{}
 # caller's process env, so the normalization prologue runs only on real
 # entry. Called from the entry dispatch below, before -ProtocolVersion and
 # every other switch, so the resolved paths are always the install's own.)
+# The data folder is %LOCALAPPDATA%\bear. A pre-rename %LOCALAPPDATA%\hermes moves there once and
+# stays reachable through a junction at its old name (as hermes_constants.migrate_legacy_home does on
+# every launch). A folder held open elsewhere cannot move: it then stays the home until it can.
+function Get-DefaultBearHome {
+    $home_ = Join-Path $env:LOCALAPPDATA 'bear'
+    $legacy = Join-Path $env:LOCALAPPDATA 'hermes'
+    if (-not (Test-Path -LiteralPath $home_) -and (Test-Path -LiteralPath $legacy -PathType Container)) {
+        try {
+            Rename-Item -LiteralPath $legacy -NewName 'bear' -ErrorAction Stop
+            New-Item -ItemType Junction -Path $legacy -Target $home_ -ErrorAction SilentlyContinue | Out-Null
+        } catch {
+            return $legacy
+        }
+    }
+    return $home_
+}
+
 function Initialize-ResolvedPaths {
     $script:NormalizedProfilePaths = Set-LongProfileEnvVars
 
@@ -327,7 +344,7 @@ function Initialize-ResolvedPaths {
         ConvertTo-LongPath $HermesHome
     } else {
         ConvertTo-LongPath $(
-            if ($env:HERMES_HOME) { $env:HERMES_HOME } else { "$env:LOCALAPPDATA\hermes" }
+            if ($env:HERMES_HOME) { $env:HERMES_HOME } elseif ($env:BEAR_HOME) { $env:BEAR_HOME } else { Get-DefaultBearHome }
         )
     }
     $resolvedDir = if ($script:BoundParams.ContainsKey('InstallDir')) {

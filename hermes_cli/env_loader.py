@@ -7,6 +7,7 @@ import io
 import itertools
 import logging
 import os
+import re
 import sys
 import threading
 from collections.abc import Callable
@@ -423,6 +424,9 @@ def parse_dotenv_text(text: str) -> list[tuple[str, str | None]]:
     return list(DotEnv(dotenv_path=None, stream=io.StringIO(text), interpolate=False).parse())
 
 
+_BEAR_PREFIX_ALIAS = re.compile(r"^BEAR_(?=.)")
+
+
 def _parse_dotenv_file(path: Path) -> list[tuple[str, str | None]]:
     """``(name, raw value)`` assignments of one dotenv file, uninterpolated, in file order."""
     raw = path.read_bytes()
@@ -433,7 +437,8 @@ def _parse_dotenv_file(path: Path) -> list[tuple[str, str | None]]:
     except UnicodeDecodeError:
         raw = raw.removeprefix(codecs.BOM_UTF8)
         text = raw.decode("latin-1")
-    return parse_dotenv_text(text)
+    # ``BEAR_X`` is the documented spelling of the ``HERMES_X`` setting (see ``hermes_bootstrap``).
+    return [(_BEAR_PREFIX_ALIAS.sub("HERMES_", name, count=1), value) for name, value in parse_dotenv_text(text)]
 
 
 def _dotenv_lookup_env(load_pass: int | None) -> dict[str, str]:
@@ -1575,4 +1580,4 @@ def _process_hermes_home() -> Path:
 
         return get_routing_process_hermes_home()
     except Exception:
-        return Path.home() / ".hermes"
+        return Path.home() / ".bear"

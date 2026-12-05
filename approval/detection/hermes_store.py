@@ -10,7 +10,9 @@ from hermes_cli.home_data_layout import HERMES_PROTECTED_SUBPATHS
 # The Hermes home itself and the application-owned stores the file tools refuse to write
 # (HERMES_PROTECTED_SUBPATHS: state.db, sessions/, vault/, ...). Destroying them is recoverable only
 # from backup, so destructive shell verbs on these targets prompt; reads and copies OUT stay clean.
-_HERMES_HOME_ROOT = r'(?:~/\.hermes|(?:\$home|\$\{home\})/\.hermes|(?:\$hermes_home|\$\{hermes_home\}))'
+# ``.bear`` is the data folder, ``.hermes`` its pre-rename name (kept as a link); ``$bear_home`` spells $HERMES_HOME.
+_HERMES_HOME_ROOT = (r'(?:~/\.(?:bear|hermes)|(?:\$home|\$\{home\})/\.(?:bear|hermes)'
+                     r'|(?:\$(?:hermes|bear)_home|\$\{(?:hermes|bear)_home\}))')
 _PATH_WORD_END = r'["\']?(?=[\s"\'`;|&<>()]|$)'
 # A store, its SQLite sidecars (state.db-wal) or a path inside a directory store (sessions/x.jsonl).
 # Neighbours such as state.db.bak or sessions-old.tar are not stores (agent.file_safety agrees).

@@ -167,7 +167,9 @@ def _early_interface_config_path() -> str:
     home = os.environ.get("HERMES_HOME")
     if home:
         return os.path.join(home, "config.yaml")
-    return os.path.join(os.path.expanduser("~"), ".hermes", "config.yaml")
+    from hermes_constants import _get_platform_default_hermes_home
+
+    return str(_get_platform_default_hermes_home() / "config.yaml")
 
 
 def _config_default_interface_early() -> str:

@@ -14,6 +14,7 @@ here may pull in a Hermes package that a project-local directory could shadow.
 """
 
 from __future__ import annotations
+from collections.abc import Mapping, MutableMapping
 from typing import Any
 
 import errno
@@ -470,6 +471,58 @@ def export_scratch_tmp_env() -> None:
         pass  # a missing/unwritable home just leaves the system temp dir in place
 
 
+def apply_bear_env_aliases(environ: MutableMapping[str, str] = os.environ) -> None:
+    """Bear Agent's settings are spelled ``BEAR_*``; the code reads them as ``HERMES_*``. Move each
+    ``BEAR_X`` onto ``HERMES_X`` unless that is set too (a spawner's explicit ``HERMES_HOME`` names a more
+    specific profile than an inherited ``BEAR_HOME``). The ``BEAR_X`` copy is dropped: inside the process
+    the ``HERMES_X`` name is the only one, so code that removes a setting for a child really removes it,
+    and ``bear_child_env`` gives every child matching ``BEAR_*`` names again."""
+    for key in [key for key in environ if key.startswith("BEAR_") and len(key) > len("BEAR_")]:
+        environ.setdefault("HERMES_" + key[len("BEAR_"):], environ[key])
+        del environ[key]
+
+
+def bear_child_env(env: Mapping[Any, Any] | None) -> Mapping[Any, Any] | None:
+    """*env* (``None``: this process's environment) with a ``BEAR_X`` copy of every ``HERMES_X``, so
+    scripts, hooks and tools a child runs can read the documented ``BEAR_*`` names."""
+    source = os.environ if env is None else env
+    mirrors = {"BEAR_" + key[len("HERMES_"):]: value for key, value in source.items()
+               if isinstance(key, str) and key.startswith("HERMES_") and len(key) > len("HERMES_")}
+    if not mirrors:
+        return env
+    return {**source, **mirrors}
+
+
+def install_bear_child_env() -> None:
+    """Give every ``subprocess.Popen`` child (``run``, ``check_output`` and asyncio's subprocesses go
+    through it) the ``BEAR_*`` names of its ``HERMES_*`` settings. An ``env`` passed positionally (no
+    caller here does) is left alone."""
+    import functools
+    import subprocess
+
+    original = subprocess.Popen.__init__
+    if getattr(original, "_bear_child_env", False):
+        return
+
+    @functools.wraps(original)
+    def __init__(self, args, *rest, **kwargs):
+        if len(rest) < 10:  # env is the 10th positional parameter after args
+            kwargs["env"] = bear_child_env(kwargs.get("env"))
+        original(self, args, *rest, **kwargs)
+
+    __init__._bear_child_env = True  # type: ignore[attr-defined]
+    subprocess.Popen.__init__ = __init__  # type: ignore[method-assign]
+
+
+def migrate_legacy_home() -> None:
+    """Move a pre-rename ``~/.hermes`` to ``~/.bear`` before anything resolves the home."""
+    try:
+        from hermes_constants import migrate_legacy_home as _migrate
+    except ImportError:
+        return  # a half-written checkout: the repair below runs first, the next launch migrates
+    _migrate()
+
+
 # Apply on import — entry points just need ``import hermes_bootstrap``
 # (or ``from hermes_bootstrap import apply_windows_utf8_bootstrap``) at
 # the very top of their module, before importing anything else.  The
@@ -478,6 +531,8 @@ apply_windows_utf8_bootstrap()
 enable_windows_vt()
 suppress_platform_ver_console()
 install_never_free_environ()
+apply_bear_env_aliases()
+install_bear_child_env()
 
 # Every entry point imports this module before its dependency graph.
 from pathlib import Path
@@ -562,6 +617,7 @@ def _pin_launcher_home() -> None:
         os.environ["HERMES_HOME"] = str(get_default_hermes_root())
 
 
+migrate_legacy_home()
 _pin_launcher_home()
 
 _legacy_post_swap = _legacy_post_swap_invocation(sys.argv[1:])

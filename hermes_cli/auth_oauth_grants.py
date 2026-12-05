@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from hermes_cli.auth_constants import _decode_jwt_claims
 from utils import file_signature
+from hermes_constants import platform_default_home_under
 
 # Log-record parity with the origin module (caplog tests pin "hermes_cli.auth").
 logger = logging.getLogger("hermes_cli.auth")
@@ -799,7 +800,7 @@ def _heal_forked_single_use_oauth_grants(provider_id: str) -> Optional[dict[str,
         # Same seat belt as the write-through paths: never touch the real user's
         # ~/.hermes/auth.json from a test that forgot to isolate HOME.
         real_home_env = os.environ.get("HOME", "")
-        if real_home_env and _same_path(root_path, Path(real_home_env) / ".hermes" / "auth.json"):
+        if real_home_env and _same_path(root_path, platform_default_home_under(real_home_env) / "auth.json"):
             return None
     profile_path = _auth_file_path()
     profile_home = profile_path.parent

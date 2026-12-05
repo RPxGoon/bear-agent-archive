@@ -4,12 +4,15 @@ import path from 'node:path'
 
 import { app } from 'electron'
 
-import { resolveDesktopHermesHome } from './data-paths'
+import { applyBearEnvAliases, resolveDesktopHermesHome } from './data-paths'
 import { releasePackagedWorkingDirectory } from './packaged-working-directory'
 import { readDesktopLaunchConfig } from './renderer-heap-flags'
 import { restoreUserProxyEnv } from './updater/system-proxy-env'
 import { hasNvidiaProprietaryDriver, wslgLaunchArgs } from './wslg-launch'
 import { spawnWslgLaunch } from './wslg-launch-process'
+
+// BEAR_* settings reach the app and every backend it spawns under their HERMES_* names.
+applyBearEnvAliases(process.env)
 
 // Resolve minified dev stack traces back to TypeScript source locations.
 // Packaged builds rely on keepNames without shipping 2+ MB of .map files.

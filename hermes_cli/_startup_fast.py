@@ -137,7 +137,9 @@ def active_profile_may_override_home(hermes_root: str) -> bool:
 
 
 def _default_home() -> str:
-    return os.path.join(os.path.expanduser("~"), ".hermes")
+    from hermes_constants import _get_platform_default_hermes_home
+
+    return str(_get_platform_default_hermes_home())
 
 
 def _resolved_home() -> str:

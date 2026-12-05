@@ -4,7 +4,7 @@ import path from 'node:path'
 
 import { afterEach, test, vi } from 'vitest'
 
-import { platformDefaultHermesHome, resolveDesktopHermesHome, resolveDesktopUserData } from './data-paths'
+import { applyBearEnvAliases, platformDefaultHermesHome, resolveDesktopHermesHome, resolveDesktopUserData } from './data-paths'
 import { controlSocketPath } from './ssh-connection'
 
 afterEach((): void => {
@@ -24,7 +24,7 @@ test('default data roots append the suffix literally on each platform', (): void
     const home: string = platform === 'win32' ? 'C:\\Users\\test' : '/home/test'
     const local: string = paths.join(home, 'AppData', 'Local')
     const userData: string = paths.join(home, 'app-data', 'Hermes')
-    const base: string = platform === 'win32' ? paths.join(local, 'hermes') : paths.join(home, '.hermes')
+    const base: string = platform === 'win32' ? paths.join(local, 'bear') : paths.join(home, '.bear')
 
     for (const suffix of ['', '-asdfasdf', 'magic-test', ' spaced ']) {
       const env: NodeJS.ProcessEnv = { LOCALAPPDATA: local, HERMES_DATA_DIR_SUFFIX: suffix }
@@ -55,7 +55,7 @@ test('explicit homes and userData retain precedence, and suffixed Windows homes 
 
   const windowsHome: string = 'C:\\Users\\test'
   const windowsEnv: NodeJS.ProcessEnv = { HERMES_DATA_DIR_SUFFIX: 'magic-test' }
-  const expected: string = path.win32.join(windowsHome, 'AppData', 'Local', 'hermesmagic-test')
+  const expected: string = path.win32.join(windowsHome, 'AppData', 'Local', 'bearmagic-test')
 
   assert.equal(
     resolveDesktopHermesHome({
@@ -75,4 +75,28 @@ test('explicit homes and userData retain precedence, and suffixed Windows homes 
     }),
     'C:\\custom'
   )
+})
+
+test('a pre-rename hermes folder stays the default until the backend has moved it', (): void => {
+  const home: string = '/home/test'
+  const only = (...dirs: string[]) => (dir: string): boolean => dirs.includes(dir)
+
+  assert.equal(platformDefaultHermesHome(home, {}, 'linux', only('/home/test/.hermes')), '/home/test/.hermes')
+  assert.equal(
+    platformDefaultHermesHome(home, {}, 'linux', only('/home/test/.hermes', '/home/test/.bear')),
+    '/home/test/.bear'
+  )
+  assert.equal(
+    resolveDesktopHermesHome({ home, env: {}, platform: 'linux', directoryExists: only('/home/test/.hermes') }),
+    '/home/test/.hermes'
+  )
+})
+
+test('BEAR_* settings reach the HERMES_* names the app reads, and an explicit HERMES_* wins', (): void => {
+  const env: NodeJS.ProcessEnv = { BEAR_HOME: '/srv/bear', BEAR_DESKTOP_DEBUG: '1', HERMES_DESKTOP_DEBUG: '0' }
+
+  applyBearEnvAliases(env)
+  assert.equal(env.HERMES_HOME, '/srv/bear')
+  assert.equal(env.HERMES_DESKTOP_DEBUG, '0')
+  assert.equal(env.BEAR_HOME, undefined)
 })

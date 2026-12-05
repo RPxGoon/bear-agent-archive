@@ -27,7 +27,8 @@ INSTALL_COMMIT=""
 # official repository's main line) or main (every commit). An explicit choice is persisted.
 CHANNEL="${HERMES_INSTALL_CHANNEL:-}"
 INSTALL_DIR="${HERMES_INSTALL_DIR:-}"
-HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
+# BEAR_HOME is the documented spelling; HERMES_HOME (the name the code reads) still works and wins.
+HERMES_HOME="${HERMES_HOME:-${BEAR_HOME:-}}"
 STAGE=""
 WANT_MANIFEST=false
 JSON=false
@@ -94,6 +95,14 @@ case "$CHANNEL" in
     *) printf -- '--channel must be stable or main, not %s\n' "$CHANNEL" >&2; exit 2 ;;
 esac
 
+if [ -z "$HERMES_HOME" ]; then
+    # The data folder is ~/.bear. A pre-rename ~/.hermes moves there once and stays reachable through a
+    # link at its old name (as hermes_constants.migrate_legacy_home does on every launch).
+    HERMES_HOME="$HOME/.bear"
+    if [ ! -e "$HERMES_HOME" ] && [ -d "$HOME/.hermes" ] && [ ! -L "$HOME/.hermes" ]; then
+        mv "$HOME/.hermes" "$HERMES_HOME" && ln -s "$HERMES_HOME" "$HOME/.hermes"
+    fi
+fi
 INSTALL_DIR="${INSTALL_DIR:-$HERMES_HOME/hermes-agent}"
 export HERMES_HOME
 

@@ -69,14 +69,65 @@ def _expand_hermes_home(path: str) -> Path:
     return Path(os.path.expanduser(os.path.expandvars(path)))
 
 
-def _platform_default_hermes_home(environ: Mapping[str, str], user_home: Callable[[], Path]) -> Path:
-    """The platform default that *environ* names, with the literal data-directory suffix."""
+# The data folder: ``~/.bear`` (``%LOCALAPPDATA%\bear`` on Windows). Installs from before the Bear
+# rename used ``hermes``; ``migrate_legacy_home`` moves that folder and leaves a link at the old name.
+HOME_DIR_NAME = "bear"
+LEGACY_HOME_DIR_NAME = "hermes"
+
+
+def _platform_home_pair(environ: Mapping[str, str], user_home: Callable[[], Path]) -> tuple[Path, Path]:
+    """(data folder, pre-rename data folder) that *environ* names, with the literal suffix."""
     suffix = environ.get("HERMES_DATA_DIR_SUFFIX", "")
     if sys.platform == "win32":
         local_appdata = environ.get("LOCALAPPDATA", "").strip()
         base = Path(local_appdata) if local_appdata else user_home() / "AppData" / "Local"
-        return base / ("hermes" + suffix)
-    return user_home() / (".hermes" + suffix)
+        return base / (HOME_DIR_NAME + suffix), base / (LEGACY_HOME_DIR_NAME + suffix)
+    home = user_home()
+    return home / ("." + HOME_DIR_NAME + suffix), home / ("." + LEGACY_HOME_DIR_NAME + suffix)
+
+
+def _platform_default_hermes_home(environ: Mapping[str, str], user_home: Callable[[], Path]) -> Path:
+    """The platform default that *environ* names, with the literal data-directory suffix.
+
+    A pre-rename folder that has not been moved yet (another process held it open on Windows, or no
+    entry point has run since the update) stays the default, so its data is never stranded."""
+    home, legacy = _platform_home_pair(environ, user_home)
+    if not home.exists() and legacy.is_dir():
+        return legacy
+    return home
+
+
+def platform_default_home_under(user_home: str | Path) -> Path:
+    """The platform default data folder of an account whose home folder is *user_home*."""
+    return _platform_default_hermes_home(os.environ, lambda: Path(user_home))
+
+
+def _link_directory(link: Path, target: Path) -> None:
+    if sys.platform == "win32":
+        import _winapi  # junctions need no privilege, unlike Windows symlinks
+
+        _winapi.CreateJunction(str(target), str(link))
+    else:
+        os.symlink(target, link, target_is_directory=True)
+
+
+def migrate_legacy_home() -> None:
+    """Move a pre-rename ``~/.hermes`` to ``~/.bear`` once, and keep a link at the old name so
+    services, launchers, scripts and remote tools that still name it reach the same data.
+
+    Only for the platform default: an explicit HERMES_HOME (or BEAR_HOME) is the user's choice, and a
+    suffixed home is an isolated side-by-side run. A failed move leaves the folder where it was, and
+    ``_platform_default_hermes_home`` keeps using it. Never raises."""
+    if os.environ.get("HERMES_HOME", "").strip() or os.environ.get("HERMES_DATA_DIR_SUFFIX"):
+        return
+    try:
+        home, legacy = _platform_home_pair(os.environ, Path.home)
+        if not home.exists() and legacy.is_dir() and not os.path.islink(legacy):
+            os.rename(legacy, home)
+        if home.is_dir() and not os.path.lexists(legacy):
+            _link_directory(legacy, home)
+    except OSError:
+        pass
 
 
 def _get_platform_default_hermes_home() -> Path:
@@ -170,9 +221,10 @@ def sudo_invoker_default_home() -> Path | None:
     import pwd
 
     try:
-        return Path(pwd.getpwnam(sudo_user).pw_dir) / ".hermes"
+        invoker_home = Path(pwd.getpwnam(sudo_user).pw_dir)
     except KeyError:  # SUDO_USER not in passwd (chroot/container)
         return None
+    return _platform_default_hermes_home({}, lambda: invoker_home)
 
 
 def _warn_profile_fallback_once() -> None:
