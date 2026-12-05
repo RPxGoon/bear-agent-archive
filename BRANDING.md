@@ -1,8 +1,17 @@
 # Bear Agent — brand guide
 
-Bear Agent is built on the Bear Agent core. The agent engine, CLI command (`bear`), config
-keys, environment variables and storage paths keep their upstream names so upstream fixes keep
-merging cleanly; everything a person *sees* in the web surfaces says **Bear**.
+Bear Agent is built on the open-source Hermes Agent core. Everything a person sees or types says
+**Bear**: the `bear` command, the `~/.bear` data folder and the `BEAR_*` settings. Internal Python
+module names (`hermes_cli`, `hermes_constants`, ...), the plugin API and wire names such as
+`X-Hermes-*` headers keep their upstream spelling, so upstream fixes keep merging cleanly and
+existing plugins keep working.
+
+## Compatibility with pre-rename installs
+
+- The first launch moves `~/.hermes` (`%LOCALAPPDATA%\hermes` on Windows) to `~/.bear` and leaves
+  a link at the old name, so scripts that still say `~/.hermes` keep working.
+- Every `HERMES_*` setting still works; `BEAR_X` is read as `HERMES_X`, and child processes see
+  both names.
 
 ## Mark
 
@@ -50,10 +59,10 @@ they are until the Python side is renamed with them.
 
 ## The `bear` command
 
-`bear` is a convenience launcher published next to `bear` (`~/.local/bin/bear` on Linux/macOS,
-`bear.cmd` on Windows) that runs the same `bear` launcher. It is a wrapper, not a second entry
-point, because the updater and gateway identify their own processes by the `bear` executable
-name. Every `hermes …` command works as `bear …`.
+`bear` is a launcher published next to the upstream `hermes` executable (`~/.local/bin/bear` on
+Linux/macOS, `bear.cmd` on Windows) and installed as a Python entry point. The updater and gateway
+still identify their own processes by the upstream executable name, so that file stays; every
+command in the docs is written as `bear …`.
 
 ## Links
 

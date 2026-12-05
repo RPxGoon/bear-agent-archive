@@ -124,7 +124,7 @@ vi.mock('./use-profile-rail-refresh-on-active', () => ({
 }))
 
 vi.mock('@/components/remote-setup/first-run', () => ({
-  FirstRunRemoteSetup: () => 'Connect to existing Bear's
+  FirstRunRemoteSetup: () => 'Connect to existing Bear'
 }))
 
 vi.mock('@/hermes', () => ({

@@ -168,7 +168,7 @@ function run (argv) {
   const closeButton = win.standardWindowButton($.NSWindowCloseButton)
   closeButton.enabled = false
 
-  win.title = 'Bear's
+  win.title = 'Bear'
   win.center
   win.releasedWhenClosed = false
   win.backgroundColor = bg

@@ -122,4 +122,4 @@ The full documentation lives in [`website/docs`](website/docs):
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Bear Agent is built on the open-source Bear Agent project.
+MIT, see [LICENSE](LICENSE). Bear Agent is built on the open-source Hermes Agent project.
