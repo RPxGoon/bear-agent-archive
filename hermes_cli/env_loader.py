@@ -1580,4 +1580,4 @@ def _process_hermes_home() -> Path:
 
         return get_routing_process_hermes_home()
     except Exception:
-        return Path.home() / ".bear"
+        return Path.home() / ".bear"  # health: allow HX001 -- last-resort fallback when hermes_constants cannot load

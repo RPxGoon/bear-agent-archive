@@ -35,7 +35,7 @@ def _constants_path(getter_name: str) -> Path:
 
         return getattr(hermes_constants, getter_name)()
     except Exception:
-        return Path(os.path.expanduser("~/.bear"))
+        return Path(os.path.expanduser("~/.bear"))  # health: allow HX001 -- last-resort fallback when hermes_constants cannot load
 
 
 def _hermes_home_path() -> Path:
