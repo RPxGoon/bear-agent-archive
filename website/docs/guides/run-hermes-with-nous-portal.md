@@ -270,7 +270,7 @@ That's the deal. If you're using more than two of those backends anyway, the sub
 
 - **[Nous Portal integration page](../integrations/nous-portal.md)** — Overview of what's in the subscription
 - **[Tool Gateway](../user-guide/features/tool-gateway.md)** — Full details on every gateway-routed tool
-- **[Subscription proxy](../user-guide/features/subscription-proxy.md)** — Use your Portal subscription from non-Hermes tools
+- **[Subscription proxy](../user-guide/features/subscription-proxy.md)** — Use your Portal subscription from non-Bear tools
 - **[Voice mode](../user-guide/features/voice-mode.md)** — Set up voice conversations on the Portal subscription
 - **[OAuth over SSH](./oauth-over-ssh.md)** — Remote / headless login patterns
 - **[Profiles](../user-guide/profiles.md)** — Share one Portal login across multiple Bear configurations

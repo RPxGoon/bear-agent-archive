@@ -710,7 +710,7 @@ ByteRover and RetainDB used to ship inside Bear. They now install from the plugi
 A profile that already had `memory.provider: byterover` or `retaindb` gets the plugin installed
 automatically (same migration as the other providers below) with a one-time notice saying so.
 When a cron job migrates first, the notice waits for your next CLI, TUI, Desktop or chat session.
-A profile whose `plugins.disabled` lists the provider is left alone. The plugins need Hermes 0.22.0
+A profile whose `plugins.disabled` lists the provider is left alone. The plugins need Bear 0.22.0
 or newer.
 :::
 

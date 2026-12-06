@@ -281,7 +281,7 @@ Check `bear portal info` first — if it shows you're using a different provider
 ## See also
 
 - **[Tool Gateway](../user-guide/features/tool-gateway.md)** — Full details on every gateway tool, per-tool config, and pricing
-- **[Subscription proxy](../user-guide/features/subscription-proxy.md)** — Use your Portal subscription from non-Hermes tools (other agents, scripts, third-party clients)
+- **[Subscription proxy](../user-guide/features/subscription-proxy.md)** — Use your Portal subscription from non-Bear tools (other agents, scripts, third-party clients)
 - **[Voice mode](../user-guide/features/voice-mode.md)** — Voice conversations using the Portal's OpenAI TTS
 - **[AI Providers](./providers.md)** — Full provider catalog if you want to compare alternatives
 - **[OAuth over SSH](../guides/oauth-over-ssh.md)** — Login from remote hosts or browser-only environments
