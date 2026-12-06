@@ -999,7 +999,7 @@ def cmd_environment(args) -> int:
     import pm
 
     if bool(args.extra) == bool(args.requirement):
-        print("hermes pm environment: pass --extra or --requirement (not both)", file=sys.stderr)
+        print("bear pm environment: pass --extra or --requirement (not both)", file=sys.stderr)
         return 2
     # stdout carries only the interpreter path, for PY=$(hermes pm environment ...);
     # progress from PM and its uv children goes to stderr at both levels.
@@ -1011,7 +1011,7 @@ def cmd_environment(args) -> int:
             requirements = _extra_requirements(repo_root(), args.extra) if args.extra else args.requirement
             python = pm.ensure_environment(args.name, requirements, explicit=True)
     except (InstallError, ValueError) as exc:
-        print(f"hermes pm environment: {exc}", file=sys.stderr)
+        print(f"bear pm environment: {exc}", file=sys.stderr)
         return 1
     finally:
         sys.stdout.flush()
@@ -1037,7 +1037,7 @@ def main(argv=None) -> int:
             stream.reconfigure(errors="replace", line_buffering=True)
         except (AttributeError, OSError):
             pass
-    parser = argparse.ArgumentParser(prog="hermes pm")
+    parser = argparse.ArgumentParser(prog="bear pm")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     lock_parser = p = sub.add_parser(

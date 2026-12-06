@@ -287,7 +287,7 @@ def test_a_rollback_that_cannot_bring_the_old_backend_back_exits_5_with_numbered
     out = capsys.readouterr().out
     status = engine.status_payload(host)
     assert status["state"] == "failed" and "rollback incomplete" in status["message"]
-    assert status["manual_steps"][0] == " ".join(["hermes", "-p", "default", "gateway", "stop"])
+    assert status["manual_steps"][0] == " ".join(["bear", "-p", "default", "gateway", "stop"])
     # From the recorded state: it was enabled and running, so exactly that comes back.
     assert status["manual_steps"][-3:-1] == ["systemctl --user enable hermes-dashboard.service",
                                              "systemctl --user start hermes-dashboard.service"]

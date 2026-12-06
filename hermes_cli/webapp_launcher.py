@@ -161,7 +161,7 @@ def _rerun_command(*flags: str) -> str:
     from hermes_cli.profiles import get_active_profile
     name = explicit_cli_profile()
     profile = ["-p", shlex.quote(name)] if name and name != get_active_profile() else []
-    return " ".join(["hermes", *profile, "webapp", *flags])
+    return " ".join(["bear", *profile, "webapp", *flags])
 
 
 def older_gateway(response: dict) -> bool:

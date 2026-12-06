@@ -236,7 +236,7 @@ def _running_backends() -> list[tuple[int, str]]:
     for pid, cmd in rows:
         if _hermes_holder_subcommand(cmd) in ("serve", "dashboard"):
             found.append((pid, cmd))
-        elif recover and " -c " in cmd and "hermes" in cmd and (exact := _exact_argv(pid)) and \
+        elif recover and " -c " in cmd and ("hermes" in cmd or "bear" in cmd) and (exact := _exact_argv(pid)) and \
                 _hermes_holder_subcommand(shlex.join(exact)) in ("serve", "dashboard"):
             found.append((pid, shlex.join(exact)))
     if _windows_without_wmic():

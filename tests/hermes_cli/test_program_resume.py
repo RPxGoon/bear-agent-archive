@@ -31,7 +31,7 @@ def _stock_hermes_root(monkeypatch):
 
     import hermes_constants
 
-    monkeypatch.setattr(hermes_constants, "get_default_hermes_root", lambda: Path.home() / ".hermes")
+    monkeypatch.setattr(hermes_constants, "get_default_hermes_root", lambda: Path.home() / ".bear")
 
 
 @pytest.fixture

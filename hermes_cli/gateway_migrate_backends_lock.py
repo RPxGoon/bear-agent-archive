@@ -89,7 +89,7 @@ def release() -> None:
 def status_command(home: Path) -> str:
     """``--status`` for this home's profile (``bear -p NAME ...``)."""
     from hermes_cli.gateway_migrate_backends_plan import hermes_command
-    return STATUS_COMMAND.replace("hermes", hermes_command(home, powershell=os.name == 'nt'), 1)
+    return STATUS_COMMAND.replace("bear", hermes_command(home, powershell=os.name == 'nt'), 1)
 
 
 def busy_message(home: Path) -> str:

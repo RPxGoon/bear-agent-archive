@@ -1011,7 +1011,7 @@ async def get_messaging_platforms(profile: Optional[str] = None):
             return {
                 "signature": signature,
                 "env_path": str(get_env_path()),
-                "gateway_start_command": " ".join(["hermes", *_gateway_subcommand(profile, "start")]),
+                "gateway_start_command": " ".join(["bear", *_gateway_subcommand(profile, "start")]),
                 "platforms": _platform_payloads(scoped_dir, _messaging_platform_catalog()),
                 # Catalog platforms this profile can add: picking one installs it (POST below).
                 "available": [row.to_dict() for row in available_catalog_platforms()],

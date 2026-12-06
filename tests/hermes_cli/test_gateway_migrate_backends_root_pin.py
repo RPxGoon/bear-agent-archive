@@ -48,7 +48,7 @@ def team_root(tmp_path, monkeypatch):
     monkeypatch.setenv("HERMES_HOME", str(root))
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    fake = bin_dir / "hermes"
+    fake = bin_dir / "bear"
     fake.write_text(_FAKE.format(python=sys.executable, repo=str(_REPO)), encoding="utf-8")
     fake.chmod(0o755)
     return SimpleNamespace(user=user, root=root, bin=bin_dir)
@@ -128,7 +128,7 @@ def test_the_windows_recipe_pins_the_root_on_every_hermes_line(team_root):
     steps = win.manual_steps("127.0.0.1", 9119, item, home=home)
 
     pin = plan.pin_hermes_home(team_root.root, "bear -p work", powershell=True)
-    commands = [s for s in steps if not s.startswith("#") and "hermes" in s]
+    commands = [s for s in steps if not s.startswith("#") and "bear" in s]
     assert commands and all(s.startswith(pin + " ") for s in commands), steps
     assert steps[0].startswith("# ") and "PowerShell" in steps[0]
 

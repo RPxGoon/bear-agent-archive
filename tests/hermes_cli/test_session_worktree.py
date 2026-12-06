@@ -57,5 +57,5 @@ def test_finish_keeps_a_dirty_tree_and_hands_its_lock_to_the_session(tmp_path, m
     finish(info, 'sess-1', ask=False)
     assert (tree / 'work.txt').read_text() == 'uncommitted'
     assert info['branch'] in _branches(repo)
-    assert _lock_reason(info).startswith('bear session=sess-1 ')
+    assert _lock_reason(info).startswith('hermes session=sess-1 ')
     assert f"Worktree retained for this session: {info['path']}" in capsys.readouterr().err

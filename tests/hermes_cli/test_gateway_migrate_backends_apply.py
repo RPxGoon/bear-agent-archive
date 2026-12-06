@@ -1167,7 +1167,7 @@ def test_the_default_home_is_the_accounts_not_the_shells_root(tmp_path, monkeypa
     """A shell pinned to a custom root does not make that root the service account's default home."""
     import getpass
     import pwd
-    account = Path(pwd.getpwnam(getpass.getuser()).pw_dir) / ".hermes"
+    account = Path(pwd.getpwnam(getpass.getuser()).pw_dir) / ".bear"
     custom = tmp_path / "custom-root"
     custom.mkdir()
     monkeypatch.setenv("HERMES_HOME", str(custom))
@@ -1356,11 +1356,11 @@ def test_a_units_default_home_follows_its_own_home_and_suffix():
     import pwd
     account = Path(pwd.getpwnam(getpass.getuser()).pw_dir)
 
-    assert SystemHost(account / ".hermes").default_home({"HOME": "/srv/svc"}) is False
-    assert SystemHost(Path("/srv/svc/.hermes")).default_home({"HOME": "/srv/svc"}) is True
-    assert SystemHost(account / ".hermes-dev").default_home({"HERMES_DATA_DIR_SUFFIX": "-dev"}) is True
-    assert SystemHost(account / ".hermes").default_home({"HERMES_DATA_DIR_SUFFIX": "-dev"}) is False
-    assert SystemHost(account / ".hermes").default_home({"HOME": "relative/dir"}) is None
+    assert SystemHost(account / ".bear").default_home({"HOME": "/srv/svc"}) is False
+    assert SystemHost(Path("/srv/svc/.bear")).default_home({"HOME": "/srv/svc"}) is True
+    assert SystemHost(account / ".bear-dev").default_home({"HERMES_DATA_DIR_SUFFIX": "-dev"}) is True
+    assert SystemHost(account / ".bear").default_home({"HERMES_DATA_DIR_SUFFIX": "-dev"}) is False
+    assert SystemHost(account / ".bear").default_home({"HOME": "relative/dir"}) is None
 
 
 class UnresolvedHomeUnitHost(StoppedUnitHost):

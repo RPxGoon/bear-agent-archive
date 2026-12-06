@@ -152,14 +152,14 @@ def catalog_cap(finding: Finding) -> Optional[str]:
 
 # A README "Uninstall" section removing the plugin's OWN install directory under ``~/.bear`` is the one
 # destructive shape that is harmless by construction: one ``rm``, every operand rooted at
-# ``$HOME``/``${HOME}``/``~`` + ``/.hermes/`` with a plain segment path and a plain leaf — no glob, no
+# ``$HOME``/``${HOME}``/``~`` + ``/.bear/`` (or the pre-rename ``/.hermes/``) with a plain segment path and a plain leaf — no glob, no
 # ``..``, nothing chained. Documented shapes: ``plugins/<name>`` / ``skills/<name>``, a profile-scoped
 # ``profiles/<profile>/{plugins,roles,...}/<name>``, ``desktop-plugins/<name>``, and the plugin's own
 # data dir ``~/.bear/<name>`` — and up to a few such operands on one line (``rm -rf ~/.bear/profiles/N/plugins/crew
 # ~/.bear/profiles/N/roles/crew``). It lands at medium (a note). A wider target (``$HOME``, ``$HOME/.bear``,
 # ``$HOME/.bear/plugins/*``) only gets the generic prose step (high, caution) and the same line in a ``.sh``
 # stays critical (#115353).
-_UNINSTALL_HOME = r'(?:\$HOME|\$\{HOME\}|~)/\.hermes'
+_UNINSTALL_HOME = r'(?:\$HOME|\$\{HOME\}|~)/\.(?:bear|hermes)'
 
 
 def _uninstall_operand(group: str) -> str:

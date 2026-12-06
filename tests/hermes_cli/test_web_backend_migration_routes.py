@@ -647,7 +647,7 @@ def test_manual_steps_name_the_profile(home, work, spawned, monkeypatch):
         backups={"config": str(work / "backend_migration" / "config.yaml.bak"), "env": None},
         gateway={"installed": True, "active": True}))
     steps = client.get("/api/gateway/migrate/backends/status", params={"profile": "work"}).json()["manual_steps"]
-    commands = [s for s in steps if "hermes " in s]
+    commands = [s for s in steps if "bear " in s]
     assert commands and all("bear -p work " in s for s in commands), steps
     assert any(str(work / "config.yaml") in s for s in steps)  # paths are left alone
 

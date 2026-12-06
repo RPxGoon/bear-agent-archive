@@ -52,7 +52,7 @@ def test_the_task_that_runs_the_backends_arguments_is_named_with_its_folder():
                 _task(r"\Hermes Dashboard", _EXE, "dashboard --no-open --host 0.0.0.0 --port 9119"),
                 _task(r"\Me\Other", _EXE, "dashboard --port 9200"),
                 _task(r"\Microsoft\Windows\Defrag", "defrag.exe", "-c"))
-    assert gw.tasks_running(xml, _BACKEND) == [("Bear Dashboard", True)]
+    assert gw.tasks_running(xml, _BACKEND) == [("Hermes Dashboard", True)]
     assert gw.tasks_running(xml, [_PY, "-I", _EXE, "dashboard", "--port", "9200"]) == [(r"Me\Other", True)]
 
 
@@ -151,10 +151,10 @@ def _item(**kw):
 
 
 def test_steps_for_a_scheduled_task_end_and_disable_it_before_the_gateway_is_installed():
-    steps = gw.manual_steps("0.0.0.0", 9119, _item(supervisor="scheduled-task", unit="Bear Dashboard", pid=11))
+    steps = gw.manual_steps("0.0.0.0", 9119, _item(supervisor="scheduled-task", unit="Hermes Dashboard", pid=11))
     assert steps == [f"{_H} webapp --build-only", f"{_H} config set webapp.enabled true",
                      f"{_H} config set webapp.host 0.0.0.0", f"{_H} config set webapp.port 9119",
-                     'schtasks /End /TN "Bear Dashboard"', 'schtasks /Change /TN "Bear Dashboard" /DISABLE',
+                     'schtasks /End /TN "Hermes Dashboard"', 'schtasks /Change /TN "Hermes Dashboard" /DISABLE',
                      *_TAIL]
 
 
@@ -167,7 +167,7 @@ def test_steps_never_use_posix_only_syntax_and_name_env_keys_without_values(tmp_
         joined = "\n".join(steps)
         assert "&&" not in joined and "chmod" not in joined and "sudo" not in joined
         assert steps[0].startswith("# these lines set HERMES_HOME")  # a home that is no profile: pinned per line
-        pinned = plan_mod.pin_hermes_home(str(tmp_path), "hermes", powershell=True)
+        pinned = plan_mod.pin_hermes_home(str(tmp_path), "bear", powershell=True)
         assert steps[-len(_TAIL):] == [s.replace(_H, pinned) for s in _TAIL]
         assert f"HERMES_DASHBOARD_BASIC_AUTH_PASSWORD from the old backend's environment into {tmp_path / '.env'}" \
             in joined
@@ -198,7 +198,7 @@ class WindowsHost(FakeHost):
 
     def backends(self):
         return [BackendItem(supervisor="scheduled-task", running=True, pid=4242, argv=list(_BACKEND),
-                            unit="Bear Dashboard", hermes_home=str(self.home), this_home=True)]
+                            unit="Hermes Dashboard", hermes_home=str(self.home), this_home=True)]
 
 
 @pytest.mark.parametrize("dry_run", [True, False])
@@ -214,7 +214,7 @@ def test_windows_dry_run_exits_6_changes_nothing_and_prints_the_task_steps(home,
     lines = [line.strip() for line in out.splitlines()]
     steps = lines[lines.index("Steps, in this order (one command per line):") + 1:]
     assert steps[4].startswith("# copy HERMES_DASHBOARD_BASIC_AUTH_PASSWORD, HERMES_DASHBOARD_BASIC_AUTH_SECRET")
-    assert steps[5:] == ['schtasks /End /TN "Bear Dashboard"', 'schtasks /Change /TN "Bear Dashboard" /DISABLE',
+    assert steps[5:] == ['schtasks /End /TN "Hermes Dashboard"', 'schtasks /Change /TN "Hermes Dashboard" /DISABLE',
                          *_TAIL]
     assert _PASSWORD not in out and "chmod" not in out and "&&" not in out
 
@@ -232,7 +232,7 @@ def test_windows_steps_block_when_a_turn_is_running_unless_force_interrupt(home,
     assert engine.cmd_apply(host, _args(dry_run=True, force_interrupt=True)) == engine.EXIT_UNSUPPORTED
     out = capsys.readouterr().out
     assert "1 turn(s) are running on it now: stopping it interrupts them" in out
-    assert 'schtasks /End /TN "Bear Dashboard"' in out
+    assert 'schtasks /End /TN "Hermes Dashboard"' in out
 
 
 def test_forced_windows_steps_with_unreadable_turns_carry_a_warning(home, capsys):
@@ -243,7 +243,7 @@ def test_forced_windows_steps_with_unreadable_turns_carry_a_warning(home, capsys
     out = capsys.readouterr().out
     assert "Its turn activity could not be read, so turns may be running on it now: stopping it interrupts them." \
         in out
-    assert 'schtasks /End /TN "Bear Dashboard"' in out
+    assert 'schtasks /End /TN "Hermes Dashboard"' in out
 
 
 def test_an_already_blocked_windows_plan_reads_no_turns_and_adds_no_turn_blocker(home, capsys):
@@ -360,7 +360,7 @@ def test_a_windows_backend_without_api_health_is_unknown_activity(home, capsys, 
     host = no_health_host(WindowsHost, home, no_health_backend)
     argv = [a if a != "9119" else str(no_health_backend.port) for a in _BACKEND]
     host.backends = lambda: [BackendItem(supervisor="scheduled-task", running=True, pid=4242, argv=argv,
-                                         unit="Bear Dashboard", hermes_home=str(home), this_home=True)]
+                                         unit="Hermes Dashboard", hermes_home=str(home), this_home=True)]
 
     assert engine.cmd_apply(host, _args(dry_run=True, json=True)) == engine.EXIT_BLOCKED
     blocked = json.loads(capsys.readouterr().out)["plan"]
@@ -368,7 +368,7 @@ def test_a_windows_backend_without_api_health_is_unknown_activity(home, capsys, 
     assert blocked["running_turns"] is None and blocked["unsupported"][0]["steps"] == []
 
     assert engine.cmd_apply(host, _args(dry_run=True, force_interrupt=True)) == engine.EXIT_UNSUPPORTED
-    assert 'schtasks /End /TN "Bear Dashboard"' in capsys.readouterr().out
+    assert 'schtasks /End /TN "Hermes Dashboard"' in capsys.readouterr().out
 
 
 def test_a_forced_windows_plan_with_running_turns_keeps_the_count_in_its_instructions(home, capsys):

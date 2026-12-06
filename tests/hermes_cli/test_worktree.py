@@ -175,7 +175,7 @@ class TestWorktreeLockReaping:
         )
         if pid is not None:
             subprocess.run(
-                ["git", "worktree", "lock", "--reason", f"bear pid={pid}", str(p)],
+                ["git", "worktree", "lock", "--reason", f"hermes pid={pid}", str(p)],
                 cwd=repo, capture_output=True,
                 check=False,
             )
@@ -261,8 +261,8 @@ class TestWorktreeLockPredicate:
         assert worktree_ops._worktree_lock_is_live(str(git_repo), str(p)) == "dead"
 
     def test_unparseable_hermes_lock_reason_fails_safe_to_live(self, git_repo):
-        # N5: a bear lock this version cannot read is never evidence that its owner is gone.
-        p = self._mk_locked(git_repo, "hermes-future", "bear owner=v2 pid=12x")
+        # N5: a hermes lock this version cannot read is never evidence that its owner is gone.
+        p = self._mk_locked(git_repo, "hermes-future", "hermes owner=v2 pid=12x")
         assert worktree_ops._worktree_lock_is_live(str(git_repo), str(p)) == "live"
 
     def test_bad_repo_root_fails_safe_to_live(self, tmp_path):

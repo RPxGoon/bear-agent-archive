@@ -255,7 +255,7 @@ def hermes_command(home: Optional[str], *, powershell: bool = False) -> str:
       one such as ``~/.bear/team``): ``-p`` resolves against the root the shell's own ``HERMES_HOME``
       names (``profiles.resolve_profile_env``), so that root is pinned too: ``HERMES_HOME=ROOT bear -p
       NAME`` (:func:`pin_hermes_home`).
-    - A home that is no profile: ``HERMES_HOME=HOME hermes``.
+    - A home that is no profile: ``HERMES_HOME=HOME bear``.
     *powershell* quotes the pin for PowerShell."""
     from hermes_constants import profile_name_for_home
     if not home:
@@ -263,7 +263,7 @@ def hermes_command(home: Optional[str], *, powershell: bool = False) -> str:
     name = profile_name_for_home(home)
     root = _profile_root(home, name)
     if not name or root is None:
-        return pin_hermes_home(home, "hermes", powershell=powershell)
+        return pin_hermes_home(home, "bear", powershell=powershell)
     command = f"bear -p {name}"
     return command if _is_standard_root(root) else pin_hermes_home(root, command, powershell=powershell)
 
@@ -563,7 +563,7 @@ def manual_steps(old_host: Optional[str], old_port: Optional[int], item: Optiona
     url, url_problem = public_url or (None, None)
     if url:
         settings += f", webapp.public_url: {url}"
-    url_note = public_url_steps("hermes", (None, url_problem))
+    url_note = public_url_steps("bear", (None, url_problem))
     if item is not None and item.supervisor in ("nix-systemd", "nix-launchd"):
         # A Nix-managed install refuses `bear config set`; the settings and services live in the Nix config.
         rebuild = "nixos-rebuild switch or home-manager switch" if item.supervisor == "nix-systemd" else \
