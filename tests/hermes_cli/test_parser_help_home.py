@@ -17,7 +17,7 @@ def sticky_profile_home(monkeypatch, tmp_path):
 
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.delenv("HERMES_HOME", raising=False)
-    root = tmp_path / ".hermes"
+    root = tmp_path / ".bear"
     (root / "profiles" / "coder").mkdir(parents=True)
     (root / "active_profile").write_text("coder\n", encoding="utf-8")
     monkeypatch.setattr(hermes_constants, "_profile_fallback_warned", False)
